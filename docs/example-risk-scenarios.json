@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Toy scenario A — hypothetical values only",
+    "unacceptable_prevalence": [
+      0.01,
+      0.1
+    ],
+    "exposure_given_unacceptable_clearance": [
+      0.1,
+      0.5
+    ],
+    "harm_given_exposure_and_unacceptable_clearance": [
+      0.001,
+      0.02
+    ]
+  },
+  {
+    "name": "Toy scenario B — sensitivity only",
+    "unacceptable_prevalence": [
+      0.01,
+      0.1
+    ],
+    "exposure_given_unacceptable_clearance": [
+      0.1,
+      0.5
+    ],
+    "harm_given_exposure_and_unacceptable_clearance": [
+      0.01,
+      0.1
+    ]
+  }
+]
