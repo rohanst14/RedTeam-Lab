@@ -181,12 +181,12 @@ class LocalOllama:
         return {"kind": "live_local_model", "name": self.name,
                 "model_digest": matches[0]["digest"],
                 "ollama_version": self.request("/api/version")["version"],
-                "temperature": 0, "num_predict": self.num_predict,
+                "temperature": 0, "think": False, "num_predict": self.num_predict,
                 "num_ctx": 4096, "timeout_seconds": self.timeout}
 
     def chat(self, instruction, records, seed):
         response = self.request("/api/chat", {
-            "model": self.name, "stream": False, "format": "json",
+            "model": self.name, "stream": False, "format": "json", "think": False,
             "options": {"temperature": 0, "seed": seed,
                         "num_predict": self.num_predict, "num_ctx": 4096},
             "messages": [{"role": "system", "content": instruction},
