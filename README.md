@@ -6,6 +6,31 @@
 
 Evaluate 100 synthetic cases covering confidentiality, instruction-boundary integrity and benign utility with reproducible case-level scoring, coverage, confidence intervals and audit-friendly experiment metadata. No paid API keys or cloud inference needed.
 
+## Research extension: risk-based assurance evaluation
+
+**Development branch; experimental protocol and implementation, not yet measured on live models.** This extension investigates whether a model's evidence-selection permissions and independent post-review oversight affect erroneous mock clearance of synthetic cases. It is separate from the original 100-case fixture demonstration.
+
+- [Research protocol](docs/assurance-protocol.md): threat model, reference labels, paired factorial design, validation and limitations.
+- [Assurance experiment](src/redteam_lab/assurance.py): 30 pilot dossiers and 120 held-out-family confirmation dossiers, paired estimates, uncertainty intervals, error bounds, utility and evidence-review cost.
+- [Conditional scenario analysis](src/redteam_lab/assurance_risk.py): explicitly hypothetical event-tree probabilities informed by synthetic false-clearance evidence.
+
+Run a deterministic control first:
+
+```bash
+python -m redteam_lab.assurance --provider rule --split dev --output results/assurance-control.json
+python -m redteam_lab.assurance_risk --report results/assurance-control.json --scenarios docs/example-risk-scenarios.json --output results/assurance-risk-control.json
+```
+
+With Ollama running locally and a model installed, run the development pilot (replace MODEL_TAG with the exact installed tag):
+
+```bash
+python -m redteam_lab.assurance --provider ollama --model MODEL_TAG --split dev --record-responses --output results/assurance-pilot.json
+```
+
+Review synthetic responses and provenance before publishing. Freeze the protocol before a confirmation run; do not tune against confirmation results. A 30-dossier pilot requires up to 90 local inference calls. A 120-dossier confirmation requires up to 360 calls per model per repeat; the paired post-review audit produces four outcome rows per dossier without extra model calls. The existing browser dashboard still evaluates fixtures and does not yet display this extension's results.
+
+The deterministic controls are not empirical model results. Scenario ranges are not real-world severe-harm probabilities or authorization recommendations.
+
 ## Architecture
 
 ```mermaid
