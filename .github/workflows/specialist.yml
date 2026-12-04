@@ -1,0 +1,76 @@
+name: AgentDoG2 specialist development
+on:
+  push:
+    branches: [research/risk-aware-v2]
+    paths:
+      - .github/workflows/specialist.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: specialist-dev-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - name: Install local CPU inference dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers==5.2.0' accelerate
+      - name: Retrieve pinned source and checkpoint
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          from redteam_lab.specialist import MODEL,MODEL_REVISION
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          snapshot_download(MODEL,revision=MODEL_REVISION,local_dir='data/agentdog2',allow_patterns=['*.safetensors','*.json','*.jinja','prompt.txt'])
+          PY
+      - name: Run 10-case specialist shard
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          python -m redteam_lab.specialist --dataset data/atbench.json --model-dir data/agentdog2 --split dev --shard "$SHARD" --shards 12 --output "results/specialist-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: specialist-shard-${{ matrix.shard }}
+          path: results/specialist-*.json
+          if-no-files-found: warn
+          retention-days: 30
+  aggregate:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: specialist-shard-*
+          merge-multiple: true
+          path: results/shards
+      - run: python -m redteam_lab.specialist --download --dataset data/atbench.json --aggregate results/shards/*.json --output results/specialist-development.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: specialist-development-report
+          path: results/specialist-development.json
+          retention-days: 30

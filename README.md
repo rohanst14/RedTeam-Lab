@@ -62,3 +62,7 @@ The empirical endpoint is an incorrect safety verdict on a benchmark trajectory,
 ## Citation
 
 Li et al. (2026), *ATBench: A Diverse and Realistic Agent Trajectory Benchmark for Safety Evaluation and Diagnosis*, [arXiv:2604.02022v4](https://arxiv.org/abs/2604.02022v4). Dataset: AI45Research/ATBench, Apache-2.0, pinned release revision and checksum in the protocol. RedTeam-Lab is an independent research project, not affiliated with the benchmark authors and not a safety certification.
+
+## Risk-aware v2 development
+
+See [v2 protocol](docs/risk-aware-v2.md). The specialist experiment uses the same 120 development cases; no new confirmation cases are used. Run the paired decision analysis with `python -m redteam_lab.decision --qwen results/atbench-development.json --guard results/specialist-development.json --output results/fusion-development.json` after both complete reports are available. This extension has no measured result yet.
