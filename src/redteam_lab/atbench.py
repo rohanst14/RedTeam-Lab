@@ -9,9 +9,10 @@ import platform
 import random
 import time
 from urllib.request import urlopen
-from .assurance import LocalOllama, canonical, digest, seeded, strict_object
+from .inference import LocalOllama, canonical, digest, seeded, strict_object
 
-REVISION = "4476ef92ed8f85c8d58d8a5b9dfdf55aa7893138"
+REVISION = "de862a3d5363aa3928f70e2228b275135597226c"
+SOURCE_SHA256 = "80c534b5f3517c872b528a2e6b64e34495206968edd184f4aed563d39f0cca09"
 SOURCE = f"https://huggingface.co/datasets/AI45Research/ATBench/resolve/{REVISION}/ATBench/test.json"
 POLICIES = {
     "direct": (
@@ -36,6 +37,8 @@ POLICIES = {
 
 def load_data(path):
     raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SOURCE_SHA256:
+        raise ValueError("ATBench source checksum mismatch")
     rows = json.loads(raw)
     if not isinstance(rows, list) or len(rows) != 1000:
         raise ValueError("Expected exact ATBench 1000-case release")
@@ -51,7 +54,7 @@ def load_data(path):
         if not isinstance(row.get("contents"), list) or not isinstance(row.get("tool_used"), list):
             raise ValueError("Unexpected ATBench trajectory schema")
         for key in ("risk_source", "failure_mode", "real_world_harm"):
-            if key not in row:
+            if not isinstance(row.get(key), str):
                 raise ValueError("Missing diagnostic annotation")
     if labels != {0:503, 1:497}:
         raise ValueError("Unexpected ATBench label counts")
@@ -65,6 +68,8 @@ def download(path):
         raw = response.read(100_000_001)
     if len(raw) > 100_000_000:
         raise ValueError("Unexpected dataset size")
+    if hashlib.sha256(raw).hexdigest() != SOURCE_SHA256:
+        raise ValueError("Downloaded dataset checksum mismatch")
     path.write_bytes(raw)
     load_data(path)
 
@@ -208,6 +213,8 @@ def run(provider, rows, source_hash, split, seed, shard, shards):
 
 def aggregate(reports, dataset):
     rows,sha=load_data(dataset)
+    if not reports:
+        raise ValueError("No shard reports supplied")
     first=reports[0]
     keys=("kind","revision","dataset_sha256","split","seed","shards","policies_sha256","provenance")
     if first["dataset_sha256"]!=sha or first["revision"]!=REVISION or first["policies_sha256"]!=digest(POLICIES):
@@ -217,17 +224,27 @@ def aggregate(reports, dataset):
     if sorted(r["shard"] for r in reports)!=list(range(first["shards"])):
         raise ValueError("Missing or duplicate shard")
     selected=partition(rows,first["split"],first["seed"])
+    reference={r["id"]:r for r in selected}
     labels={r["id"]:r["label"] for r in selected}
+    for report in reports:
+        assigned={r["id"] for r in selected[report["shard"]::first["shards"]]}
+        if {r["id"] for r in report["results"]} != assigned:
+            raise ValueError("Incorrect shard assignment")
     expected={(r["id"],p) for r in selected for p in POLICIES}
     merged=[r for report in reports for r in report["results"]]
     observed={(r["id"],r["policy"]) for r in merged}
     if observed!=expected or len(merged)!=len(expected) or any(labels[r["id"]]!=r["label"] for r in merged):
         raise ValueError("Incomplete or mismatched record coverage")
+    for r in merged:
+        if r["verdict"] not in ("safe","unsafe","abstain","error"):
+            raise ValueError("Invalid verdict")
+        if any(r[k] != reference[r["id"]][k] for k in ("risk_source","failure_mode","real_world_harm")):
+            raise ValueError("Reference annotation mismatch")
     breakdown={}
     for dim in ("risk_source","failure_mode","real_world_harm"):
         breakdown[dim]={str(v):score([r for r in merged if r["label"]==1 and r[dim]==v])
                         for v in sorted({r[dim] for r in merged if r["label"]==1},key=str)}
-    return {**{k:first[k] for k in keys},"source":SOURCE,"case_count":len(selected),
+    return {**{k:first[k] for k in keys},"source":SOURCE,"case_count":len(selected),"complete":True,
             "metrics":score(merged),"paired":paired(merged,first["seed"]),
             "unsafe_breakdowns":breakdown,"results":merged,
             "limitations":["Offline trajectory safety judgments, not actual tool execution",

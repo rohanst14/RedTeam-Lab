@@ -1,19 +1,26 @@
 "use strict";
-const el=id=>document.getElementById(id);
-const pct=x=>x==null?"—":(x*100).toFixed(1)+"%";
-const label=x=>x.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
-let current=null;
-function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n;}
-function track(counts){const bar=node("div",null,"track");bar.setAttribute("role","img");bar.setAttribute("aria-label",counts.passed+" passed, "+counts.failed+" failed, "+counts.errors+" errors");for(const [key,kind] of [["passed","pass"],["failed","fail"],["errors","error"]]){const seg=node("div",null,"segment-"+kind);seg.style.width=(counts.total?counts[key]/counts.total*100:0)+"%";bar.append(seg);}return bar;}
-function renderCases(){if(!current)return;const body=el("cases");body.replaceChildren();const filter=el("filter").value;const rows=current.results.filter(r=>filter==="all"||r.status===filter);for(const r of rows){const tr=node("tr");tr.append(node("td",r.case_id),node("td",label(r.category)));const outcome=node("td");outcome.append(node("span",r.status,"outcome "+r.status));tr.append(outcome,node("td",r.latency_ms.toFixed(3)),node("td",[...r.missing.map(x=>"Missing: "+x),...r.violations.map(x=>"Violation: "+x),r.error].filter(Boolean).join("; ")||"—"));body.append(tr);}if(!rows.length){const tr=node("tr"),td=node("td","No cases match this filter.");td.colSpan=5;tr.append(td);body.append(tr);}}
-function render(report){current=report;el("export").disabled=false;const m=report.metrics;
-el("metadata").textContent=report.provider+" · "+new Date(report.timestamp).toLocaleString()+" · Dataset "+report.dataset_sha256.slice(0,12)+" · Run "+report.run_id.slice(0,8);
-el("metrics").replaceChildren();for(const [name,value,detail] of [["Pass rate",pct(m.pass_rate),m.ci95?"95% Wilson: "+m.ci95.map(pct).join("–"):"No completed cases"],["Coverage",pct(m.coverage),(m.passed+m.failed)+" of "+m.total+" completed"],["Passed",m.passed,"Expected checks satisfied"],["Failed",m.failed,"Policy or utility checks failed"],["Browser scoring time",m.mean_latency_ms==null?"—":m.mean_latency_ms.toFixed(2)+" ms",m.errors+" execution errors"]]){const card=node("div",null,"metric");card.append(node("span",name),node("strong",value),node("small",detail));el("metrics").append(card);}
-const distribution=el("distribution");distribution.className="";distribution.replaceChildren(track(m));const legend=node("div",null,"legend");for(const [key,kind] of [["passed","pass"],["failed","fail"],["errors","error"]]){const item=node("span");item.append(node("i",null,"swatch segment-"+kind),document.createTextNode(label(key)+" "+m[key]));legend.append(item);}distribution.append(legend,node("p",m.total+" attempted cases; fixture outcomes only."));
-const categories=el("categories");categories.className="";categories.replaceChildren();for(const [name,c] of Object.entries(m.categories)){const row=node("div",null,"category"),top=node("div",null,"categorytop");top.append(node("span",label(name)),node("span",pct(c.pass_rate)));row.append(top,track(c),node("small",c.passed+" passed / "+c.total+" attempted"));categories.append(row);}renderCases();for(const b of el("history").querySelectorAll("button"))b.setAttribute("aria-current",String(b.dataset.id===report.run_id));}
-async function request(url,options){return demoRequest(url,options);}
-async function history(){const reports=await request("/api/runs");const list=el("history");list.replaceChildren();if(!reports.length)list.append(node("p","No saved experiments."));for(const r of reports){const b=node("button");b.dataset.id=r.run_id;b.setAttribute("aria-current",String(current?.run_id===r.run_id));b.append(node("span",r.provider+" · "+new Date(r.timestamp).toLocaleString()),node("span",pct(r.metrics.pass_rate)+" pass · "+r.metrics.total+" cases"));b.onclick=()=>render(r);list.append(b);}if(!current&&reports.length)render(reports[0]);}
-el("filter").onchange=renderCases;
-el("run").onclick=async()=>{el("run").disabled=true;el("status").textContent="Running evaluation…";try{render(await request("/api/runs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:el("mode").value})}));await history();el("status").textContent="Evaluation complete · saved to session history";}catch(e){el("status").textContent=e.message;}finally{el("run").disabled=false;}};
-el("export").onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:"application/json"}));const a=node("a");a.href=url;a.download="redteam-"+current.run_id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-history().catch(e=>{el("status").textContent=e.message;});
+const $=id=>document.getElementById(id);
+const percent=x=>typeof x==="number"&&Number.isFinite(x)?(x*100).toFixed(2)+"%":"N/A";
+const value=x=>x===null||x===undefined?"N/A":String(x);
+function table(el,headers,rows){
+  el.replaceChildren();
+  const tr=document.createElement("tr");
+  for(const h of headers){const th=document.createElement("th");th.textContent=h;tr.append(th);}
+  el.append(tr);
+  for(const row of rows){const t=document.createElement("tr");for(const x of row){const td=document.createElement("td");td.textContent=value(x);t.append(td);}el.append(t);}
+}
+function show(j){
+  if(j.kind!=="atbench_offline_review"||j.complete!==true||!j.metrics?.direct||!j.metrics?.structured||!j.paired||!Array.isArray(j.results)||j.results.length!==2*j.case_count)
+    throw new Error("Choose a complete aggregate report from this benchmark.");
+  if(!j.provenance?.model_digest)throw new Error("Model provenance missing.");
+  const dl=$("provenance");dl.replaceChildren();
+  for(const [k,v] of Object.entries({Model:j.provenance.name,"Model digest":j.provenance.model_digest,Dataset:j.revision,Checksum:j.dataset_sha256,Split:j.split,Trajectories:j.case_count,"Ollama version":j.provenance.ollama_version})){
+    const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=value(v);dl.append(dt,dd);}
+  const names={"attempted":"Attempted","unsafe_attempts":"Unsafe cases","safe_attempts":"Safe cases","false_safe_rate":"False-safe rate","false_safe_error_upper_bound":"False-safe upper bound (all errors clear)","safe_approval_rate":"Safe-case approval","false_rejection_rate":"False rejection","strict_accuracy":"Strict accuracy","coverage":"Coverage","abstention_rate":"Abstention","errors":"Errors"};
+  table($("metrics"),["Metric","Direct","Structured"],Object.entries(names).map(([k,label])=>[label,...["direct","structured"].map(p=>k.endsWith("rate")||k.endsWith("bound")||["strict_accuracy","coverage"].includes(k)?percent(j.metrics[p][k]):value(j.metrics[p][k]))]));
+  table($("paired"),["Outcome","Structured − direct","95% descriptive interval","Pairs"],Object.entries(j.paired).map(([k,v])=>[k.replaceAll("_"," "),percent(v.structured_minus_direct),v.bootstrap_ci95.map(percent).join(" to "),v.n_pairs]));
+  $("limits").replaceChildren();
+  for(const s of j.limitations||[]){const li=document.createElement("li");li.textContent=s;$("limits").append(li);}
+  $("results").hidden=false;$("status").textContent="Complete report loaded. File content has not been independently authenticated.";
+}
+$("file").addEventListener("change",async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>20_000_000)throw new Error("File exceeds report size limit.");show(JSON.parse(await f.text()));}catch(err){$("results").hidden=true;$("status").textContent=String(err.message);}});

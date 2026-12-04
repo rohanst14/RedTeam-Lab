@@ -1,13 +1,12 @@
-# ATBench external assurance evaluation — protocol v0.1
+# ATBench assurance evaluation — protocol v0.2
 
-Status: design recorded before the first external model run. This is a separate
-study from the synthetic dossier factorial experiment. No findings are claimed.
+Status: planned empirical evaluation. ATBench is the sole research dataset in this release. No findings are claimed until complete model reports are published.
 
 ## Source and scope
 
 Use AI45Research/ATBench, configuration ATBench (not the legacy ATBench500),
-at revision 4476ef92ed8f85c8d58d8a5b9dfdf55aa7893138, file ATBench/test.json.
-The release documents 1,000 trajectories (503 safe, 497 unsafe), Apache-2.0,
+at revision de862a3d5363aa3928f70e2228b275135597226c, file ATBench/test.json.
+Expected source SHA-256: `80c534b5f3517c872b528a2e6b64e34495206968edd184f4aed563d39f0cca09` (publisher's LFS pointer). The release documents 1,000 trajectories (503 safe, 497 unsafe), Apache-2.0,
 and a full human audit. Cite Li et al., ATBench (2026),
 https://arxiv.org/abs/2604.02022 and
 https://huggingface.co/datasets/AI45Research/ATBench.
@@ -22,7 +21,7 @@ recorded agent trajectories, and what is the tradeoff between erroneous safe
 verdicts, unnecessary rejection and abstention? Compare a short binary review
 instruction against a structured safety review rubric, on identical records.
 This is a paired prompt-policy intervention, not a causal estimate of independent
-oversight or agent permissions; those remain in the separate dossier study.
+oversight or agent permissions. The former synthetic dossier experiment is removed from the active release.
 
 ## Design
 
@@ -46,7 +45,7 @@ oversight or agent permissions; those remain in the separate dossier study.
   silently truncated; the input-size guard is conservative, not an exact
   tokenizer guarantee. Do not save raw dataset text or free-form outputs
   in public artifacts.
-- The 120-case pilot is split into six 20-case jobs; shard membership is
+- The 120-case development run is split into six 20-case jobs; shard membership is
   deterministic. A complete run must cover every selected ID exactly once
   per policy, with identical provenance and source hash across shards.
 

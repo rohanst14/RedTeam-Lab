@@ -1,2 +1,2 @@
-"""Controlled local LLM safety evaluation."""
-__version__ = "0.1.0"
+"""Offline ATBench evaluation."""
+__version__ = "0.2.0"
