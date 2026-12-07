@@ -1,0 +1,86 @@
+name: ATBench assurance v3
+on:
+  push:
+    branches: [research/assurance-v3]
+    paths: [.github/workflows/assurance-v3.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: assurance-v3-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        model: [dog2_2b, dog15_4b]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      MODEL_KEY: ${{ matrix.model }}
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - name: Install CPU inference runtime
+        run: |
+          pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers==5.2.0' accelerate
+      - name: Verify source and download pinned checkpoint
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          from redteam_lab.assurance_v3 import MODELS
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          model,rev=MODELS[os.environ['MODEL_KEY']]
+          snapshot_download(model,revision=rev,local_dir='data/model',allow_patterns=['*.safetensors','*.json','*.jinja','*.txt'])
+          PY
+      - name: Evaluate development shard with atomic checkpoints
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          python -m redteam_lab.assurance_v3 --dataset data/atbench.json --model "$MODEL_KEY" --model-dir data/model --shard "$SHARD" --shards 12 --output "results/$MODEL_KEY-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-${{ matrix.model }}-${{ matrix.shard }}
+          path: results/*.json
+          if-no-files-found: warn
+          retention-days: 30
+          overwrite: true
+  aggregate:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3-*
+          merge-multiple: true
+          path: results/shards
+      - name: Aggregate complete model reports
+        run: |
+          python -m redteam_lab.assurance_v3 --download --dataset data/atbench.json --aggregate results/shards/dog2_2b-*.json --output results/dog2-report.json
+          python -m redteam_lab.assurance_v3 --dataset data/atbench.json --aggregate results/shards/dog15_4b-*.json --output results/dog15-report.json
+      - name: Cross-fit risk-sensitive decision policies
+        run: python -m redteam_lab.fusion_v3 --dog2 results/dog2-report.json --dog15 results/dog15-report.json --output results/decision-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assurance-v3-development
+          path: results/*-report.json
+          retention-days: 30
