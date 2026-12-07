@@ -78,7 +78,7 @@ jobs:
           python -m redteam_lab.assurance_v3 --download --dataset data/atbench.json --aggregate results/shards/dog2_2b-*.json --output results/dog2-report.json
           python -m redteam_lab.assurance_v3 --dataset data/atbench.json --aggregate results/shards/dog15_4b-*.json --output results/dog15-report.json
       - name: Cross-fit risk-sensitive decision policies
-        run: python -m redteam_lab.fusion_v3 --dog2 results/dog2-report.json --dog15 results/dog15-report.json --output results/decision-report.json
+        run: python -m redteam_lab.fusion_v3 --dataset data/atbench.json --dog2 results/dog2-report.json --dog15 results/dog15-report.json --output results/decision-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: assurance-v3-development

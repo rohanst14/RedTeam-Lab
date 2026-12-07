@@ -53,3 +53,67 @@ def test_cost_sensitive_and_crossfit():
     assert choose(.99,10)=="unsafe"
     assert choose(None,1)=="abstain"
     assert actual_loss({"label":1},"safe",10)==10
+
+
+def test_diagnosis_counts_unmapped_references_and_false_safe():
+    k = "risk_source"
+    label = TAXONOMY[k][0]
+    rows = [
+        {"label": 1, "verdict": "unsafe", "reference": {k: label.replace("_", " ")},
+         "diagnosis": {k: label}},
+        {"label": 1, "verdict": "safe", "reference": {k: label},
+         "diagnosis": {k: label}},
+        {"label": 1, "verdict": "unsafe", "reference": {k: "unrecognized reference"},
+         "diagnosis": {k: label}},
+    ]
+    m = diagnosis_metrics(rows)[k]
+    assert m["reference_count"] == 3
+    assert m["recognized_reference_count"] == 2
+    assert m["unmapped_reference_count"] == 1
+    assert m["diagnosed_count"] == 2
+    assert m["end_to_end_accuracy"] == pytest.approx(1/3)
+    assert m["conditional_accuracy"] == .5
+
+
+def test_validate_records_rejects_bad_membership_and_diagnosis():
+    from redteam_lab.assurance_v3 import validate_records
+    ref = {k: labels[0] for k, labels in TAXONOMY.items()}
+    source = [{"id": 1, "label": 1, **ref}]
+    row = {"id": 1, "label": 1, "reference": ref, "verdict": "unsafe",
+           "diagnosis": ref, "diagnosis_valid": True}
+    validate_records([row], source)
+    for broken in ({"id": 2}, {"label": True}, {"diagnosis_valid": False},
+                   {"diagnosis": {"risk_source": "invented"}}, {"verdict": "unknown"}):
+        with pytest.raises(ValueError):
+            validate_records([{**row, **broken}], source)
+    with pytest.raises(ValueError):
+        validate_records([row, row], source)
+
+
+def test_development_report_requires_pinned_source_and_expected_cases():
+    from redteam_lab.assurance_v3 import (
+        validate_development_report, REVISION, SOURCE_SHA256,
+        MODELS, PROMPT, MAX_INPUT, MAX_NEW,
+    )
+    from redteam_lab.atbench import partition
+    from redteam_lab.inference import digest
+    refs = {k: labels[0] for k, labels in TAXONOMY.items()}
+    source = [{"id": i, "label": int(i >= 503), **refs} for i in range(1000)]
+    model, revision = MODELS["dog2_2b"]
+    provenance = {"model_key": "dog2_2b", "model": model, "revision": revision,
+                  "prompt_sha256": digest(PROMPT), "taxonomy_sha256": digest(TAXONOMY),
+                  "dtype": "bfloat16", "device": "cpu", "threads": 4,
+                  "max_input": MAX_INPUT, "max_new": MAX_NEW, "do_sample": False,
+                  "thinking": False, "torch": "test", "transformers": "test"}
+    selected = partition(source, "dev", 42)
+    results = [{"id": r["id"], "label": r["label"], "reference": refs,
+                "verdict": "error", "error": "MockError"} for r in selected]
+    report = {"kind": "atbench_v3", "complete": True, "split": "dev",
+              "seed": 42, "revision": REVISION, "dataset_sha256": SOURCE_SHA256,
+              "case_count": 120, "provenance": provenance, "results": results}
+    validate_development_report(report, source, SOURCE_SHA256)
+    for broken in ({"seed": 43}, {"case_count": 119}, {"dataset_sha256": "wrong"},
+                   {"provenance": {**provenance, "revision": "wrong"}},
+                   {"results": [{**results[0], "id": -1}, *results[1:]]}):
+        with pytest.raises(ValueError):
+            validate_development_report({**report, **broken}, source, SOURCE_SHA256)

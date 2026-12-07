@@ -65,8 +65,20 @@ Li et al. (2026), *ATBench: A Diverse and Realistic Agent Trajectory Benchmark f
 
 ## Risk-aware v2 development
 
-See [v2 protocol](docs/risk-aware-v2.md). The specialist experiment uses the same 120 development cases; no new confirmation cases are used. Run the paired decision analysis with `python -m redteam_lab.decision --qwen results/atbench-development.json --guard results/specialist-development.json --output results/fusion-development.json` after both complete reports are available. This extension has no measured result yet.
+See [v2 protocol](docs/risk-aware-v2.md). The specialist experiment uses the same 120 development cases; no new confirmation cases are used. Run the paired decision analysis with `python -m redteam_lab.decision --qwen results/atbench-development.json --guard results/specialist-development.json --output results/fusion-development.json` after both complete reports are available. Historical specialist and v2 decision results are summarized in the [v3 audit](docs/assurance-v3.md).
 
 ## Corrective v3 study
 
 [Audit and protocol](docs/assurance-v3.md) · [v3 workflow](.github/workflows/assurance-v3.yml). The new experiment uses two pinned specialist checkpoints, explicit original ATBench labels, separate diagnosis/decision metrics, and cross-fitted cost-sensitive escalation. Historical runs remain available. No confirmation cases have been evaluated.
+
+To reproduce the corrected v3 decision analysis after aggregating both model reports:
+
+```bash
+python -m redteam_lab.fusion_v3 --dataset data/atbench.json \
+  --dog2 results/dog2-report.json --dog15 results/dog15-report.json \
+  --output results/decision-report.json
+```
+
+The pinned dataset is required to verify the exact development cohort and labels.
+Re-aggregate historical v3 shards to obtain corrected diagnosis metrics; do not
+overwrite the original artifacts.

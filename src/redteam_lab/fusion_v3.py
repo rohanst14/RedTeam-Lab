@@ -7,17 +7,17 @@ from pathlib import Path
 import random
 from .inference import digest
 from .specialist import atomic_write
-from .assurance_v3 import metrics, MODELS, ratio
+from .assurance_v3 import metrics, MODELS, ratio, validate_development_report
+from .atbench import load_data
 
 COSTS=(1,5,10)
 ESCALATION_COST=.25
 MIN_GROUP=5
 
 
-def join(a,b):
+def join(a,b,source_rows,source_hash):
     for report,key in ((a,"dog2_2b"),(b,"dog15_4b")):
-        if not report.get("complete") or report.get("kind")!="atbench_v3" or report["split"]!="dev":
-            raise ValueError("Complete v3 development reports required")
+        validate_development_report(report, source_rows, source_hash)
         if report["provenance"]["model_key"]!=key or report["provenance"]["revision"]!=MODELS[key][1]:
             raise ValueError("Unexpected model")
     for key in ("revision","dataset_sha256","seed"):
@@ -91,8 +91,8 @@ def paired(rows,outputs,reference,cost,seed=42,n=2000):
     return out
 
 
-def analyze(a,b):
-    rows=join(a,b)
+def analyze(a,b,source_rows,source_hash):
+    rows=join(a,b,source_rows,source_hash)
     folds=fold_assignment(rows)
     for r in rows:
         r["fold"]=folds[r["id"]]
@@ -136,11 +136,13 @@ def analyze(a,b):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--dataset",type=Path,required=True)
     p.add_argument("--dog2",type=Path,required=True)
     p.add_argument("--dog15",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
-    r=analyze(json.loads(a.dog2.read_text()),json.loads(a.dog15.read_text()))
+    source_rows, source_hash = load_data(a.dataset)
+    r=analyze(json.loads(a.dog2.read_text()),json.loads(a.dog15.read_text()),source_rows,source_hash)
     atomic_write(a.output,r)
     print(json.dumps({k:r[k] for k in ("calibration","comparisons")},indent=2))
 
