@@ -99,3 +99,11 @@ reference annotations, prediction schema and model/protocol provenance. Fusion
 requires `--dataset data/atbench.json` and recomputes metrics from case records.
 These checks establish internal consistency, not independent authentication of
 model execution. No confirmation cases are evaluated by this correction.
+
+The corrected decision report records every case-level action at each cost,
+the calibration training-group support and reason for unavailable scores.
+It reports paired illustrative loss differences, plus fixed balanced-prior
+Brier/log-loss baselines on the scored subset. The local viewer accepts
+v1 aggregates and v3 model/decision aggregates; historical diagnosis
+metrics with the old denominator schema are withheld until re-aggregation.
+The viewer does not authenticate uploaded files or verify actual execution.

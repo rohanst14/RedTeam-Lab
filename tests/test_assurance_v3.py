@@ -117,3 +117,14 @@ def test_development_report_requires_pinned_source_and_expected_cases():
                    {"results": [{**results[0], "id": -1}, *results[1:]]}):
         with pytest.raises(ValueError):
             validate_development_report({**report, **broken}, source, SOURCE_SHA256)
+
+
+def test_paired_loss_uses_same_cases_and_cost():
+    from redteam_lab.fusion_v3 import paired
+    rows = [{"id": 1, "label": 1}, {"id": 2, "label": 0}]
+    candidate = {1: "abstain", 2: "safe"}
+    baseline = {1: "safe", 2: "unsafe"}
+    delta = paired(rows, candidate, baseline, cost=5, n=10)
+    assert delta["illustrative_mean_loss_difference"]["difference"] == -2.875
+    assert delta["illustrative_mean_loss_difference"]["ci95"] == [-2.875, -2.875]
+    assert delta["false_safe_difference"]["difference"] == -1

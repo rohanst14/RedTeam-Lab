@@ -82,3 +82,8 @@ python -m redteam_lab.fusion_v3 --dataset data/atbench.json \
 The pinned dataset is required to verify the exact development cohort and labels.
 Re-aggregate historical v3 shards to obtain corrected diagnosis metrics; do not
 overwrite the original artifacts.
+
+The report viewer supports complete v1 policy, v3 model and v3 decision
+aggregates. Files are read locally; the viewer is not a source-authentication
+mechanism. Historical v3 diagnosis summaries are withheld until corrected
+re-aggregation.
