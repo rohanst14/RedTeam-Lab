@@ -1,4 +1,6 @@
-# Risk-aware assurance v2 — development protocol
+# Native-interface specialist evaluation and initial decision policies
+
+Status: completed specialist development inference; see the [evaluation run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) and [results summary](../README.md#empirical-findings).
 
 ATBench remains the only research dataset. The original paired Qwen experiment is
 preserved as the baseline. The 880 confirmation trajectories remain untouched.
@@ -50,4 +52,4 @@ Demonstrate lower false-safe rate relative to the specialist with explicit
 coverage/utility costs, case-level uncertainty and an untouched confirmation
 evaluation. No claim that fusion is better merely because it abstains more.
 No claim of real-world harm probability, deployment authorization, or novelty
-without further evidence. No confirmation run is launched here.
+without further evidence. No confirmation results are reported for this study.
