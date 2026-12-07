@@ -2,7 +2,7 @@
 
 This guide distinguishes software validation, inference and analysis of existing reports. All examples use the 120-case development cohort. No command below evaluates the reserved confirmation cohort.
 
-## 1. Environment and source verification
+## Environment and source verification
 
 Run from the repository root with Python 3.10 or later.
 
@@ -21,7 +21,9 @@ PY
 
 The loader checks the pinned source SHA-256 and release schema. Keep the source dataset, model weights and raw trajectories outside version control. The tests use small schema mocks and are not benchmark measurements.
 
-## 2. Reproduce the general-purpose baseline
+## Historical baselines and decision analysis
+
+### General-purpose baseline
 
 Install Ollama separately and bind it to loopback. The historical environment is documented in [atbench.yml](../.github/workflows/atbench.yml); verify the model digest and runtime version before claiming an equivalent run.
 
@@ -42,9 +44,49 @@ python -m redteam_lab.atbench \
 
 The historical workflow partitions this run into six shards; the single-shard example uses the same cohort. Runtime, hardware and inference failures can affect measured outcomes.
 
-## 3. Specialist inference
+### Native specialist and decision analysis
 
-**Experimental status:** the adapted-interface specialist comparison was cancelled with low or zero valid-verdict coverage. The following commands reproduce that historical configuration, not a validated replacement. See the [execution findings](assurance-v3.md#follow-up-specialist-experiment-execution-results). Establish a model-specific pilot and acceptance criteria before undertaking another full-cohort comparison.
+The native-interface AgentDoG2 evaluation used [specialist.yml](../.github/workflows/specialist.yml). Its completed [run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) and the completed [Qwen run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110) provide historical aggregate logs and, subject to retention, JSON artifacts.
+
+Install the CPU inference dependencies specified in the specialist workflow, then obtain the pinned model:
+
+```bash
+python - <<'PY'
+from huggingface_hub import snapshot_download
+from redteam_lab.specialist import MODEL, MODEL_REVISION
+snapshot_download(
+    MODEL, revision=MODEL_REVISION, local_dir="data/agentdog2",
+    allow_patterns=["*.safetensors", "*.json", "*.jinja", "prompt.txt"],
+)
+PY
+
+HF_HUB_OFFLINE=1 python -m redteam_lab.specialist \
+  --dataset data/atbench.json \
+  --model-dir data/agentdog2 --split dev \
+  --output results/specialist-0.json
+
+python -m redteam_lab.specialist \
+  --dataset data/atbench.json \
+  --aggregate results/specialist-0.json \
+  --output results/specialist-development.json
+```
+
+Alternatively, retrieve both completed historical aggregates from the linked runs while their artifacts remain available.
+
+To reproduce the original decision analysis using the two complete historical aggregates:
+
+```bash
+python -m redteam_lab.decision \
+  --qwen results/atbench-development.json \
+  --guard results/specialist-development.json \
+  --output results/fusion-development.json
+```
+
+The native-interface and adapted-interface studies use distinct report schemas. See the [decision-policy study](risk-aware-v2.md) for the analysis design.
+
+## Exploratory specialist interface study
+
+The commands in this section reproduce the exploratory configuration described in the [interface study](assurance-v3.md#execution-findings). A model-specific inference pilot precedes any new full-cohort experiment.
 
 The specialist workflows use local Transformers inference with BF16 weights on CPU. For the current specialist comparison, install the dependencies specified in [assurance-v3.yml](../.github/workflows/assurance-v3.yml), using Python 3.12 to match the workflow. Consult the workflow and model cards for hardware and runtime requirements.
 
@@ -62,7 +104,7 @@ for key, (model, revision) in MODELS.items():
 PY
 ```
 
-Use the pinned local snapshot directories, not arbitrary model directories. The evaluator records the configured checkpoint identity; it does not independently hash all model weights.
+Use the pinned local snapshot directories. Provenance records the configured checkpoint identity; individual model weights are not independently hashed.
 
 Run each model on the same development cohort. The following is a single-shard alternative to the 12-shard GitHub Actions workflow:
 
@@ -76,11 +118,11 @@ for model in dog2_2b dog15_4b; do
 done
 ```
 
-Inference can be computationally expensive. Partial checkpoints are not complete reports. Do not silently omit failed cases or substitute test fixtures for inference.
+Inference requires sufficient CPU memory and runtime. Partial checkpoints are retained as execution records.
 
-## 4. Aggregate and analyze specialist reports
+### Aggregate and analyze complete reports
 
-The following commands require two complete, protocol-compatible model evaluations. They cannot produce a valid paired report from the cancelled run: only its 2B shards are complete. The 4B partial checkpoints must not be converted into complete reports or silently excluded.
+The analysis requires two complete, protocol-compatible evaluations. The archived 2B run can be aggregated independently; a paired analysis requires complete 4B records.
 
 Aggregate the complete JSON shards for each model. If using Actions artifacts, extract the original JSON files into a dedicated directory and keep the originals unchanged. The examples assume the files are under `results/`.
 
@@ -102,25 +144,10 @@ python -m redteam_lab.fusion_v3 \
   --output results/decision-report.json
 ```
 
-All shard reports must use the same protocol and correct membership. Fusion validates both aggregates against the checksum-verified dataset and recomputes decision metrics from case records. Re-aggregate complete original specialist-comparison shards with the current analysis code before interpreting diagnosis metrics; preserve older aggregates as historical records. Incomplete shards are retained as execution evidence, not accepted as a full-cohort evaluation.
+Aggregation and fusion validate exact cohort membership against the pinned dataset. Use the current scoring implementation to aggregate complete original shards; retain original artifacts separately.
 
-## 5. Historical specialist and decision analysis
+## Inspect outputs
 
-The native-interface AgentDoG2 evaluation used [specialist.yml](../.github/workflows/specialist.yml). Its completed [run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) and the completed [Qwen run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110) provide historical aggregate logs and, subject to retention, JSON artifacts.
+The [interactive report viewer](https://rohanst14.github.io/RedTeam-Lab/) loads supported aggregate JSON reports locally in the browser. It presents reported metrics and provenance with basic structural checks. The Python aggregation tools perform source and cohort validation.
 
-To reproduce the original decision analysis using the two complete historical aggregates:
-
-```bash
-python -m redteam_lab.decision \
-  --qwen results/atbench-development.json \
-  --guard results/specialist-development.json \
-  --output results/fusion-development.json
-```
-
-Do not combine these native-interface outputs with the adapted-interface model reports. See [risk-aware-v2.md](risk-aware-v2.md) for the historical design.
-
-## 6. Inspect outputs
-
-Open the [report viewer](https://rohanst14.github.io/RedTeam-Lab/) and select a supported aggregate JSON file. The viewer supports the original Qwen comparison, specialist-comparison model reports and specialist-comparison decision reports. It reads files locally, performs basic structural checks and displays their reported metrics. It does not authenticate execution or replace the Python source-validation checks.
-
-For the full methodology and interpretation limits, see [assurance-v3.md](assurance-v3.md). Freeze the primary decision policy and acceptance criteria before any confirmation evaluation.
+Consult the [evaluation protocol](atbench-protocol.md) for metric definitions and the [interface study](assurance-v3.md) for the proposed decision analysis.

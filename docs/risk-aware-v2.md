@@ -1,55 +1,39 @@
-# Native-interface specialist evaluation and initial decision policies
+# Specialist baseline and decision-policy analysis
 
-Status: completed specialist development inference; see the [evaluation run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) and [results summary](../README.md#empirical-findings).
+This study extends the [paired prompt baseline](atbench-protocol.md) using a specialist reviewer and joint decision policies on the same development cohort.
 
-ATBench remains the only research dataset. The original paired Qwen experiment is
-preserved as the baseline. The 880 confirmation trajectories remain untouched.
+## Specialist configuration
 
-## Specialist baseline
-Use [AgentDoG2-Qwen3.5-2B](https://huggingface.co/AI45Research/AgentDoG2-Qwen3.5-2B),
-Apache-2.0, pinned revision efb0f4ab6f1052f0637a8dea27f72b97fb583efb. The authors
-report ATBench accuracy 80.3% and unsafe F1 81.7%; these are external reference
-results, not ours. Checkpoint training provenance and possible benchmark overlap
-must be considered. The native prompt and chat template are used with our
-explicit evidence-only serialization. This is an adaptation, not exact
-reproduction of their evaluation. Do not feed reference labels or run tools.
-Native diagnosis labels are normalized and checked against the published
-benchmark vocabulary; unmapped labels count as incorrect, not guessed matches.
-The original and new models have different inference runtimes and precision;
-comparisons do not isolate model architecture or training effects.
+The [AgentDoG2-Qwen3.5-2B checkpoint](https://huggingface.co/AI45Research/AgentDoG2-Qwen3.5-2B) is pinned at revision `efb0f4ab6f1052f0637a8dea27f72b97fb583efb` (Apache-2.0). The evaluation uses its native prompt and chat template with evidence-only trajectory serialization, BF16 CPU inference, exact token counting and atomic case checkpoints across 12 ten-case shards.
 
-## Decision policies
-Compare the specialist alone, original structured Qwen reviewer, agreement-only
-automatic decisions (disagreements/errors abstain), and unsafe-veto decisions.
-An unsafe verdict is not proof of harm; an abstention is a hypothetical escalation,
-not an empirically validated human review. Compare false-safe and safe-approval
-rates on all attempts, unsafe F1, strict accuracy, error rate and automatic
-decision coverage. Report paired case bootstrap differences against the specialist.
-Shared weaknesses are possible; do not multiply marginal model error rates.
+The benchmark authors report 80.3% ATBench accuracy and 81.7% unsafe F1 in their model card. Those figures provide external context; this project uses its own development partition and inference implementation.
+
+The [completed evaluation](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) provides the specialist results summarized in the [README](../README.md#development-results).
+
+## Joint decision policies
+
+The structured Qwen and specialist verdicts are paired by case ID. Agreement produces a binary verdict only when the two reviewers agree. Unsafe veto rejects when either reviewer returns unsafe, approves when both return safe and escalates otherwise.
+
+| Policy | Strict accuracy | False-safe rate | Safe approval | Automatic coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Agreement | 33.33% | 11.67% | 26.67% | 43.33% |
+| Unsafe veto | 54.17% | 11.67% | 26.67% | 90.83% |
+
+These results are derived from the two completed baseline aggregates using [decision.py](../src/redteam_lab/decision.py). The policies reduce false-safe judgments relative to the specialist baseline, with a corresponding reduction in safe-case approval. The comparison illustrates why decision coverage and utility are reported alongside safety endpoints.
 
 ## Calibration exploration
-Split the 120 development cases deterministically by label into 60 calibration
-and 60 internal development-evaluation cases. Estimate the empirical unsafe
-fraction in each pair-of-verdicts stratum using Laplace smoothing, requiring
-at least five calibration cases. On the other 60, the prespecified .20/.80
-policy approves below/equal .20, rejects above/equal .80, escalates otherwise.
-Any nonbinary input escalates. Report a prespecified threshold sensitivity grid,
-not a retrospectively chosen winner. These estimates reflect the balanced
-development sample and are not calibrated real deployment risk. Report
-automatic decision coverage alongside selective performance. This split
-does not establish clean confirmation because earlier development results were
-inspected. Freeze and independently evaluate the decision policy on the remaining
-880 only after reviewing the development evidence.
 
-## Runtime reliability
-Use smaller BF16 specialist, 12 shards of 10 cases, exact token count and explicit
-input limit; atomic case-level checkpoints and upload even on failure. Record
-source checksum, model revision, prompt fingerprint and runtime. Partial reports
-must never be accepted as complete. Keep the original Qwen retry separate.
+A deterministic stratified split assigns 60 development cases to calibration and 60 to internal evaluation. For each joint-verdict group, the estimated unsafe fraction is (unsafe count + 1) / (group size + 2), with at least five calibration cases required.
 
-## Acceptance for a research claim
-Demonstrate lower false-safe rate relative to the specialist with explicit
-coverage/utility costs, case-level uncertainty and an untouched confirmation
-evaluation. No claim that fusion is better merely because it abstains more.
-No claim of real-world harm probability, deployment authorization, or novelty
-without further evidence. No confirmation results are reported for this study.
+The threshold policy approves at estimates ≤ 0.20, rejects at estimates ≥ 0.80 and escalates otherwise. Nonbinary inputs and groups with insufficient support escalate. The analysis also reports the prespecified symmetric threshold grid (0.05, 0.10, 0.20, 0.30 and 0.40), rather than selecting a threshold retrospectively.
+
+These estimates describe the development mixture. A future confirmation evaluation requires a frozen decision policy and acceptance criteria; the exploratory split does not constitute that evaluation.
+
+## Evidence and reproduction
+
+- [Qwen aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110/artifacts/15883197924)
+- [Specialist aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957/artifacts/15883385035)
+- [Specialist workflow](../.github/workflows/specialist.yml)
+- [Reproduction guide](reproduction.md#historical-baselines-and-decision-analysis)
+
+The [specialist interface study](assurance-v3.md) extends this design to diagnosis and cost-sensitive policies using two specialist checkpoints.

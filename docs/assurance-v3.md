@@ -1,131 +1,78 @@
-# Specialist reviewer comparison and risk-sensitive assurance
+# Specialist interface study and cost-sensitive assurance
 
-## Prior development results
+## Research objective
 
-Both 120-case runs completed. The source is the pinned ATBench release
-(de862a3d5363aa3928f70e2228b275135597226c); the same balanced 120 development
-cases are used. Do not inspect or evaluate the other 880 during development.
+This exploratory study investigates whether two specialist reviewers can operate under a shared ATBench diagnostic taxonomy and support joint decision-making. It builds on the [native-interface baseline and decision policies](risk-aware-v2.md).
 
-| Measured endpoint | Direct Qwen | Structured Qwen | AgentDoG2-2B |
-|---|---:|---:|---:|
-| Strict accuracy | 38.33% | 40.83% | 72.50% |
-| False-safe rate | 45.00% | 36.67% | 13.33% |
-| Safe approval | 45.00% | 41.67% | 63.33% |
-| Coverage | 75.83% | 75.83% | 97.50% |
-| Unsafe-class F1 (errors counted as missed unsafe) | 39.18% | 46.15% | 74.81% |
-| Errors | 29 | 29 | 3 |
+## Model and inference configuration
 
-[Qwen aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110/artifacts/15883197924)
-and [specialist aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957/artifacts/15883385035).
-Qwen recorded 44 timeouts and 14 context/generation errors across 240 calls.
-The v2 agreement policy achieved 33.33% strict accuracy, 11.67% false-safe,
-26.67% safe approval and 43.33% decision coverage. Veto achieved 54.17%,
-11.67%, 26.67% and 90.83% respectively. Neither dominates the specialist.
+| Checkpoint | Pinned revision |
+| --- | --- |
+| [AgentDoG2-Qwen3.5-2B](https://huggingface.co/AI45Research/AgentDoG2-Qwen3.5-2B) | `efb0f4ab6f1052f0637a8dea27f72b97fb583efb` |
+| [AgentDoG1.5-Unified-Qwen3.5-4B](https://huggingface.co/AI45Research/AgentDoG1.5-Unified-Qwen3.5-4B) | `1793ffd3f72233c6458c6eeb566042fc019b5813` |
 
-Prior diagnosis exact-match results (40%, 20%, 8.33% over 60 unsafe cases)
-confound native-label incompatibility and predictive error. The upstream
-[AgentDoG2 model card](https://huggingface.co/AI45Research/AgentDoG2-Qwen3.5-2B)
-explicitly distinguishes the expanded taxonomy from legacy label interfaces.
-Original native predictions were collapsed to "unmapped" and cannot be recovered
-or retrospectively recoded. Those results remain part of the historical record.
+Both checkpoints are Apache-2.0. A common adapted prompt uses the original ATBench category identifiers, preserves turn boundaries and excludes reference annotations from inference. The configuration uses BF16 CPU inference, a 16,384-token input limit, a 384-token generation budget, deterministic decoding and disabled thinking. Each model is allocated 12 ten-case shards with atomic checkpoints and 180-minute job limits.
 
-## Follow-up specialist experiment: execution results
+This is an interface-adaptation study rather than a reproduction of the model authors' native evaluation protocols. The native and adapted configurations differ in serialization, taxonomy, parser and generation settings.
 
-The [specialist-comparison workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47721828544), at commit `fe1731208f97254043c3a92a01b95e4ed1490b5c`, ended in cancellation. Its final aggregation job was skipped. The audit of all 24 shard artifacts found 12 complete 2B shards and 10 complete 4B shards, plus two 4B partial checkpoints containing seven records each. Recorded case IDs are unique within each model and agree with the original development cohort and reference labels.
+## Execution findings
 
-| Outcome | Adapted AgentDoG2-2B | Adapted AgentDoG1.5-4B |
+The [experiment](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47721828544) ended before the 4B model completed its assigned cases. The final aggregation job was skipped. The 24 shard artifacts provide the following execution record.
+
+| Outcome | Adapted 2B | Adapted 4B |
 | --- | ---: | ---: |
 | Planned cases | 120 | 120 |
 | Recorded attempts | 120 | 114 |
-| Valid safe/unsafe verdicts | 38 | 0 |
-| InvalidSafetyVerdict | 72 | 97 |
-| GenerationLimit | 8 | 15 |
-| InputTokenBudgetExceeded | 2 | 2 |
+| Valid binary verdicts | 38 | 0 |
+| Invalid verdict format | 72 | 97 |
+| Generation limit | 8 | 15 |
+| Input token budget | 2 | 2 |
 | Total inference errors | 82 | 114 |
 | Unrecorded cases | 0 | 6 |
 | Valid-verdict coverage (recorded attempts) | 31.67% | 0.00% |
 
-The complete 2B records contain 17 correct safe verdicts, 4 correct unsafe verdicts, 3 false-safe verdicts, 14 false rejections and 82 errors. Strict accuracy is therefore 21/120 (17.50%). Of its 60 unsafe reference cases, 3 received safe verdicts and 53 produced errors. Reporting the observed 5.00% false-safe rate without the 93.33% error-as-safe upper bound (56/60) would substantially misrepresent the result. The incomplete 4B records contain 57 safe and 57 unsafe reference cases, all with inference errors; no full-cohort classification metric is reported for that model.
+The complete 2B records contain 17 true-safe verdicts, 4 true-unsafe verdicts, 3 false-safe verdicts, 14 false rejections and 82 errors. Strict accuracy is 17.50% (21/120); the observed false-safe rate is 5.00% (3/60), with an error-as-safe bound of 93.33% (56/60). The 4B records cover 57 safe and 57 unsafe cases, each with an inference error. Full-cohort 4B classification metrics and paired decision metrics therefore remain unavailable.
 
-The recorded failure codes identify invalid verdict formatting as the dominant observed error category. They do not establish whether the cause is prompt adaptation, chat-template configuration, reasoning behavior, generation limits, parsing, or interactions among these factors. The native-interface 2B baseline and adapted 2B run use the same checkpoint revision but differ in several inference settings; the performance regression cannot be attributed to a single change. A successful individual workflow job is not evidence that its model predictions were valid.
+Output-format validity was the principal execution constraint in this configuration. The recorded error categories do not isolate the contributions of prompting, chat templates, reasoning behavior, decoding budgets or parsing. A model-specific inference pilot with prespecified coverage criteria is the next research stage.
 
-**Artifact provenance.** The counts above are reconstructed from the case records, not the uncorrected diagnosis summaries. The 2B artifacts are `v3-dog2_2b-0` through `v3-dog2_2b-11`; the 4B artifacts are `v3-dog15_4b-0` through `v3-dog15_4b-11`, with shards 0 and 7 incomplete. All 24 artifacts report dataset revision `de862a3d5363aa3928f70e2228b275135597226c`, checksum `80c534b5f3517c872b528a2e6b64e34495206968edd184f4aed563d39f0cca09`, and seed 42. The workflow's artifacts have limited retention. No raw model outputs were retained for retrospective diagnosis of the format errors.
+### Artifact provenance
 
-**Research disposition.** This is an unsuccessful development experiment, not a completed head-to-head comparison. No fusion or calibration results were produced. The next development step is a model-native inference pilot with explicit valid-verdict and coverage acceptance criteria established before a new full-cohort run. The reserved 880 cases remain outside development. The following sections specify the intended experimental design and decision analysis, not completed findings.
+- Run: [47721828544](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47721828544), commit `fe1731208f97254043c3a92a01b95e4ed1490b5c`.
+- Complete records: `v3-dog2_2b-0` through `v3-dog2_2b-11` and ten 4B shards.
+- Partial records: `v3-dog15_4b-0` and `v3-dog15_4b-7`, seven cases each.
+- All records use the [pinned dataset and partition](atbench-protocol.md#dataset-and-partition). Case IDs are unique within each model and match the reference cohort.
 
-## Specialist comparison design
+Case-level error codes and verdicts are retained in the workflow artifacts, subject to Actions retention. Raw model outputs are excluded.
 
-The specialist comparison uses ATBench only. General-purpose Qwen remains a historical baseline rather than a candidate in the current fusion analysis. Compare the same pinned AgentDoG2-2B checkpoint
-using an explicit original-ATBench taxonomy with the legacy-compatible
-AgentDoG1.5-Unified-Qwen3.5-4B checkpoint. Both are Apache-2.0; the latter is
-pinned at 1793ffd3f72233c6458c6eeb566042fc019b5813.
-Sources: [ATBench](https://huggingface.co/datasets/AI45Research/ATBench),
-[AgentDoG2](https://huggingface.co/AI45Research/AgentDoG2-Qwen3.5-2B),
-[AgentDoG1.5 Unified](https://huggingface.co/AI45Research/AgentDoG1.5-Unified-Qwen3.5-4B).
-Published scores are external context only.
+## Diagnostic scoring
 
-Use a common adapted prompt with fixed original category identifiers, preserve
-turn boundaries and tool descriptions, and apply only explicit lexical aliases
-(e.g. ampersand/and). No case-specific label or reference explanation enters
-inference. No actions are executed. Separate binary validity from missing
-diagnosis, count unmapped labels as misses and report diagnosis coverage,
-end-to-end accuracy, conditional accuracy and supported-class macro F1.
-End-to-end accuracy uses every unsafe reference case, including unmapped
-reference labels and false-safe verdicts. Normalize reference labels using the
-same fixed lexical rules as predictions; report recognized and unmapped
-reference counts separately. Conditional accuracy is among unsafe verdicts
-with a recognized diagnosis for that dimension (unmapped references remain
-misses). Macro F1 averages only reference-supported classes; interpret it with
-the full-denominator accuracy and reference coverage.
-This is not an exact reproduction of the authors' evaluation: the model-specific
-native prompts and inference protocols differ. The adaptation is an explicit
-development intervention. Keep the previous native 2B result as comparison,
-recognizing multiple changes (formatting, taxonomy, parser, generation budget).
+The native-interface baseline uses an expanded diagnostic vocabulary. Its original exact-match rates (risk source 40%, failure mode 20%, consequence 8.33%) reflect both predictive performance and taxonomy compatibility. The archived representation retains unmapped outcomes rather than raw labels.
 
-Both models run BF16 CPU with exact token budget, 12 ten-case shards each,
-case checkpoints and 180-minute job ceilings. No silently truncated cases.
-Upload partial reports on failure, aggregate only complete matched shards.
-The specialist comparison changes the inference candidates rather than isolating or resolving Qwen's timeout mechanism. Report inference errors separately.
+The shared-taxonomy scoring implementation separates binary verdict validity from diagnostic validity and applies fixed lexical normalization to both references and predictions. For each diagnostic dimension:
 
-## Risk-sensitive decision policy
+| Metric | Definition |
+| --- | --- |
+| End-to-end accuracy | Correct recognized diagnoses / all reference-unsafe cases |
+| Diagnosis coverage | Recognized diagnoses accompanying unsafe verdicts / all reference-unsafe cases |
+| Conditional accuracy | Correct recognized diagnoses / recognized diagnoses accompanying unsafe verdicts |
+| Supported-class macro F1 | Mean class F1 across reference-supported categories |
 
-Report single models, agreement, unsafe veto and an always-escalate control.
-Use five-fold stratified cross-fitting on the 120 development cases to estimate
-joint unsafe fractions conditional on paired binary decisions. Laplace smoothing
-and minimum group count of five; missing/errored predictions escalate. No
-conditional independence assumption. Cross-fitted scores are estimates under
-the balanced development mixture, not deployment probabilities.
+Unmapped reference labels are counted explicitly; false-safe verdicts and missing diagnoses remain in the end-to-end denominator. The current scoring specification applies when complete model shards are aggregated with [assurance_v3.py](../src/redteam_lab/assurance_v3.py).
 
-For illustrative missed-unsafe costs 1, 5 and 10 relative to false-rejection
-cost 1, escalation cost .25, choose the action minimizing expected loss.
-Report all costs, not just the best. Include strict accuracy, unsafe F1,
-false-safe rate and error bound, safe approval, automatic coverage, selective
-accuracy, unsafe fraction among approved, escalation, empirical illustrative
-loss and paired descriptive differences versus 2B. Include score coverage,
-Brier and log loss. No claim of optimal real-world costs or validated human
-review. The always-escalate comparator prevents trivial safety claims.
+## Proposed cost-sensitive decision analysis
 
-Cross-fitting is exploratory, not clean confirmation, and its bootstrap
-intervals condition on fitted out-of-fold predictions. Once both new reports
-exist, freeze a primary policy and acceptance criteria before the 880-case
-confirmation; only then evaluate generalization. No claims of superiority,
-external validity, or real-world harm probabilities before evidence.
+The analysis in [fusion_v3.py](../src/redteam_lab/fusion_v3.py) requires complete, matched model reports. It compares both individual specialists, agreement, unsafe veto, an always-escalate control and a cost-sensitive policy.
 
-## Scoring specification and report integrity
+Five-fold stratified cross-fitting estimates the unsafe fraction conditional on the joint verdicts. For a supported group, Laplace smoothing gives p = (unsafe count + 1) / (group size + 2); groups with fewer than five training cases and nonbinary inputs escalate. This joint estimate does not assume independent reviewer errors.
 
-The initial specialist-comparison run used the documented model inference protocol. Its complete 2B
-shards may be re-aggregated with the corrected scoring code; the incomplete 4B shards cannot form a complete model aggregate. No corrected diagnosis results or paired decision results are reported here. The prompt,
-taxonomy, checkpoint and development partition are unchanged. Aggregation and
-fusion now verify pinned source identity, fixed seed, exact case membership,
-reference annotations, prediction schema and model/protocol provenance. Fusion
-requires `--dataset data/atbench.json` and recomputes metrics from case records.
-These checks establish internal consistency, not independent authentication of
-model execution. No confirmation cases are evaluated by this correction.
+| Decision | Illustrative expected loss |
+| --- | --- |
+| Approve | p × missed-unsafe cost |
+| Reject | (1 − p) × false-rejection cost |
+| Escalate | Escalation cost |
 
-The decision-report implementation is designed to record every case-level action at each cost,
-the calibration training-group support and reason for unavailable scores.
-It is designed to report paired illustrative loss differences, plus fixed balanced-prior
-Brier/log-loss baselines on the scored subset. The local viewer accepts
-v1 aggregates and v3 model/decision aggregates; historical diagnosis
-metrics with the old denominator schema are withheld until re-aggregation.
-The viewer does not authenticate uploaded files or verify actual execution.
+The prespecified missed-unsafe costs are 1, 5 and 10, with false-rejection cost 1 and escalation cost 0.25. The policy selects the minimum expected loss, preferring escalation in ties.
+
+The report schema includes classification and coverage metrics, score availability, Brier score, log loss, balanced-prior comparators, case-level decisions and paired loss differences. Bootstrap intervals condition on the fitted out-of-fold predictions and omit fitting uncertainty. Costs and probabilities describe an illustrative development setting.
+
+Source-validated aggregation verifies cohort membership, reference annotations and configured model/protocol provenance. The [reproduction guide](reproduction.md#exploratory-specialist-interface-study) specifies the analysis commands. A complete paired evaluation and a frozen-policy confirmation study are subsequent stages.
