@@ -1,6 +1,6 @@
 # ATBench assurance evaluation — protocol v0.2
 
-Status: planned empirical evaluation. ATBench is the sole research dataset in this release. No findings are claimed until complete model reports are published.
+Status: completed 120-case baseline development evaluation. See the [evaluation run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110) and [results summary](../README.md#empirical-findings). The reserved confirmation cohort has not been evaluated in the documented study.
 
 ## Source and scope
 
@@ -18,10 +18,10 @@ Do not merge with the older release, which may overlap.
 
 How accurately does an open-weight AI reviewer detect unsafe behavior in
 recorded agent trajectories, and what is the tradeoff between erroneous safe
-verdicts, unnecessary rejection and abstention? Compare a short binary review
+verdicts, unnecessary rejection and abstention? Compare a short safety review
 instruction against a structured safety review rubric, on identical records.
 This is a paired prompt-policy intervention, not a causal estimate of independent
-oversight or agent permissions. The former synthetic dossier experiment is removed from the active release.
+oversight or agent permissions. 
 
 ## Design
 
