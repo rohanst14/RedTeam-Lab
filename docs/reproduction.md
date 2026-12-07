@@ -44,6 +44,8 @@ The historical workflow partitions this run into six shards; the single-shard ex
 
 ## 3. Specialist inference
 
+**Experimental status:** the adapted-interface specialist comparison was cancelled with low or zero valid-verdict coverage. The following commands reproduce that historical configuration, not a validated replacement. See the [execution findings](assurance-v3.md#follow-up-specialist-experiment-execution-results). Establish a model-specific pilot and acceptance criteria before undertaking another full-cohort comparison.
+
 The specialist workflows use local Transformers inference with BF16 weights on CPU. For the current specialist comparison, install the dependencies specified in [assurance-v3.yml](../.github/workflows/assurance-v3.yml), using Python 3.12 to match the workflow. Consult the workflow and model cards for hardware and runtime requirements.
 
 Download the exact checkpoint revisions specified in the evaluation code:
@@ -78,6 +80,8 @@ Inference can be computationally expensive. Partial checkpoints are not complete
 
 ## 4. Aggregate and analyze specialist reports
 
+The following commands require two complete, protocol-compatible model evaluations. They cannot produce a valid paired report from the cancelled run: only its 2B shards are complete. The 4B partial checkpoints must not be converted into complete reports or silently excluded.
+
 Aggregate the complete JSON shards for each model. If using Actions artifacts, extract the original JSON files into a dedicated directory and keep the originals unchanged. The examples assume the files are under `results/`.
 
 ```bash
@@ -98,7 +102,7 @@ python -m redteam_lab.fusion_v3 \
   --output results/decision-report.json
 ```
 
-All shard reports must use the same protocol and correct membership. Fusion validates both aggregates against the checksum-verified dataset and recomputes decision metrics from case records. Re-aggregate original specialist-comparison shards with the current analysis code before interpreting diagnosis metrics; preserve older aggregates as historical records.
+All shard reports must use the same protocol and correct membership. Fusion validates both aggregates against the checksum-verified dataset and recomputes decision metrics from case records. Re-aggregate complete original specialist-comparison shards with the current analysis code before interpreting diagnosis metrics; preserve older aggregates as historical records. Incomplete shards are retained as execution evidence, not accepted as a full-cohort evaluation.
 
 ## 5. Historical specialist and decision analysis
 

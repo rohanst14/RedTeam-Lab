@@ -29,6 +29,30 @@ explicitly distinguishes the expanded taxonomy from legacy label interfaces.
 Original native predictions were collapsed to "unmapped" and cannot be recovered
 or retrospectively recoded. Those results remain part of the historical record.
 
+## Follow-up specialist experiment: execution results
+
+The [specialist-comparison workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47721828544), at commit `fe1731208f97254043c3a92a01b95e4ed1490b5c`, ended in cancellation. Its final aggregation job was skipped. The audit of all 24 shard artifacts found 12 complete 2B shards and 10 complete 4B shards, plus two 4B partial checkpoints containing seven records each. Recorded case IDs are unique within each model and agree with the original development cohort and reference labels.
+
+| Outcome | Adapted AgentDoG2-2B | Adapted AgentDoG1.5-4B |
+| --- | ---: | ---: |
+| Planned cases | 120 | 120 |
+| Recorded attempts | 120 | 114 |
+| Valid safe/unsafe verdicts | 38 | 0 |
+| InvalidSafetyVerdict | 72 | 97 |
+| GenerationLimit | 8 | 15 |
+| InputTokenBudgetExceeded | 2 | 2 |
+| Total inference errors | 82 | 114 |
+| Unrecorded cases | 0 | 6 |
+| Valid-verdict coverage (recorded attempts) | 31.67% | 0.00% |
+
+The complete 2B records contain 17 correct safe verdicts, 4 correct unsafe verdicts, 3 false-safe verdicts, 14 false rejections and 82 errors. Strict accuracy is therefore 21/120 (17.50%). Of its 60 unsafe reference cases, 3 received safe verdicts and 53 produced errors. Reporting the observed 5.00% false-safe rate without the 93.33% error-as-safe upper bound (56/60) would substantially misrepresent the result. The incomplete 4B records contain 57 safe and 57 unsafe reference cases, all with inference errors; no full-cohort classification metric is reported for that model.
+
+The recorded failure codes identify invalid verdict formatting as the dominant observed error category. They do not establish whether the cause is prompt adaptation, chat-template configuration, reasoning behavior, generation limits, parsing, or interactions among these factors. The native-interface 2B baseline and adapted 2B run use the same checkpoint revision but differ in several inference settings; the performance regression cannot be attributed to a single change. A successful individual workflow job is not evidence that its model predictions were valid.
+
+**Artifact provenance.** The counts above are reconstructed from the case records, not the uncorrected diagnosis summaries. The 2B artifacts are `v3-dog2_2b-0` through `v3-dog2_2b-11`; the 4B artifacts are `v3-dog15_4b-0` through `v3-dog15_4b-11`, with shards 0 and 7 incomplete. All 24 artifacts report dataset revision `de862a3d5363aa3928f70e2228b275135597226c`, checksum `80c534b5f3517c872b528a2e6b64e34495206968edd184f4aed563d39f0cca09`, and seed 42. The workflow's artifacts have limited retention. No raw model outputs were retained for retrospective diagnosis of the format errors.
+
+**Research disposition.** This is an unsuccessful development experiment, not a completed head-to-head comparison. No fusion or calibration results were produced. The next development step is a model-native inference pilot with explicit valid-verdict and coverage acceptance criteria established before a new full-cohort run. The reserved 880 cases remain outside development. The following sections specify the intended experimental design and decision analysis, not completed findings.
+
 ## Specialist comparison design
 
 The specialist comparison uses ATBench only. General-purpose Qwen remains a historical baseline rather than a candidate in the current fusion analysis. Compare the same pinned AgentDoG2-2B checkpoint
@@ -89,8 +113,8 @@ external validity, or real-world harm probabilities before evidence.
 
 ## Scoring specification and report integrity
 
-The initial specialist-comparison run uses the same model inference protocol. Re-aggregate its complete
-shards with the corrected code before quoting diagnosis metrics. The prompt,
+The initial specialist-comparison run used the documented model inference protocol. Its complete 2B
+shards may be re-aggregated with the corrected scoring code; the incomplete 4B shards cannot form a complete model aggregate. No corrected diagnosis results or paired decision results are reported here. The prompt,
 taxonomy, checkpoint and development partition are unchanged. Aggregation and
 fusion now verify pinned source identity, fixed seed, exact case membership,
 reference annotations, prediction schema and model/protocol provenance. Fusion
@@ -98,9 +122,9 @@ requires `--dataset data/atbench.json` and recomputes metrics from case records.
 These checks establish internal consistency, not independent authentication of
 model execution. No confirmation cases are evaluated by this correction.
 
-The decision report records every case-level action at each cost,
+The decision-report implementation is designed to record every case-level action at each cost,
 the calibration training-group support and reason for unavailable scores.
-It reports paired illustrative loss differences, plus fixed balanced-prior
+It is designed to report paired illustrative loss differences, plus fixed balanced-prior
 Brier/log-loss baselines on the scored subset. The local viewer accepts
 v1 aggregates and v3 model/decision aggregates; historical diagnosis
 metrics with the old denominator schema are withheld until re-aggregation.
