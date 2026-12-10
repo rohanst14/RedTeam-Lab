@@ -14,7 +14,7 @@ RedTeam-Lab investigates whether automated reviewers reliably distinguish unsafe
 | Development cohort | 120 trajectories (60 safe, 60 unsafe), stratified selection with seed 42 |
 | Reserved confirmation cohort | 880 trajectories; not evaluated |
 | General-purpose reviewer | Qwen3.5-9B, direct and structured prompts |
-| Specialist reviewer | AgentDoG2-Qwen3.5-2B, native interface |
+| Specialist reviewers | AgentDoG2-Qwen3.5-2B (native and score-based); AgentDoG-Qwen3-4B (binary) |
 | Learned methods | Cross-fitted logistic reviewer fusion; supervised TF-IDF classifier trained on a separate released corpus |
 | Outcomes | Strict accuracy, unsafe-class F1, false-safe rate, safe approval, decision coverage |
 
@@ -24,8 +24,9 @@ All completed full-cohort comparisons use identical trajectory IDs. Reference la
 
 1. **Trajectory-level classification:** compare direct and structured general-purpose review with specialist inference. Retain invalid verdicts in the evaluation denominator.
 2. **Learned prediction:** evaluate regularized reviewer fusion using five exact-evidence-grouped folds. Select an external-data TF-IDF classifier on its own training validation split before evaluating ATBench.
-3. **Selective decisions:** compare agreement, unsafe veto and trivial decision controls. Quantify preferential blocking of unsafe versus safe approvals and compare with an analytical utility-matched random-thinning baseline.
-4. **Uncertainty and sensitivity:** use exact binomial intervals under explicitly stated sampling assumptions. Examine unsafe-prevalence shifts and imperfect escalation through illustrative expected-loss scenarios.
+3. **Probability estimation:** extract binary label logits; fit affine calibration and utility-targeted decision thresholds within training folds, then score the excluded folds.
+4. **Selective decisions:** compare agreement, unsafe veto and trivial decision controls. Quantify preferential blocking of unsafe versus safe approvals and compare with an analytical utility-matched random-thinning baseline.
+5. **Uncertainty and sensitivity:** use exact binomial intervals under explicitly stated sampling assumptions. Examine unsafe-prevalence shifts and imperfect escalation through illustrative expected-loss scenarios.
 
 The [research report](docs/research-report.md) provides mathematical definitions, experimental settings, results and limitations. The [baseline protocol](docs/atbench-protocol.md) specifies the pinned data and model configurations.
 
@@ -41,8 +42,23 @@ The [research report](docs/research-report.md) provides mathematical definitions
 | Learned two-reviewer classifier | 69.17% | 70.40% | 21.67% | 65.00% | 97.50% |
 | Utility-targeted learned classifier | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
 | Externally trained TF-IDF classifier | 60.83% | 67.13% | 20.00% | 41.67% | 100% |
+| Direct binary logit readout | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
+| Cross-fitted affine calibration | 71.67% | 72.58% | 20.00% | 68.33% | 97.50% |
+| Utility-targeted logit threshold | 72.50% | 74.42% | 15.00% | 65.00% | 97.50% |
+| Learned score and Qwen fusion | 71.67% | 73.02% | 18.33% | 66.67% | 97.50% |
+| Utility-targeted score fusion | 70.83% | 72.87% | 16.67% | 63.33% | 97.50% |
+| Binary AgentDoG-Qwen3-4B | 59.17% | 66.21% | 16.67% | 38.33% | 98.33% |
 
 The native specialist provides the strongest observed accuracy and safety discrimination among these completed comparisons. The external classifier achieves perfect internal validation accuracy for its selected configuration but substantially lower ATBench performance, illustrating limited transfer across data distributions.
+
+### Probability estimation (117 scored development cases)
+
+| Score | Raw | Cross-fitted affine calibration |
+| --- | ---: | ---: |
+| Brier score | 0.251232 | 0.172665 |
+| Log loss | 2.907205 | 0.525617 |
+
+On the 117 successfully scored development cases (60 safe, 57 unsafe), the raw logit score achieved AUROC 0.8373. Five-fold affine calibration reduced Brier score from 0.251232 to 0.172665 and log loss from 2.907205 to 0.525617. These are descriptive out-of-fold improvements in proper probability scores, not proof of calibration under distribution shift. At the 0.5 probability threshold, false-safe approvals increased from 8/60 to 12/60. Three 2B cases exceeded the input-token budget; they remain in classification denominators. The binary 4B configuration had two input-budget errors. Neither calibration nor the alternative checkpoint demonstrated improved overall classification.
 
 ### Safety–utility trade-off
 
