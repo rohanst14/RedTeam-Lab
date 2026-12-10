@@ -21,6 +21,39 @@ PY
 
 The loader checks the pinned source SHA-256 and release schema. Keep the source dataset, model weights and raw trajectories outside version control. The tests use small schema mocks and are not benchmark measurements.
 
+## Current method: reproduce the corrected V5 audit (no model inference)
+
+The [V5 methodology](selective-decision-methodology.md) and [measured report](selective-audit-results.md) are the current statistical analysis. They reanalyze the same 120 historical cases; they do not demonstrate improved model performance. The [successful audit run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48456715439) verifies the two archive checksums, checks the source and matched cases, runs tests and compares exact intervals with SciPy.
+
+With an authenticated GitHub CLI, run these commands after the source-verification step above:
+
+```bash
+mkdir -p results
+gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883197924/zip > results/qwen.zip
+gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883385035/zip > results/guard.zip
+echo 'f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada  results/qwen.zip' | sha256sum -c -
+echo 'cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f  results/guard.zip' | sha256sum -c -
+python - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+for archive, name in [('qwen', 'atbench-development.json'),
+                      ('guard', 'specialist-development.json')]:
+    with ZipFile(f'results/{archive}.zip') as z:
+        if z.namelist() != [name]:
+            raise ValueError('Unexpected archive members')
+        Path('results', name).write_bytes(z.read(name))
+PY
+python -m redteam_lab.selective_audit \
+  --dataset data/atbench.json \
+  --qwen results/atbench-development.json \
+  --guard results/specialist-development.json \
+  --output results/selective-audit.json
+```
+
+Compare the generated report to the versioned [audit JSON](results/selective-audit.json). The published file preserves the actual audit output, not raw per-case predictions. The historical Actions artifacts have finite retention; if they expire, this archival reproduction route requires a separately preserved original copy or a new, explicitly identified inference run. Do not substitute synthetic records or treat rerun scores as the original measurements.
+
+The [audit workflow](../.github/workflows/selective-audit.yml) contains the complete SciPy cross-check. The original model runs, V4 pilot and legacy commands below are retained for historical reproducibility. Full-development expansion and confirmation are on hold as documented in [methodological review](methodological-review.md); do not launch further experiments from the historical examples until the revised protocol is approved.
+
 ## Historical baselines and decision analysis
 
 ### General-purpose baseline
@@ -88,7 +121,7 @@ The native-interface and adapted-interface studies use distinct report schemas. 
 
 The commands in this section reproduce the exploratory configuration described in the [interface study](assurance-v3.md#execution-findings). A model-specific inference pilot precedes any new full-cohort experiment.
 
-The specialist workflows use local Transformers inference with BF16 weights on CPU. For the current specialist comparison, install the dependencies specified in [assurance-v3.yml](../.github/workflows/assurance-v3.yml), using Python 3.12 to match the workflow. Consult the workflow and model cards for hardware and runtime requirements.
+The specialist workflows use local Transformers inference with BF16 weights on CPU. For the historical v3 specialist comparison, install the dependencies specified in [assurance-v3.yml](../.github/workflows/assurance-v3.yml), using Python 3.12 to match the workflow. Consult the workflow and model cards for hardware and runtime requirements.
 
 Download the exact checkpoint revisions specified in the evaluation code:
 
@@ -150,4 +183,4 @@ Aggregation and fusion validate exact cohort membership against the pinned datas
 
 The [interactive report viewer](https://rohanst14.github.io/RedTeam-Lab/) loads supported aggregate JSON reports locally in the browser. It presents reported metrics and provenance with basic structural checks. The Python aggregation tools perform source and cohort validation.
 
-Consult the [evaluation protocol](atbench-protocol.md) for metric definitions and the [interface study](assurance-v3.md) for the proposed decision analysis.
+Consult the [current selective-decision methodology](selective-decision-methodology.md) for current estimands, uncertainty assumptions and the limitations of the historical results. The [evaluation protocol](atbench-protocol.md) and [interface study](assurance-v3.md) describe earlier experiments.
