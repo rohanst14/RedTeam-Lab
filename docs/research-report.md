@@ -27,6 +27,8 @@ A learned combination uses one-hot encoded frozen reviewer verdicts, regularized
 
 A separate supervised experiment uses the [AgentDoG1.0 BinarySafety training corpus](https://huggingface.co/datasets/AI45Research/AgentDoG1.0-Training-Data). After extracting and normalizing evidence, collapsing exact duplicates, excluding conflicts and screening overlap with development inputs (exact equality and TF-IDF cosine >=0.95), 2,000 of 4,000 training records remain, 1,000 per class. Four word or word/character TF-IDF logistic pipelines (C=1 or 10) are compared on a stratified 80/20 training-corpus split, selecting by balanced accuracy, then false-safe rate. The selected word-only C=1 pipeline is refitted on all retained training records and evaluated at threshold 0.5 on the development cohort. No ATBench labels enter fitting or selection. This is sparse supervised classification, not LLM weight fine-tuning.
 
+The [supervised transformer protocol](transformer-classification.md) specifies a separate full-encoder training experiment with trajectory-level pooling and group-disjoint validation. Its outcomes are not included in the completed result tables.
+
 ### 3.2 Metrics and uncertainty
 
 Let Y=1 denote reference-unsafe behavior, A approval, R rejection and E escalation (including errors and abstentions).
