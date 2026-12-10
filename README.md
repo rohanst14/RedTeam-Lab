@@ -45,9 +45,13 @@ Agreement and unsafe-veto policies illustrate a safety–utility trade-off: fewe
 
 An exploratory [specialist interface study](docs/assurance-v3.md) compared AgentDoG2-2B and AgentDoG1.5-4B under a shared ATBench taxonomy. Valid-verdict coverage was 31.67% and 0%, respectively, among recorded attempts; the 4B evaluation ended before all cases were recorded. The technical report documents the execution outcomes and specifies a proposed cross-fitted, cost-sensitive decision analysis. A complete paired result remains outstanding.
 
-### Confirmation readiness (proposed next stage)
+### Verified development audit and staged assurance study
 
-The [readiness protocol](docs/confirmation-readiness.md) specifies a development-only audit of existing paired results, model-specific coverage gates, and decision sensitivity to unsafe prevalence and imperfect escalation. This work does not report confirmation results; the reserved 880 cases remain outside the new analysis.
+The [completed historical audit](docs/development-audit.md) verified both archived aggregate checksums and the pinned ATBench release, then recomputed five decision policies and all 45 illustrative loss scenarios. Download the [measured audit JSON](docs/results/readiness-development.json) or explore it in the [interactive viewer](https://rohanst14.github.io/RedTeam-Lab/).
+
+The unsafe-veto policy eliminated only one additional false-safe approval (7/60 versus 8/60 for the native specialist) while removing 22 legitimate approvals (16/60 versus 38/60). Its worst-case escalation bound remained 11/60. The observed improvement is not enough to establish a generally better assurance policy. The specialist alone passed the proposed individual-reviewer coverage gate.
+
+The [staged evaluation protocol](docs/staged-assurance.md) implements a model-specific 20-case pilot, gated 120-case development evaluation, joint-error analysis, and explicit frozen-plan confirmation commands. The [pilot workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) is a new experiment; consult its actual status and results. No pilot or confirmation scores are claimed here. The reserved 880 cases remain outside the new measured audit.
 
 ## Reproducibility
 
@@ -73,6 +77,8 @@ These findings describe a balanced development cohort of simulated trajectories 
 | [Evaluation protocol](docs/atbench-protocol.md) | Dataset, cohort selection, baseline settings and metrics |
 | [Decision-policy study](docs/risk-aware-v2.md) | Specialist configuration, agreement, veto and calibration |
 | [Specialist interface study](docs/assurance-v3.md) | Execution analysis, diagnosis and proposed cost-sensitive policy |
+| [Verified development audit](docs/development-audit.md) | Measured historical decision trade-offs and source integrity |
+| [Staged assurance protocol](docs/staged-assurance.md) | Pilot, development gates and frozen confirmation workflow |
 | [Reproduction guide](docs/reproduction.md) | Setup and experimental procedures |
 | [Source](src/redteam_lab/) · [Tests](tests/) · [Workflows](.github/workflows/) | Implementation and automated validation |
 | [Interactive report viewer](https://rohanst14.github.io/RedTeam-Lab/) | Local inspection of aggregate JSON reports |
