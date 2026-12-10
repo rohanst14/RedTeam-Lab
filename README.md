@@ -4,7 +4,7 @@
 
 RedTeam-Lab studies how reliably automated reviewers identify unsafe behavior in recorded AI-agent trajectories. Using the published [ATBench](https://huggingface.co/datasets/AI45Research/ATBench) benchmark, the project compares general-purpose and specialist reviewers and examines the trade-off between missed unsafe behavior, unnecessary rejection and escalation. Evaluation is performed offline on recorded evidence, without executing agent actions.
 
-> **Research status:** The corrected [v5 methodology](docs/selective-decision-methodology.md) and [verified results](docs/selective-audit-results.md) are available. Historical analysis is descriptive; further inference and reserved confirmation remain on hold pending model-interface and study-design qualification.
+> **Research status:** The corrected [v5 methodology](docs/selective-decision-methodology.md) and [verified results](docs/selective-audit-results.md) are available. Historical analysis is descriptive; new development-only experiments are exploratory, and reserved confirmation remains on hold pending model-interface and study-design qualification.
 
 ## Experimental design
 
@@ -54,6 +54,12 @@ The [revised methodology](docs/selective-decision-methodology.md) replaces the e
 **Main negative finding:** of native-specialist approvals, veto blocks 22/38 reference-safe cases (57.89%) but only 1/8 reference-unsafe cases (12.50%). Conditional blocking selectivity is -45.39 percentage points (conservative simultaneous 95% interval -75.41 to +18.91 under an unverified independent item-sampling model). The in-sample utility-matched random thinning comparator expects 5.61% false-safe approvals versus veto's observed 11.67%. These results do not establish an improved safety policy or population-level inferiority.
 
 The earlier [historical audit](docs/development-audit.md) and [v4 pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) remain available as historical evidence. Full-development expansion and confirmation remain on hold; no held-out scores are claimed.
+
+### Development model-performance comparisons
+
+A subsequent [completed 120-case learned-fusion experiment](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459108256) did not improve the native specialist: default-threshold strict accuracy was 69.17% versus 72.50%, while utility-targeted fusion matched the baseline. A separate [20-case score-readout pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48458178961) reproduced the native decisions, with scored-case AUROC 0.79.
+
+The [experimental performance report](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/performance-experiments.md) documents those findings and ongoing full-development score-calibration and binary-specialist checkpoint comparisons. Experimental code is isolated in [PR #4](https://github.com/rohanst14/RedTeam-Lab/pull/4). No new predictive superiority or confirmation score is claimed.
 
 ## Reproducibility
 
