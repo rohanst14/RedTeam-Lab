@@ -125,6 +125,8 @@ def main():
     p.add_argument("--shards",type=int,default=1)
     p.add_argument("--reports",type=Path,nargs="+")
     a=p.parse_args()
+    if a.stage in ("freeze", "run"):
+        p.error("RESEARCH HOLD: confirmation freeze and inference disabled pending methodological review; see docs/methodological-review.md")
     read=lambda path:json.loads(path.read_text())
     rows,sha=load_data(a.dataset)
     dev2,dev15=read(a.dev2),read(a.dev15)
