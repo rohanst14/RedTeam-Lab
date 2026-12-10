@@ -2,7 +2,7 @@ name: Supervised transformer trajectory classification
 on:
   push:
     branches: [research/score-performance-v6]
-    paths: [.github/workflows/transformer-finetune.yml]
+    paths: [.github/workflows/transformer-finetune.yml, src/redteam_lab/transformer_finetune.py, tests/test_transformer_finetune.py]
   workflow_dispatch:
 permissions:
   contents: read
