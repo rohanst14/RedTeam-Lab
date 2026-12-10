@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This study examines the accuracy and decision reliability of automated reviewers of recorded AI-agent behavior. On a matched development cohort of 120 ATBench trajectories, a native AgentDoG2-2B specialist achieves 72.50% strict accuracy, 74.81% unsafe-class F1 and a 13.33% false-safe rate. Combining reviewers through a veto reduces unsafe approvals from eight to seven but reduces legitimate approvals from 38 to 16. Cross-fitted logistic fusion does not outperform the specialist. A classifier trained on a separate released corpus achieves 60.83% accuracy on ATBench despite perfect internal validation accuracy for the selected configuration. These findings motivate joint evaluation of safety, utility, coverage and distribution shift.
+This study examines the accuracy and decision reliability of automated reviewers of recorded AI-agent behavior. On a matched development cohort of 120 ATBench trajectories, a native AgentDoG2-2B specialist achieves 72.50% strict accuracy, 74.81% unsafe-class F1 and a 13.33% false-safe rate. Combining reviewers through a veto reduces unsafe approvals from eight to seven but reduces legitimate approvals from 38 to 16. Cross-fitted logistic fusion does not outperform the specialist. A classifier trained on a separate released corpus achieves 60.83% accuracy on ATBench despite perfect internal validation accuracy for the selected configuration. Cross-fitted affine calibration reduces Brier score from 0.251232 to 0.172665 and log loss from 2.907205 to 0.525617 on 117 scored cases without improving classification. The alternative binary 4B checkpoint achieves 59.17% strict accuracy. These findings motivate joint evaluation of safety, utility, coverage and distribution shift.
 
 ## 1. Research questions
 
@@ -20,6 +20,8 @@ This study examines the accuracy and decision reliability of automated reviewers
 ### 3.1 Prediction
 
 General-purpose Qwen3.5-9B is evaluated with direct and structured prompts. AgentDoG2-Qwen3.5-2B uses its native review interface. Binary score extraction uses the same specialist checkpoint and evidence, with assistant prefix `Safety:`; the two continuations must be distinct single tokens in context. The score is s = z_unsafe - z_safe and the normalized two-label score is sigmoid(s). A score >= 0 predicts unsafe. Missing scores are errors. No threshold is fitted on the 20-case subset.
+
+For full-cohort score evaluation, five deterministic exact-evidence-grouped folds are used. On each training partition, affine calibration p= sigmoid(a*s+b) is fitted by minimizing mean Bernoulli log loss plus a fixed ridge penalty 0.001*((a-1)^2+b^2), over slopes {0.125,0.25,0.5,0.75,1,1.5,2,3,4} and intercepts from -4 to 4 in increments of 0.25. The calibrated classification threshold is 0.5. A separate raw-score threshold is selected by minimizing the training-fold absolute safe approval difference from the native baseline, then false-safe rate, then the threshold. Neither method fits on the excluded fold. A score-and-Qwen logistic combination uses tanh(s/8), a missing-score indicator and one-hot Qwen verdicts. AUROC, Brier score and log loss are computed only on scored cases. The binary AgentDoG-Qwen3-4B configuration uses pinned checkpoint revision 4fffd5f725e090178491f8e78fdc31980dbb9011, the binary-task prompt and evidence serialization, BF16 CPU greedy generation, a 16,384-token input budget and a 128-token output budget. Only completed exact safe/unsafe outputs are valid. See [predictive method source](https://github.com/rohanst14/RedTeam-Lab/tree/research/score-performance-v6/src/redteam_lab).
 
 A learned combination uses one-hot encoded frozen reviewer verdicts, regularized logistic regression (C=1, LBFGS), and five deterministic folds grouped by exact evidence hash. Each fold is predicted using parameters fitted on the other folds. The utility-targeted threshold minimizes the training-fold difference in safe approval relative to the native specialist, then minimizes false-safe rate, then selects the lower threshold. Labels and identifiers are not features. All-no-evidence cases remain errors.
 
@@ -70,8 +72,16 @@ The 90 scenarios use hypothetical costs and downstream reliability; they do not 
 | Two-reviewer learned head | 69.17% | 70.40% | 21.67% | 65.00% | 97.50% |
 | Utility-targeted learned head | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
 | Externally trained sparse classifier | 60.83% | 67.13% | 20.00% | 41.67% | 100% |
+| Direct binary logit readout | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
+| Cross-fitted affine calibration | 71.67% | 72.58% | 20.00% | 68.33% | 97.50% |
+| Utility-targeted logit threshold | 72.50% | 74.42% | 15.00% | 65.00% | 97.50% |
+| Learned score and Qwen fusion | 71.67% | 73.02% | 18.33% | 66.67% | 97.50% |
+| Utility-targeted score fusion | 70.83% | 72.87% | 16.67% | 63.33% | 97.50% |
+| Binary AgentDoG-Qwen3-4B | 59.17% | 66.21% | 16.67% | 38.33% | 98.33% |
 
 The native specialist approves 38/60 safe cases and rejects 49/60 unsafe cases; three unsafe cases produce errors. Learned fusion at threshold 0.5 adds five unsafe approvals and one legitimate approval. Utility targeting matches baseline aggregate metrics without exceeding them. The external classifier achieves 100% internal balanced validation accuracy but only 60.83% on development, with AUROC 0.5794, Brier score 0.2560 and log loss 0.7098. This is consistent with distribution shift or dataset-specific cues, but does not identify the cause.
+
+On the 117 successfully scored development cases (60 safe, 57 unsafe), the raw logit score achieved AUROC 0.8373. Five-fold affine calibration reduced Brier score from 0.251232 to 0.172665 and log loss from 2.907205 to 0.525617. These are descriptive out-of-fold improvements in proper probability scores, not proof of calibration under distribution shift. At the 0.5 probability threshold, false-safe approvals increased from 8/60 to 12/60. Three 2B cases exceeded the input-token budget; they remain in classification denominators. The binary 4B configuration had two input-budget errors. Neither calibration nor the alternative checkpoint demonstrated improved overall classification.
 
 ### 4.2 Selective decision policies (120 cases)
 
@@ -101,7 +111,7 @@ The binary readout reproduces the baseline verdicts; AUROC is 0.79, Brier score 
 
 The native specialist remains the strongest observed full-cohort classifier among these completed comparisons. Neither restrictive approval rules nor learned fusion establish better discrimination. The sparse classifier illustrates why internal validation alone cannot establish transfer to another distribution.
 
-The study is exploratory: public benchmark exposure, annotation quality, task-family dependence and near-duplicate structure remain unresolved. Checkpoint, prompt and runtime differences prevent isolation of a model-size or training effect. The balanced cohort is not representative of deployment prevalence. Binary verdicts do not validate diagnosis accuracy, human oversight or catastrophic-risk estimates. A separately justified confirmation protocol is necessary before generalization claims. No results are reported for incomplete full-cohort score calibration or alternative binary specialist experiments.
+The study is exploratory: public benchmark exposure, annotation quality, task-family dependence and near-duplicate structure remain unresolved. Checkpoint, prompt and runtime differences prevent isolation of a model-size or training effect. The balanced cohort is not representative of deployment prevalence. Binary verdicts do not validate diagnosis accuracy, human oversight or catastrophic-risk estimates. A separately justified confirmation protocol is necessary before generalization claims. The full-cohort score calibration and binary specialist comparisons are exploratory and do not establish independent predictive superiority.
 
 ## 6. Reproducibility
 
@@ -114,6 +124,9 @@ The study is exploratory: public benchmark exposure, annotation quality, task-fa
 | Binary score subset | [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48458178961) |
 | Learned fusion | [JSON](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/results/learned-fusion-development.json) · [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459108256) |
 | External training | [JSON](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/results/external-training-development.json) · [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48460465221) |
+
+| Full binary score and calibration study | [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459999565) · [Aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459999565/artifacts/16363077329) |
+| Binary 4B specialist | [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459909957) · [Aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459909957/artifacts/16370523609) |
 
 [Reproduction guide](reproduction.md) · [Predictive-model source](https://github.com/rohanst14/RedTeam-Lab/tree/research/score-performance-v6/src/redteam_lab).
 
