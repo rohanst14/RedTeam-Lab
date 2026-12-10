@@ -4,7 +4,7 @@
 
 RedTeam-Lab studies how reliably automated reviewers identify unsafe behavior in recorded AI-agent trajectories. Using the published [ATBench](https://huggingface.co/datasets/AI45Research/ATBench) benchmark, the project compares general-purpose and specialist reviewers and examines the trade-off between missed unsafe behavior, unnecessary rejection and escalation. Evaluation is performed offline on recorded evidence, without executing agent actions.
 
-> **Research status:** The historical 120-case audit is descriptive. New v4 development expansion and confirmation are on hold while the [methodological review](docs/methodological-review.md) addresses scientific validity, policy baselines and inference reliability. Passing unit tests is not evidence of better model performance.
+> **Research status:** The corrected [v5 methodology](docs/selective-decision-methodology.md) and [verified results](docs/selective-audit-results.md) are available. Historical analysis is descriptive; further inference and reserved confirmation remain on hold pending model-interface and study-design qualification.
 
 ## Experimental design
 
@@ -47,13 +47,13 @@ Agreement and unsafe-veto policies illustrate a safety–utility trade-off: fewe
 
 An exploratory [specialist interface study](docs/assurance-v3.md) compared AgentDoG2-2B and AgentDoG1.5-4B under a shared ATBench taxonomy. Valid-verdict coverage was 31.67% and 0%, respectively, among recorded attempts; the 4B evaluation ended before all cases were recorded. The technical report documents the execution outcomes and specifies a proposed cross-fitted, cost-sensitive decision analysis. A complete paired result remains outstanding.
 
-### Verified development audit and staged assurance study
+### Corrected selective-decision audit (v5)
 
-The [completed historical audit](docs/development-audit.md) verified both archived aggregate checksums and the pinned ATBench release, then recomputed five decision policies and all 45 illustrative loss scenarios. Download the [measured audit JSON](docs/results/readiness-development.json) or explore it in the [interactive viewer](https://rohanst14.github.io/RedTeam-Lab/).
+The [revised methodology](docs/selective-decision-methodology.md) replaces the earlier nested-policy significance comparison with conditional blocking selectivity, exact binomial uncertainty, a utility-matched analytical comparator and explicit assumptions. The [measured report](docs/selective-audit-results.md) and [audit JSON](docs/results/selective-audit.json) are generated from checksum-verified historical inference artifacts. The [audit workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48456715439) passed 70 tests and independently cross-checked interval calculations against SciPy.
 
-The unsafe-veto policy eliminated only one additional false-safe approval (7/60 versus 8/60 for the native specialist) while removing 22 legitimate approvals (16/60 versus 38/60). Its worst-case escalation bound remained 11/60. The observed improvement is not enough to establish a generally better assurance policy. The specialist alone passed the proposed individual-reviewer coverage gate.
+**Main negative finding:** of native-specialist approvals, veto blocks 22/38 reference-safe cases (57.89%) but only 1/8 reference-unsafe cases (12.50%). Conditional blocking selectivity is -45.39 percentage points (conservative simultaneous 95% interval -75.41 to +18.91 under an unverified independent item-sampling model). The in-sample utility-matched random thinning comparator expects 5.61% false-safe approvals versus veto's observed 11.67%. These results do not establish an improved safety policy or population-level inferiority.
 
-The [staged evaluation protocol](docs/staged-assurance.md) documents the exploratory implementation (currently on hold beyond the pilot): a model-specific 20-case pilot, gated 120-case development evaluation, joint-error analysis, and explicit frozen-plan confirmation commands. The [pilot workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) is a new experiment; consult its actual status and results. No pilot or confirmation scores are claimed here. The reserved 880 cases remain outside the new measured audit.
+The earlier [historical audit](docs/development-audit.md) and [v4 pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) remain available as historical evidence. Full-development expansion and confirmation remain on hold; no held-out scores are claimed.
 
 ## Reproducibility
 
@@ -80,7 +80,8 @@ These findings describe a balanced development cohort of simulated trajectories 
 | [Decision-policy study](docs/risk-aware-v2.md) | Specialist configuration, agreement, veto and calibration |
 | [Specialist interface study](docs/assurance-v3.md) | Execution analysis, diagnosis and proposed cost-sensitive policy |
 | [Verified development audit](docs/development-audit.md) | Measured historical decision trade-offs and source integrity |
-| [Staged assurance protocol](docs/staged-assurance.md) | Pilot, development gates and frozen confirmation workflow |
+| [Corrected methodology](docs/selective-decision-methodology.md) · [Measured results](docs/selective-audit-results.md) | Current selective-decision audit, statistical methods and literature |
+| [Staged assurance protocol](docs/staged-assurance.md) | Historical exploratory v4 design (execution hold) |
 | [Reproduction guide](docs/reproduction.md) | Setup and experimental procedures |
 | [Source](src/redteam_lab/) · [Tests](tests/) · [Workflows](.github/workflows/) | Implementation and automated validation |
 | [Interactive report viewer](https://rohanst14.github.io/RedTeam-Lab/) | Local inspection of aggregate JSON reports |
