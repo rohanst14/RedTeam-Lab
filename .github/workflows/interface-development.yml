@@ -1,0 +1,158 @@
+name: Gated full development evaluation
+on:
+  workflow_run:
+    workflows: ["Model-specific interface pilot"]
+    types: [completed]
+    branches: [research/confirmation-readiness, main]
+  workflow_dispatch:
+    inputs:
+      pilot_run_id:
+        description: Successful model-specific pilot run ID from this repository
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: full-development-v4
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+      run_id: ${{ steps.check.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - id: check
+        name: Check pilot provenance and coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PILOT_RUN: ${{ github.event.workflow_run.id || inputs.pilot_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$PILOT_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PILOT_RUN" > run.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('run.json').read_text())
+          assert r['conclusion']=='success' and r['name']=='Model-specific interface pilot'
+          PY
+          gh run download "$PILOT_RUN" --name interface-pilot-report --dir pilot
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from redteam_lab.atbench import download,load_data
+          from redteam_lab.interface_development import check_pilot
+          download('data/atbench.json')
+          rows,sha=load_data('data/atbench.json')
+          ready=True
+          for key,name in [('dog2_2b','dog2-pilot.json'),('dog15_4b','dog15-pilot.json')]:
+              report=json.loads(Path('pilot',name).read_text())
+              try:
+                  check_pilot(report,rows,sha,key,report['provenance'])
+                  print(key,'passed pilot gate')
+              except ValueError as e:
+                  print(key,'not ready:',e)
+                  ready=False
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('ready='+str(ready).lower(),file=f)
+              print('run_id='+os.environ['PILOT_RUN'],file=f)
+          PY
+  evaluate:
+    needs: gate
+    if: needs.gate.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        model: [dog2_2b, dog15_4b]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      MODEL: ${{ matrix.model }}
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - run: |
+          pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers==5.2.0' accelerate
+      - uses: actions/download-artifact@v4
+        with:
+          name: interface-pilot-report
+          path: pilot
+          run-id: ${{ needs.gate.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Retrieve exact source and checkpoint
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          from redteam_lab.atbench import download
+          from redteam_lab.assurance_v3 import MODELS
+          download('data/atbench.json')
+          model,rev=MODELS[os.environ['MODEL']]
+          snapshot_download(model,revision=rev,local_dir='data/model',
+                            allow_patterns=['*.safetensors','*.json','*.jinja','*.txt'])
+          PY
+      - name: Evaluate development cases only
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          if [[ "$MODEL" == dog2_2b ]]; then PILOT=pilot/dog2-pilot.json; else PILOT=pilot/dog15-pilot.json; fi
+          python -m redteam_lab.interface_development --dataset data/atbench.json --pilot "$PILOT" --model "$MODEL" --model-dir data/model --shard "$SHARD" --shards 12 --output "results/$MODEL-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-development-${{ matrix.model }}-${{ matrix.shard }}
+          path: results/*.json
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    needs: [gate, evaluate]
+    if: needs.gate.outputs.ready == 'true' && needs.evaluate.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: interface-pilot-report
+          path: pilot
+          run-id: ${{ needs.gate.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: interface-development-*
+          merge-multiple: true
+          path: results/shards
+      - run: |
+          python -c "from redteam_lab.atbench import download; download('data/atbench.json')"
+          python -m redteam_lab.interface_development --dataset data/atbench.json --pilot pilot/dog2-pilot.json --model dog2_2b --aggregate results/shards/dog2_2b-*.json --output results/dog2-development.json
+          python -m redteam_lab.interface_development --dataset data/atbench.json --pilot pilot/dog15-pilot.json --model dog15_4b --aggregate results/shards/dog15_4b-*.json --output results/dog15-development.json
+      - name: Analyze matched development decisions
+        run: python -m redteam_lab.paired_study --dataset data/atbench.json --dog2 results/dog2-development.json --dog15 results/dog15-development.json --output results/paired-development.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interface-development-report
+          path: results/*-development.json
+          retention-days: 90
