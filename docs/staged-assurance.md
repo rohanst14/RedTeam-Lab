@@ -1,5 +1,7 @@
 # Staged assurance study (v4)
 
+> **Historical design, superseded:** See the [corrected v5 methodology](selective-decision-methodology.md) and [research hold](methodological-review.md). These v4 commands and statistical criteria are retained for historical documentation, not authorized new confirmation runs.
+
 The verified [historical development audit](development-audit.md) is complete. The new inference study is distinct and must not be described as successful until complete measurements are available. The [readiness protocol](confirmation-readiness.md) describes the original general-purpose/specialist comparison; v4 retains those results and explores a model-specific two-specialist comparison before any reserved-cohort inference.
 
 ## 1. Interface pilot
