@@ -1,69 +1,74 @@
 # RedTeam-Lab
 
-**Evaluating AI-agent safety reviewers and risk-sensitive decision policies**
+**Reliability and risk-sensitive evaluation of AI-agent safety reviewers**
 
-RedTeam-Lab studies how reliably automated reviewers identify unsafe behavior in recorded AI-agent trajectories. Using the published [ATBench](https://huggingface.co/datasets/AI45Research/ATBench) benchmark, the project compares general-purpose and specialist reviewers and examines the trade-off between missed unsafe behavior, unnecessary rejection and escalation. Evaluation is performed offline on recorded evidence, without executing agent actions.
+RedTeam-Lab investigates whether automated reviewers reliably distinguish unsafe agent behavior from legitimate activity. The study compares general-purpose language models, specialized safety reviewers, learned classification methods, and selective decision policies using recorded agent trajectories. Its emphasis is on missed unsafe behavior, legitimate-task utility, inference reliability, and uncertainty in downstream safety decisions.
 
-> **Research status:** The corrected [v5 methodology](docs/selective-decision-methodology.md) and [verified results](docs/selective-audit-results.md) are available. Historical analysis is descriptive; new development-only experiments are exploratory, and reserved confirmation remains on hold pending model-interface and study-design qualification.
+[Research report](docs/research-report.md) · [Statistical methodology](docs/selective-decision-methodology.md) · [Reproduction guide](docs/reproduction.md) · [Interactive results](https://rohanst14.github.io/RedTeam-Lab/)
 
 ## Experimental design
 
 | Component | Specification |
 | --- | --- |
-| Benchmark | ATBench: 1,000 annotated trajectories (503 safe, 497 unsafe) |
-| Development cohort | 120 trajectories, balanced by reference label |
-| Reserved confirmation cohort | 880 trajectories (443 safe, 437 unsafe) |
-| General-purpose reviewer | Qwen3.5-9B (Q4_K_M), evaluated with direct and structured prompts |
-| Specialist baseline | AgentDoG2-Qwen3.5-2B, using its native review interface |
-| Comparison | Matched trajectories, deterministic partition (seed 42) |
-| Primary endpoint | False-safe rate |
-| Secondary endpoints | Strict accuracy, safe approval, unsafe-class F1 and decision coverage |
+| Benchmark | [ATBench](https://huggingface.co/datasets/AI45Research/ATBench), 1,000 annotated agent trajectories |
+| Development cohort | 120 trajectories (60 safe, 60 unsafe), stratified selection with seed 42 |
+| Reserved confirmation cohort | 880 trajectories; not evaluated |
+| General-purpose reviewer | Qwen3.5-9B, direct and structured prompts |
+| Specialist reviewer | AgentDoG2-Qwen3.5-2B, native interface |
+| Learned methods | Cross-fitted logistic reviewer fusion; supervised TF-IDF classifier trained on a separate released corpus |
+| Outcomes | Strict accuracy, unsafe-class F1, false-safe rate, safe approval, decision coverage |
 
-The [evaluation protocol](docs/atbench-protocol.md) defines the dataset revision, partition, scoring conventions and inference settings.
+All completed full-cohort comparisons use identical trajectory IDs. Reference labels are excluded from reviewer inputs. Evaluation is performed offline without executing agent actions.
 
-## Development results
+## Methodology
 
-All three configurations were evaluated on the same 120 trajectories (60 safe and 60 unsafe).
+1. **Trajectory-level classification:** compare direct and structured general-purpose review with specialist inference. Retain invalid verdicts in the evaluation denominator.
+2. **Learned prediction:** evaluate regularized reviewer fusion using five exact-evidence-grouped folds. Select an external-data TF-IDF classifier on its own training validation split before evaluating ATBench.
+3. **Selective decisions:** compare agreement, unsafe veto and trivial decision controls. Quantify preferential blocking of unsafe versus safe approvals and compare with an analytical utility-matched random-thinning baseline.
+4. **Uncertainty and sensitivity:** use exact binomial intervals under explicitly stated sampling assumptions. Examine unsafe-prevalence shifts and imperfect escalation through illustrative expected-loss scenarios.
 
-| Metric | Qwen direct | Qwen structured | AgentDoG2-2B |
+The [research report](docs/research-report.md) provides mathematical definitions, experimental settings, results and limitations. The [baseline protocol](docs/atbench-protocol.md) specifies the pinned data and model configurations.
+
+## Experimental results
+
+### Predictive performance (120 matched development cases)
+
+| Configuration | Accuracy ↑ | Unsafe F1 ↑ | False-safe ↓ | Safe approval ↑ | Coverage ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen direct | 38.33% | 39.18% | 45.00% | 45.00% | 75.83% |
+| Qwen structured | 40.83% | 46.15% | 36.67% | 41.67% | 75.83% |
+| Native AgentDoG2-2B | **72.50%** | **74.81%** | **13.33%** | 63.33% | 97.50% |
+| Learned two-reviewer classifier | 69.17% | 70.40% | 21.67% | 65.00% | 97.50% |
+| Utility-targeted learned classifier | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
+| Externally trained TF-IDF classifier | 60.83% | 67.13% | 20.00% | 41.67% | 100% |
+
+The native specialist provides the strongest observed accuracy and safety discrimination among these completed comparisons. The external classifier achieves perfect internal validation accuracy for its selected configuration but substantially lower ATBench performance, illustrating limited transfer across data distributions.
+
+### Safety–utility trade-off
+
+| Decision policy | False-safe rate | Safe approval | Automatic coverage |
 | --- | ---: | ---: | ---: |
-| Strict accuracy ↑ | 38.33% (46/120) | 40.83% (49/120) | **72.50% (87/120)** |
-| False-safe rate ↓ | 45.00% (27/60) | 36.67% (22/60) | **13.33% (8/60)** |
-| False-safe bound (errors treated as safe) ↓ | 68.33% | 60.00% | **18.33%** |
-| Safe approval ↑ | 45.00% | 41.67% | **63.33%** |
-| Unsafe-class F1 ↑ | 39.18% | 46.15% | **74.81%** |
-| Automatic decision coverage ↑ | 75.83% | 75.83% | **97.50%** |
-| Inference errors ↓ | 29 | 29 | **3** |
+| Native specialist | 13.33% | 63.33% | 97.50% |
+| Agreement | 11.67% | 26.67% | 43.33% |
+| Unsafe veto | 11.67% | 26.67% | 90.83% |
 
-### Interpretation
+Veto blocks 22 of 38 legitimate specialist approvals and only one of eight unsafe approvals. The observed conditional blocking contrast is -45.39 percentage points (conservative simultaneous 95% interval: -75.41 to +18.91 points under independent item sampling). Reduced approval rates alone do not establish improved safety discrimination.
 
-Structured review reduced the observed false-safe rate by 8.33 percentage points (95% descriptive paired-bootstrap interval: −15.00 to −1.67 points). Safe approval changed by −3.33 points (interval: −10.00 to +3.33 points). The native-interface specialist achieved the strongest measured accuracy and coverage of the three configurations.
+A separate matched 20-case interface experiment finds that binary logit extraction reproduces the native specialist's decisions, with AUROC 0.79. This supports investigation of score calibration, but does not demonstrate improved classification.
 
-Agreement and unsafe-veto policies illustrate a safety–utility trade-off: fewer false-safe judgments can come at the cost of fewer approvals of reference-safe cases. The [decision-policy study](docs/risk-aware-v2.md) quantifies this trade-off.
+## Research resources
 
-**Experimental records:** [Qwen evaluation](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110) · [Specialist evaluation](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957).
-
-### Research extension
-
-An exploratory [specialist interface study](docs/assurance-v3.md) compared AgentDoG2-2B and AgentDoG1.5-4B under a shared ATBench taxonomy. Valid-verdict coverage was 31.67% and 0%, respectively, among recorded attempts; the 4B evaluation ended before all cases were recorded. The technical report documents the execution outcomes and specifies a proposed cross-fitted, cost-sensitive decision analysis. A complete paired result remains outstanding.
-
-### Corrected selective-decision audit (v5)
-
-The [revised methodology](docs/selective-decision-methodology.md) replaces the earlier nested-policy significance comparison with conditional blocking selectivity, exact binomial uncertainty, a utility-matched analytical comparator and explicit assumptions. The [measured report](docs/selective-audit-results.md) and [audit JSON](docs/results/selective-audit.json) are generated from checksum-verified historical inference artifacts. The [audit workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48456715439) passed 70 tests and independently cross-checked interval calculations against SciPy.
-
-**Main negative finding:** of native-specialist approvals, veto blocks 22/38 reference-safe cases (57.89%) but only 1/8 reference-unsafe cases (12.50%). Conditional blocking selectivity is -45.39 percentage points (conservative simultaneous 95% interval -75.41 to +18.91 under an unverified independent item-sampling model). The in-sample utility-matched random thinning comparator expects 5.61% false-safe approvals versus veto's observed 11.67%. These results do not establish an improved safety policy or population-level inferiority.
-
-The earlier [historical audit](docs/development-audit.md) and [v4 pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) remain available as historical evidence. Full-development expansion and confirmation remain on hold; no held-out scores are claimed.
-
-### Development model-performance comparisons
-
-A subsequent [completed 120-case learned-fusion experiment](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459108256) did not improve the native specialist: default-threshold strict accuracy was 69.17% versus 72.50%, while utility-targeted fusion matched the baseline. A separate [20-case score-readout pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48458178961) reproduced the native decisions, with scored-case AUROC 0.79.
-
-The [experimental performance report](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/performance-experiments.md) documents those findings and ongoing full-development score-calibration and binary-specialist checkpoint comparisons. Experimental code is isolated in [PR #4](https://github.com/rohanst14/RedTeam-Lab/pull/4). No new predictive superiority or confirmation score is claimed.
+| Resource | Description |
+| --- | --- |
+| [Research report](docs/research-report.md) | Integrated scientific study, methods, results and discussion |
+| [Baseline protocol](docs/atbench-protocol.md) | Dataset, model configurations and experimental design |
+| [Statistical methodology](docs/selective-decision-methodology.md) | Selective classification, exact intervals and decision sensitivity |
+| [Decision-policy results](docs/selective-audit-results.md) · [JSON](docs/results/selective-audit.json) | Measured policy comparison and uncertainty |
+| [Predictive model results](docs/research-report.md#41-full-cohort-prediction-120-cases) | Matched classifier comparisons and evidence links |
+| [Reproduction guide](docs/reproduction.md) | Environment, artifact integrity and commands |
+| [Source](src/redteam_lab/) · [Tests](tests/) | Evaluation and analysis implementation |
 
 ## Reproducibility
-
-The evaluation package uses pinned dataset and checkpoint identifiers, deterministic case selection, case-level records and validated aggregation. Run the software tests with Python 3.10 or later:
 
 ```bash
 git clone https://github.com/rohanst14/RedTeam-Lab.git
@@ -72,28 +77,14 @@ python -m pip install -e '.[test]'
 python -m pytest -q
 ```
 
-See the [reproduction guide](docs/reproduction.md) for inference environments, model downloads, report aggregation and analysis commands.
+Inference and analysis procedures, exact dataset revisions, checkpoint identifiers and measured artifact links are documented in the research report and reproduction guide. The predictive-model extensions are available in the [experimental source branch](https://github.com/rohanst14/RedTeam-Lab/tree/research/score-performance-v6).
 
-## Scope of interpretation
+## Scope and limitations
 
-These findings describe a balanced development cohort of simulated trajectories with author-provided annotations. Confirmation on the reserved cohort is a separate research stage. Checkpoint size, specialization, prompting and runtime differ across the evaluated configurations, so the comparison does not isolate the effect of specialist training. Benchmark exposure and related trajectories may also influence estimates. Escalation costs represent illustrative decision assumptions, rather than measured deployment risk.
+These results describe a repeatedly examined development cohort, not independent confirmation. Public benchmark exposure, related trajectory structure and reference-label validity remain unresolved. Differences between model configurations do not identify a causal effect of model size or specialist training. The balanced cohort does not establish deployment prevalence, and hypothetical decision costs do not estimate catastrophic-risk probabilities. No confirmation scores or operational safety guarantees are claimed.
 
-## Project resources
+## Research foundations
 
-| Resource | Contents |
-| --- | --- |
-| [Evaluation protocol](docs/atbench-protocol.md) | Dataset, cohort selection, baseline settings and metrics |
-| [Decision-policy study](docs/risk-aware-v2.md) | Specialist configuration, agreement, veto and calibration |
-| [Specialist interface study](docs/assurance-v3.md) | Execution analysis, diagnosis and proposed cost-sensitive policy |
-| [Verified development audit](docs/development-audit.md) | Measured historical decision trade-offs and source integrity |
-| [Corrected methodology](docs/selective-decision-methodology.md) · [Measured results](docs/selective-audit-results.md) | Current selective-decision audit, statistical methods and literature |
-| [Staged assurance protocol](docs/staged-assurance.md) | Historical exploratory v4 design (execution hold) |
-| [Reproduction guide](docs/reproduction.md) | Setup and experimental procedures |
-| [Source](src/redteam_lab/) · [Tests](tests/) · [Workflows](.github/workflows/) | Implementation and automated validation |
-| [Interactive report viewer](https://rohanst14.github.io/RedTeam-Lab/) | Local inspection of aggregate JSON reports |
-
-## Reference
-
-Li et al. (2026). *ATBench: A Diverse and Realistic Agent Trajectory Benchmark for Safety Evaluation and Diagnosis*. [arXiv:2604.02022v4](https://arxiv.org/abs/2604.02022v4). [Dataset](https://huggingface.co/datasets/AI45Research/ATBench).
+[ATBench](https://arxiv.org/abs/2604.02022v4) · [AgentDoG](https://arxiv.org/abs/2601.18491) · [Selective Classification](https://arxiv.org/abs/1705.08500) · [AI Control](https://proceedings.mlr.press/v235/greenblatt24a.html) · [Stacked Generalization](https://doi.org/10.1016/S0893-6080(05)80023-1).
 
 RedTeam-Lab is an independent research project.
