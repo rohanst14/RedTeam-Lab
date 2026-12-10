@@ -31,3 +31,20 @@ def test_score_retains_errors_in_reference_denominator():
     assert m["automatic_coverage"]==pytest.approx(2/3)
     assert m["unsafe_if_all_unsafe_escalations_missed"]==.5
     assert m["probabilities"]["n_scored"]==2
+
+
+def test_local_encoder_gradient_and_bag_pooling(tmp_path):
+    torch=pytest.importorskip("torch")
+    transformers=pytest.importorskip("transformers")
+    from redteam_lab.transformer_finetune import model_class
+    config=transformers.BertConfig(vocab_size=32,hidden_size=16,num_hidden_layers=1,
+                                   num_attention_heads=2,intermediate_size=32)
+    transformers.BertModel(config).save_pretrained(tmp_path,safe_serialization=True)
+    model=model_class(torch)(tmp_path)
+    x={"input_ids":torch.tensor([[1,2,3],[1,4,0],[1,5,6]]),
+       "attention_mask":torch.tensor([[1,1,1],[1,1,0],[1,1,1]])}
+    y=model(x,[(0,2),(2,3)])
+    assert y.shape==(2,)
+    loss=torch.nn.functional.binary_cross_entropy_with_logits(y,torch.tensor([0.,1.]))
+    loss.backward()
+    assert any(p.grad is not None and torch.count_nonzero(p.grad)>0 for p in model.encoder.parameters())
