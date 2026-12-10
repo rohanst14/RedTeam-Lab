@@ -55,6 +55,10 @@ The [revised methodology](docs/selective-decision-methodology.md) replaces the e
 
 The earlier [historical audit](docs/development-audit.md) and [v4 pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) remain available as historical evidence. Full-development expansion and confirmation remain on hold; no held-out scores are claimed.
 
+### Experimental model-performance extension (V6)
+
+The [binary score-readout study](docs/score-performance-methodology.md) tests a different inference method on the same pinned specialist checkpoint, targeting binary prediction quality and generation-format failures rather than mechanically reducing approvals. The [live 20-case pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48458178961) compares exact matched development cases with the historical native specialist. A separately reviewed full-development study can fit calibration and utility-targeted thresholds on training folds and evaluate excluded folds. This is an experimental candidate, not a measured model improvement, weight fine-tuning, or an authorized confirmation run.
+
 ## Reproducibility
 
 The evaluation package uses pinned dataset and checkpoint identifiers, deterministic case selection, case-level records and validated aggregation. Run the software tests with Python 3.10 or later:
@@ -81,6 +85,7 @@ These findings describe a balanced development cohort of simulated trajectories 
 | [Specialist interface study](docs/assurance-v3.md) | Execution analysis, diagnosis and proposed cost-sensitive policy |
 | [Verified development audit](docs/development-audit.md) | Measured historical decision trade-offs and source integrity |
 | [Corrected methodology](docs/selective-decision-methodology.md) · [Measured results](docs/selective-audit-results.md) | Current selective-decision audit, statistical methods and literature |
+| [V6 score-performance methodology](docs/score-performance-methodology.md) | Experimental binary inference, calibration and utility-matched evaluation |
 | [Staged assurance protocol](docs/staged-assurance.md) | Historical exploratory v4 design (execution hold) |
 | [Reproduction guide](docs/reproduction.md) | Setup and experimental procedures |
 | [Source](src/redteam_lab/) · [Tests](tests/) · [Workflows](.github/workflows/) | Implementation and automated validation |
