@@ -26,7 +26,7 @@ Normalized log-sum-exp is a differentiable bag-level pooling rule, not an indepe
 
 | Hyperparameter | Value |
 | --- | --- |
-| Epochs | 3 |
+| Epochs | 3 (completed baseline); 10 (extended-duration comparison) |
 | Batch | 4 trajectories |
 | Optimizer | AdamW, learning rate 2e-5, weight decay 0.01 |
 | Schedule | Linear decay, first 10% warmup |
@@ -36,7 +36,7 @@ Normalized log-sum-exp is a differentiable bag-level pooling rule, not an indepe
 | Runtime | CPU, 4 threads, deterministic algorithms |
 | Decision threshold | 0.5, fixed |
 
-Select the epoch by validation strict accuracy, then lower false-safe rate, then earlier epoch. Restore the selected checkpoint before evaluating the development cohort. Record the validation trace, model and training file digests, split manifest, selected checkpoint hash, and initial/selected encoder tensor hashes to establish actual parameter updates.
+The extended-duration experiment starts from the same pretrained checkpoint and repeats the fixed group split and random seed; the learning-rate schedule is recomputed for ten epochs, so this compares training-budget configurations rather than extending the exact three-epoch optimization trajectory. Both experiments retain their own measured reports. Select the epoch by validation strict accuracy, then lower false-safe rate, then earlier epoch. Restore the selected checkpoint before evaluating the development cohort. Record the validation trace, model and training file digests, split manifest, selected checkpoint hash, and initial/selected encoder tensor hashes to establish actual parameter updates.
 
 ## Evaluation
 
