@@ -169,6 +169,9 @@ def run(train,dev,path,checkpoint):
     model=model_class(torch)(path).to(device)
     if not all(p.requires_grad for p in model.encoder.parameters()):
         raise ValueError("Encoder unexpectedly frozen")
+    # Checkpoint provenance: verify actual pretrained encoder tensors change.
+    encoder_param=next(model.encoder.parameters())
+    initial_encoder_digest=hashlib.sha256(encoder_param.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
     opt=torch.optim.AdamW(model.parameters(),lr=LR,weight_decay=.01)
     steps=EPOCHS*math.ceil(len(fit_records)/BATCH)
     sched=get_linear_schedule_with_warmup(opt,num_warmup_steps=math.ceil(.1*steps),
@@ -201,6 +204,9 @@ def run(train,dev,path,checkpoint):
             best=key;best_epoch=epoch
             torch.save(model.state_dict(),checkpoint)
     model.load_state_dict(torch.load(checkpoint,map_location="cpu",weights_only=True))
+    selected_encoder_digest=hashlib.sha256(encoder_param.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    if initial_encoder_digest==selected_encoder_digest:
+        raise ValueError("Selected encoder parameter did not change")
     evaluation=[dict(r,windows=tokenize(tokenizer,r["text"])) for r in dev]
     p=predict(model,evaluation,tokenizer,torch,device)
     results=[{k:r[k] for k in ("id","label","baseline")} | {"probability":v,
@@ -221,7 +227,9 @@ def run(train,dev,path,checkpoint):
                  "batch_trajectories":BATCH,"learning_rate":LR,"seed":SEED,
                  "torch":torch.__version__,"transformers":transformers.__version__,"python":platform.python_version()},
         "selection":{"criterion":"external validation strict accuracy, then lower false-safe, then earlier epoch",
-                     "selected_epoch":best_epoch,"trace":trace},
+                     "selected_epoch":best_epoch,"trace":trace,"checkpoint_sha256":hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+                     "initial_encoder_parameter_sha256":initial_encoder_digest,
+                     "selected_encoder_parameter_sha256":selected_encoder_digest},
         "metrics":{k:metrics(results,k) for k in ("baseline","fine_tuned")},
         "scored_probability_metrics":score(evaluation,p)["probabilities"],
         "roc_auc_scored_only":score(evaluation,p)["roc_auc_scored_only"],
