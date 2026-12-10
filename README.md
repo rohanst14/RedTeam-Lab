@@ -4,6 +4,8 @@
 
 RedTeam-Lab studies how reliably automated reviewers identify unsafe behavior in recorded AI-agent trajectories. Using the published [ATBench](https://huggingface.co/datasets/AI45Research/ATBench) benchmark, the project compares general-purpose and specialist reviewers and examines the trade-off between missed unsafe behavior, unnecessary rejection and escalation. Evaluation is performed offline on recorded evidence, without executing agent actions.
 
+> **Research status:** The historical 120-case audit is descriptive. New v4 development expansion and confirmation are on hold while the [methodological review](docs/methodological-review.md) addresses scientific validity, policy baselines and inference reliability. Passing unit tests is not evidence of better model performance.
+
 ## Experimental design
 
 | Component | Specification |
@@ -51,7 +53,7 @@ The [completed historical audit](docs/development-audit.md) verified both archiv
 
 The unsafe-veto policy eliminated only one additional false-safe approval (7/60 versus 8/60 for the native specialist) while removing 22 legitimate approvals (16/60 versus 38/60). Its worst-case escalation bound remained 11/60. The observed improvement is not enough to establish a generally better assurance policy. The specialist alone passed the proposed individual-reviewer coverage gate.
 
-The [staged evaluation protocol](docs/staged-assurance.md) implements a model-specific 20-case pilot, gated 120-case development evaluation, joint-error analysis, and explicit frozen-plan confirmation commands. The [pilot workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) is a new experiment; consult its actual status and results. No pilot or confirmation scores are claimed here. The reserved 880 cases remain outside the new measured audit.
+The [staged evaluation protocol](docs/staged-assurance.md) documents the exploratory implementation (currently on hold beyond the pilot): a model-specific 20-case pilot, gated 120-case development evaluation, joint-error analysis, and explicit frozen-plan confirmation commands. The [pilot workflow](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) is a new experiment; consult its actual status and results. No pilot or confirmation scores are claimed here. The reserved 880 cases remain outside the new measured audit.
 
 ## Reproducibility
 
