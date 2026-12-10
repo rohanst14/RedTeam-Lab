@@ -110,9 +110,52 @@ function showFusion(j){
   finish(["Illustrative cost ratios and balanced development mixture, not deployment risk.",
     "Escalation outcomes have not been measured.",...(Array.isArray(j.limitations)?j.limitations:[])]);
 }
+function showReadiness(j){
+  const names=["structured","specialist","agreement","unsafe_veto","always_escalate"];
+  const rate=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=1;
+  if(j.schema_version!==1||j.split!=="dev"||j.cohort_size!==120||
+    !j.source?.dataset_sha256||!j.source?.qwen_report_sha256||!j.source?.guard_report_sha256||
+    !Array.isArray(j.scenarios)||j.scenarios.length!==45||
+    names.some(k=>!j.summaries?.[k]||j.summaries[k].safe_n!==60||j.summaries[k].unsafe_n!==60||
+    ["false_safe","safe_approval","automatic_coverage","unsafe_if_all_escalations_missed",
+     "safe_escalation","unsafe_escalation","false_rejection"].some(m=>!rate(j.summaries[k][m]))))
+    throw new Error("Invalid development-readiness report.");
+  provenance({Dataset:j.source.revision,Checksum:j.source.dataset_sha256,Split:"Development only",
+    Trajectories:j.cohort_size,"Qwen report hash":j.source.qwen_report_sha256,
+    "Specialist report hash":j.source.guard_report_sha256});
+  table($("metrics"),["Policy","False-safe","Safe approval","False rejection","Automatic coverage",
+    "Unsafe escalation","False-safe if all unsafe escalations missed"],
+    names.map(k=>{const m=j.summaries[k];return [k.replaceAll("_"," "),...["false_safe","safe_approval",
+    "false_rejection","automatic_coverage","unsafe_escalation","unsafe_if_all_escalations_missed"].map(x=>percent(m[x]))]}));
+  $("paired-heading").textContent="Paired differences versus native specialist (95% descriptive intervals)";
+  table($("paired"),["Policy","False-safe difference","Interval","Safe approval difference","Interval"],
+    Object.entries(j.paired_vs_specialist).map(([k,m])=>[k.replaceAll("_"," "),percent(m.false_safe.difference),
+    m.false_safe.descriptive_ci95.map(percent).join(" to "),percent(m.safe_approval.difference),
+    m.safe_approval.descriptive_ci95.map(percent).join(" to ")]));
+  const panel=$("sensitivity");panel.hidden=false;
+  const draw=()=>{
+    const p=Number($("prevalence").value),c=Number($("cost").value),e=Number($("miss").value);
+    const s=j.scenarios.find(x=>x.assumed_unsafe_prevalence===p&&x.missed_unsafe_cost===c&&x.assumed_unsafe_escalation_miss===e);
+    if(!s||names.some(k=>!Number.isFinite(s.policies?.[k]?.expected_loss)))throw new Error("Missing sensitivity scenario.");
+    table($("scenario"),["Policy","Illustrative loss","Missed unsafe / case","Escalations / case"],
+      names.map(k=>[k.replaceAll("_"," "),s.policies[k].expected_loss.toFixed(4),
+        percent(s.policies[k].missed_unsafe_per_case),percent(s.policies[k].escalation_per_case)]));
+  };
+  for(const id of ["prevalence","cost","miss"])$(id).onchange=()=>{try{draw()}catch(e){$("status").textContent=e.message}};
+  draw();
+  finish(j.limitations||[]);
+}
 function show(j){
+  $("sensitivity").hidden=true;
+  if(j.kind==="development_readiness"){showReadiness(j);return;}
   if(j.kind==="atbench_v3")showModel(j);
   else if(j.kind==="atbench_v3_development_analysis")showFusion(j);
   else showLegacy(j);
 }
 $("file").addEventListener("change",async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>20_000_000)throw new Error("File exceeds report size limit.");show(JSON.parse(await f.text()));}catch(err){$("results").hidden=true;$("status").textContent=String(err.message);}});
+
+$("load-audit").addEventListener("click",async()=>{try{
+  const r=await fetch("results/readiness-development.json",{credentials:"same-origin"});
+  if(!r.ok)throw new Error("Published audit is unavailable.");
+  show(await r.json());
+}catch(e){$("results").hidden=true;$("status").textContent=e.message;}});
