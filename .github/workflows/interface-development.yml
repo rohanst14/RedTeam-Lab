@@ -53,7 +53,9 @@ jobs:
           from redteam_lab.interface_development import check_pilot
           download('data/atbench.json')
           rows,sha=load_data('data/atbench.json')
-          ready=True
+          # Temporary scientific review hold: coverage alone is insufficient.
+          ready=False
+          print('RESEARCH HOLD: automatic expansion disabled pending methodology review')
           for key,name in [('dog2_2b','dog2-pilot.json'),('dog15_4b','dog15-pilot.json')]:
               report=json.loads(Path('pilot',name).read_text())
               try:
