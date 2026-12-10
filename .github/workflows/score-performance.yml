@@ -1,0 +1,162 @@
+name: Binary score performance study
+on:
+  push:
+    branches: [research/score-performance-v6]
+    paths: [.github/workflows/score-performance.yml]
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Pilot or full development (no reserved cases)
+        type: choice
+        options: [pilot, development]
+        default: pilot
+      pilot_run:
+        description: Completed pilot run ID required for full development
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: score-performance-v6
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      stage: ${{ steps.stage.outputs.stage }}
+      shards: ${{ steps.stage.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - id: stage
+        env:
+          STAGE: ${{ inputs.stage || 'development' }}
+          PILOT_RUN: ${{ inputs.pilot_run || '48458178961' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$STAGE" == development ]]; then
+            [[ "$PILOT_RUN" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PILOT_RUN" > run.json
+            gh run download "$PILOT_RUN" --name score-performance-pilot --dir pilot
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          run=json.loads(Path('run.json').read_text())
+          assert run['name']=='Binary score performance study' and run['conclusion']=='success'
+          j=json.loads(Path('pilot/performance.json').read_text())
+          assert j['kind']=='score_performance_v6' and j['stage']=='pilot' and j['cohort_size']==20
+          m=j['metrics']['raw']
+          assert m['automatic_coverage']>=.95 and min(m['coverage_by_label'].values())>=.90
+          assert m['safe_approval']>0 and m['unsafe_rejection']>0
+          assert j['score_discrimination']['roc_auc_scored_only'] is not None
+          assert j['source']['provenance']['model']=='AI45Research/AgentDoG2-Qwen3.5-2B'
+          assert j['source']['provenance']['revision']=='efb0f4ab6f1052f0637a8dea27f72b97fb583efb'
+          PY
+            echo 'shards=[0,1,2,3,4,5,6,7,8,9,10,11]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'shards=[0,1,2,3]' >> "$GITHUB_OUTPUT"
+          fi
+          echo "stage=$STAGE" >> "$GITHUB_OUTPUT"
+  evaluate:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ${{ fromJSON(needs.preflight.outputs.shards) }}
+    env:
+      STAGE: ${{ needs.preflight.outputs.stage }}
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - run: |
+          pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers==5.2.0' accelerate
+      - name: Retrieve pinned checkpoint and dataset
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          from redteam_lab.specialist import MODEL,MODEL_REVISION
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          snapshot_download(MODEL,revision=MODEL_REVISION,local_dir='data/model',
+                            allow_patterns=['*.safetensors','*.json','*.jinja','*.txt'])
+          PY
+      - name: Score development trajectories offline
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          if [[ "$STAGE" == pilot ]]; then N=4; else N=12; fi
+          python -m redteam_lab.score_readout --stage "$STAGE" --dataset data/atbench.json --model-dir data/model --shard "$SHARD" --shards "$N" --output "results/score-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: score-shard-${{ matrix.shard }}
+          path: results/*.json
+          retention-days: 90
+          if-no-files-found: warn
+  aggregate:
+    needs: [preflight,evaluate]
+    runs-on: ubuntu-latest
+    env:
+      STAGE: ${{ needs.preflight.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: score-shard-*
+          merge-multiple: true
+          path: results/shards
+      - name: Retrieve and verify historical baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883197924/zip > results/qwen.zip
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883385035/zip > results/guard.zip
+          echo 'f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada  results/qwen.zip' | sha256sum -c -
+          echo 'cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f  results/guard.zip' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          for a,n in [('qwen','atbench-development.json'),('guard','specialist-development.json')]:
+              with ZipFile('results/'+a+'.zip') as z:
+                  assert z.namelist()==[n]
+                  Path('results',n).write_bytes(z.read(n))
+          PY
+      - name: Aggregate and compare exact matched records
+        run: |
+          python -m redteam_lab.score_readout --download --dataset data/atbench.json --stage "$STAGE" --aggregate results/shards/score-*.json --output results/scores.json
+          python -m redteam_lab.score_performance --dataset data/atbench.json --scores results/scores.json --qwen results/atbench-development.json --guard results/specialist-development.json --output results/performance.json
+      - name: Evaluate learned score combination on development folds
+        if: env.STAGE == 'development'
+        run: |
+          pip install 'scikit-learn==1.8.0'
+          python -m redteam_lab.learned_fusion --dataset data/atbench.json --qwen results/atbench-development.json --guard results/specialist-development.json --scores results/scores.json --output results/score-fusion.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: score-performance-${{ needs.preflight.outputs.stage }}
+          path: |
+            results/scores.json
+            results/performance.json
+            results/score-fusion.json
+          retention-days: 90

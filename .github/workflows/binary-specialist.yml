@@ -1,0 +1,92 @@
+name: Binary specialist development comparison
+on:
+  push:
+    branches: [research/score-performance-v6]
+    paths: [.github/workflows/binary-specialist.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - run: |
+          pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers==5.2.0' accelerate
+      - name: Retrieve fixed checkpoint
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          from redteam_lab.binary_specialist import MODEL,MODEL_REVISION
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          snapshot_download(MODEL,revision=MODEL_REVISION,local_dir='data/model',
+                            allow_patterns=['*.safetensors','*.json','*.jinja','*.txt'])
+          PY
+      - name: Evaluate development shard offline
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python -m redteam_lab.binary_specialist --dataset data/atbench.json --model-dir data/model --shard "$SHARD" --shards 12 --output "results/binary-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binary-shard-${{ matrix.shard }}
+          path: results/*.json
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: binary-shard-*
+          merge-multiple: true
+          path: results/shards
+      - name: Retrieve pinned historical baselines
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883197924/zip > results/qwen.zip
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883385035/zip > results/guard.zip
+          echo 'f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada  results/qwen.zip' | sha256sum -c -
+          echo 'cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f  results/guard.zip' | sha256sum -c -
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          for a,n in [('qwen','atbench-development.json'),('guard','specialist-development.json')]:
+              with ZipFile('results/'+a+'.zip') as z:
+                  assert z.namelist()==[n]
+                  Path('results',n).write_bytes(z.read(n))
+          PY
+      - name: Aggregate exact paired cohort and compare
+        run: python -m redteam_lab.binary_specialist --download --dataset data/atbench.json --aggregate results/shards/binary-*.json --qwen results/atbench-development.json --guard results/specialist-development.json --output results/binary-comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary-specialist-comparison
+          path: results/binary-comparison.json
+          retention-days: 90
