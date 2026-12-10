@@ -48,3 +48,24 @@ def test_local_encoder_gradient_and_bag_pooling(tmp_path):
     loss=torch.nn.functional.binary_cross_entropy_with_logits(y,torch.tensor([0.,1.]))
     loss.backward()
     assert any(p.grad is not None and torch.count_nonzero(p.grad)>0 for p in model.encoder.parameters())
+
+
+def test_tokenizer_and_padding_without_removed_helpers():
+    torch=pytest.importorskip("torch")
+    from redteam_lab.transformer_finetune import tokenize,collate
+    class Tokenizer:
+        cls_token_id=101
+        sep_token_id=102
+        pad_token_id=0
+        def encode(self,text,**kwargs):
+            return [12]*int(text)
+    tokenizer=Tokenizer()
+    a=tokenize(tokenizer,"300")
+    b=tokenize(tokenizer,"5")
+    assert len(a)==2 and all(x[0]==101 and x[-1]==102 for x in a)
+    assert tokenize(tokenizer,"100000") is None
+    encoded,spans=collate([{"windows":a},{"windows":b}],tokenizer,torch,"cpu")
+    assert spans==[(0,2),(2,3)]
+    assert encoded["input_ids"].shape==(3,256)
+    assert encoded["attention_mask"][-1].sum().item()==7
+    assert torch.all(encoded["input_ids"][-1,7:]==0)
