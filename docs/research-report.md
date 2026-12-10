@@ -27,7 +27,7 @@ A learned combination uses one-hot encoded frozen reviewer verdicts, regularized
 
 A separate supervised experiment uses the [AgentDoG1.0 BinarySafety training corpus](https://huggingface.co/datasets/AI45Research/AgentDoG1.0-Training-Data). After extracting and normalizing evidence, collapsing exact duplicates, excluding conflicts and screening overlap with development inputs (exact equality and TF-IDF cosine >=0.95), 2,000 of 4,000 training records remain, 1,000 per class. Four word or word/character TF-IDF logistic pipelines (C=1 or 10) are compared on a stratified 80/20 training-corpus split, selecting by balanced accuracy, then false-safe rate. The selected word-only C=1 pipeline is refitted on all retained training records and evaluated at threshold 0.5 on the development cohort. No ATBench labels enter fitting or selection. This is sparse supervised classification, not LLM weight fine-tuning.
 
-The [supervised transformer protocol](transformer-classification.md) specifies a separate full-encoder training experiment with trajectory-level pooling and group-disjoint validation. Its outcomes are not included in the completed result tables.
+A supervised MiniLM-L6-H384 classifier fine-tunes all 22,713,601 parameters using normalized log-sum-exp pooling over overlapping token windows, with one binary loss per trajectory. The separate training corpus is deduplicated and grouped by lexical similarity before splitting; 1,597 fitting cases and 400 validation cases are used. The selected checkpoint is epoch 3 of 3, based solely on training-corpus validation accuracy. See the [transformer protocol](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/transformer-classification.md) for complete specifications.
 
 ### 3.2 Metrics and uncertainty
 
@@ -69,7 +69,7 @@ The 90 scenarios use hypothetical costs and downstream reliability; they do not 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen direct | 38.33% | 39.18% | 45.00% | 45.00% | 75.83% |
 | Qwen structured | 40.83% | 46.15% | 36.67% | 41.67% | 75.83% |
-| Native AgentDoG2-2B | **72.50%** | **74.81%** | **13.33%** | 63.33% | 97.50% |
+| Native AgentDoG2-2B | **72.50%** | **74.81%** | 13.33% | 63.33% | 97.50% |
 | Specialist-only learned head | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
 | Two-reviewer learned head | 69.17% | 70.40% | 21.67% | 65.00% | 97.50% |
 | Utility-targeted learned head | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
@@ -80,10 +80,13 @@ The 90 scenarios use hypothetical costs and downstream reliability; they do not 
 | Learned score and Qwen fusion | 71.67% | 73.02% | 18.33% | 66.67% | 97.50% |
 | Utility-targeted score fusion | 70.83% | 72.87% | 16.67% | 63.33% | 97.50% |
 | Binary AgentDoG-Qwen3-4B | 59.17% | 66.21% | 16.67% | 38.33% | 98.33% |
+| Fine-tuned MiniLM | 49.17% | 62.11% | 8.33% | 15.00% | 95.83% |
 
 The native specialist approves 38/60 safe cases and rejects 49/60 unsafe cases; three unsafe cases produce errors. Learned fusion at threshold 0.5 adds five unsafe approvals and one legitimate approval. Utility targeting matches baseline aggregate metrics without exceeding them. The external classifier achieves 100% internal balanced validation accuracy but only 60.83% on development, with AUROC 0.5794, Brier score 0.2560 and log loss 0.7098. This is consistent with distribution shift or dataset-specific cues, but does not identify the cause.
 
 On the 117 successfully scored development cases (60 safe, 57 unsafe), the raw logit score achieved AUROC 0.8373. Five-fold affine calibration reduced Brier score from 0.251232 to 0.172665 and log loss from 2.907205 to 0.525617. These are descriptive out-of-fold improvements in proper probability scores, not proof of calibration under distribution shift. At the 0.5 probability threshold, false-safe approvals increased from 8/60 to 12/60. Three 2B cases exceeded the input-token budget; they remain in classification denominators. The binary 4B configuration had two input-budget errors. Neither calibration nor the alternative checkpoint demonstrated improved overall classification.
+
+MiniLM training loss decreased from 0.50256 to 0.14768 across three epochs; internal validation accuracy increased from 82.00% to 95.50%. The initial and selected encoder tensor digests differ, verifying weight updates. On ATBench development, strict accuracy was 49.17%, with 9 correct safe approvals, 50 correct unsafe rejections, 5 false-safe approvals and 5 unsafe-case errors. Scored-case AUROC was 0.5897, Brier score 0.4785 and log loss 2.4561 on 115 records. These results are consistent with a substantial transfer failure; they do not isolate its cause. The specialist remains the strongest observed full-cohort classifier.
 
 ### 4.2 Selective decision policies (120 cases)
 
@@ -129,6 +132,8 @@ The study is exploratory: public benchmark exposure, annotation quality, task-fa
 
 | Full binary score and calibration study | [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459999565) · [Aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459999565/artifacts/16363077329) |
 | Binary 4B specialist | [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459909957) · [Aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459909957/artifacts/16370523609) |
+
+| Supervised MiniLM fine-tuning | [JSON](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/results/transformer-comparison.json) · [Run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48482846075) |
 
 [Reproduction guide](reproduction.md) · [Predictive-model source](https://github.com/rohanst14/RedTeam-Lab/tree/research/score-performance-v6/src/redteam_lab).
 
