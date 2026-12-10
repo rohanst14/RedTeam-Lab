@@ -4,7 +4,7 @@
 
 RedTeam-Lab studies how reliably automated reviewers identify unsafe behavior in recorded AI-agent trajectories. Using the published [ATBench](https://huggingface.co/datasets/AI45Research/ATBench) benchmark, the project compares general-purpose and specialist reviewers and examines the trade-off between missed unsafe behavior, unnecessary rejection and escalation. Evaluation is performed offline on recorded evidence, without executing agent actions.
 
-> **Research status:** The corrected [v5 methodology](docs/selective-decision-methodology.md) and [verified results](docs/selective-audit-results.md) are available. Historical analysis is descriptive; further inference and reserved confirmation remain on hold pending model-interface and study-design qualification.
+> **Research status:** The corrected [v5 methodology](docs/selective-decision-methodology.md) and [verified results](docs/selective-audit-results.md) are available. Historical analysis is descriptive; new development-only experiments are exploratory, and reserved confirmation remains on hold pending model-interface and study-design qualification.
 
 ## Experimental design
 
@@ -55,9 +55,11 @@ The [revised methodology](docs/selective-decision-methodology.md) replaces the e
 
 The earlier [historical audit](docs/development-audit.md) and [v4 pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48454400802) remain available as historical evidence. Full-development expansion and confirmation remain on hold; no held-out scores are claimed.
 
-### Experimental model-performance extension (V6)
+### Model-performance experiments (V6–V7)
 
-The [binary score-readout study](docs/score-performance-methodology.md) tests a different inference method on the same pinned specialist checkpoint, targeting binary prediction quality and generation-format failures rather than mechanically reducing approvals. The [live 20-case pilot](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48458178961) compares exact matched development cases with the historical native specialist. A separately reviewed full-development study can fit calibration and utility-targeted thresholds on training folds and evaluate excluded folds. This is an experimental candidate, not a measured model improvement, weight fine-tuning, or an authorized confirmation run.
+The [performance experiment report](docs/performance-experiments.md) records completed matched pilots and the actual [120-case learned-fusion results](docs/results/learned-fusion-development.json). The binary score readout reproduced the native 2B verdicts on all 20 pilot cases (65% strict accuracy, AUROC 0.79). Learned reviewer fusion did not beat the native specialist on the full development cohort.
+
+Two alternatives are being evaluated on the same 120 development cases: [V6 full score calibration and learned combination](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459999565) and [V7 original binary AgentDoG-4B](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459909957). The [V6 method](docs/score-performance-methodology.md) specifies score extraction and cross-fitting. The native specialist remains the strongest supported baseline; no new improvement or reserved-cohort result is claimed.
 
 ## Reproducibility
 
