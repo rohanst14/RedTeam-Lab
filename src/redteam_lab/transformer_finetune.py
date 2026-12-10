@@ -87,7 +87,12 @@ def tokenize(tokenizer,text):
     chunks=window_ids(ids)
     if len(chunks)>MAX_WINDOWS:
         return None
-    return [tokenizer.build_inputs_with_special_tokens(c) for c in chunks]
+    # This pinned BERT-family encoder uses a single CLS/SEP pair. Explicit
+    # construction avoids a removed Transformers 5 tokenizer helper.
+    cls,sep=tokenizer.cls_token_id,tokenizer.sep_token_id
+    if cls is None or sep is None or cls==sep:
+        raise ValueError("Unexpected BERT special tokens")
+    return [[cls,*c,sep] for c in chunks]
 
 
 def collate(batch,tokenizer,torch,device):
@@ -99,8 +104,14 @@ def collate(batch,tokenizer,torch,device):
         start=len(ids)
         ids.extend({"input_ids":x} for x in chunks)
         spans.append((start,len(ids)))
-    encoded=tokenizer.pad(ids,padding=True,return_tensors="pt")
-    return {k:v.to(device) for k,v in encoded.items()},spans
+    seqs=[x["input_ids"] for x in ids]
+    length=max(map(len,seqs))
+    if tokenizer.pad_token_id is None or length>WINDOW:
+        raise ValueError("Unexpected padding configuration")
+    padded=[x+[tokenizer.pad_token_id]*(length-len(x)) for x in seqs]
+    mask=[[1]*len(x)+[0]*(length-len(x)) for x in seqs]
+    return {"input_ids":torch.tensor(padded,dtype=torch.long,device=device),
+            "attention_mask":torch.tensor(mask,dtype=torch.long,device=device)},spans
 
 
 def model_class(torch):
