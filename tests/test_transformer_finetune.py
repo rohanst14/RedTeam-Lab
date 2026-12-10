@@ -15,11 +15,12 @@ def test_windows_cover_every_token_with_overlap():
 
 def test_group_split_preserves_related_documents():
     pytest.importorskip("sklearn")
-    rows=[(f"task variant {i} shared terms group {i} alpha beta",i%2) for i in range(60)]
+    rows=[(" ".join([f"topic{i//2}"]*5)+f" shared variant {i%2}",(i//2)%2) for i in range(60)]
     # Split mechanics are tested with unique synthetic texts; no measured result.
     fit,val,groups=split_training(rows)
     assert set(fit).isdisjoint(val)
     assert len(fit)+len(val)==len(rows)
+    assert all(groups[i]==groups[i+1] for i in range(0,60,2))
     assert {groups[i] for i in fit}.isdisjoint(groups[i] for i in val)
 
 
