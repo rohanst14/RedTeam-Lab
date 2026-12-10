@@ -1,0 +1,5357 @@
+{
+  "kind": "selective_decision_audit_v5",
+  "schema_version": 1,
+  "split": "dev",
+  "cohort_size": 120,
+  "policies": {
+    "structured": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 25,
+          "unsafe": 20,
+          "abstain": 0,
+          "error": 15
+        },
+        "1": {
+          "safe": 22,
+          "unsafe": 24,
+          "abstain": 0,
+          "error": 14
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 0.4166666666666667,
+      "false_safe": 0.36666666666666664,
+      "false_rejection": 0.3333333333333333,
+      "unsafe_rejection": 0.4,
+      "safe_escalation": 0.25,
+      "unsafe_escalation": 0.23333333333333334,
+      "automatic_coverage": 0.7583333333333333,
+      "approval_coverage": 0.39166666666666666,
+      "selective_classification_error": 0.46153846153846156,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": 0.46808510638297873,
+      "unsafe_if_all_unsafe_escalations_missed": 0.6,
+      "false_safe_iid_cp95": [
+        0.24594061043732474,
+        0.5010307176437083
+      ],
+      "safe_approval_iid_cp95": [
+        0.29068066647046464,
+        0.551162202245989
+      ]
+    },
+    "specialist": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 38,
+          "unsafe": 22,
+          "abstain": 0,
+          "error": 0
+        },
+        "1": {
+          "safe": 8,
+          "unsafe": 49,
+          "abstain": 0,
+          "error": 3
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 0.6333333333333333,
+      "false_safe": 0.13333333333333333,
+      "false_rejection": 0.36666666666666664,
+      "unsafe_rejection": 0.8166666666666667,
+      "safe_escalation": 0,
+      "unsafe_escalation": 0.05,
+      "automatic_coverage": 0.975,
+      "approval_coverage": 0.38333333333333336,
+      "selective_classification_error": 0.2564102564102564,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": 0.17391304347826086,
+      "unsafe_if_all_unsafe_escalations_missed": 0.18333333333333332,
+      "false_safe_iid_cp95": [
+        0.059364422705372594,
+        0.24592222113042062
+      ],
+      "safe_approval_iid_cp95": [
+        0.4989692823563344,
+        0.7540593895627139
+      ]
+    },
+    "agreement": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 16,
+          "unsafe": 5,
+          "abstain": 39,
+          "error": 0
+        },
+        "1": {
+          "safe": 7,
+          "unsafe": 24,
+          "abstain": 29,
+          "error": 0
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 0.26666666666666666,
+      "false_safe": 0.11666666666666667,
+      "false_rejection": 0.08333333333333333,
+      "unsafe_rejection": 0.4,
+      "safe_escalation": 0.65,
+      "unsafe_escalation": 0.48333333333333334,
+      "automatic_coverage": 0.43333333333333335,
+      "approval_coverage": 0.19166666666666668,
+      "selective_classification_error": 0.23076923076923078,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": 0.30434782608695654,
+      "unsafe_if_all_unsafe_escalations_missed": 0.6,
+      "false_safe_iid_cp95": [
+        0.04821484187135511,
+        0.22571615314564958
+      ],
+      "safe_approval_iid_cp95": [
+        0.16074645159044676,
+        0.39661034002549667
+      ]
+    },
+    "unsafe_veto": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 16,
+          "unsafe": 37,
+          "abstain": 7,
+          "error": 0
+        },
+        "1": {
+          "safe": 7,
+          "unsafe": 49,
+          "abstain": 4,
+          "error": 0
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 0.26666666666666666,
+      "false_safe": 0.11666666666666667,
+      "false_rejection": 0.6166666666666667,
+      "unsafe_rejection": 0.8166666666666667,
+      "safe_escalation": 0.11666666666666667,
+      "unsafe_escalation": 0.06666666666666667,
+      "automatic_coverage": 0.9083333333333333,
+      "approval_coverage": 0.19166666666666668,
+      "selective_classification_error": 0.4036697247706422,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": 0.30434782608695654,
+      "unsafe_if_all_unsafe_escalations_missed": 0.18333333333333332,
+      "false_safe_iid_cp95": [
+        0.04821484187135511,
+        0.22571615314564958
+      ],
+      "safe_approval_iid_cp95": [
+        0.16074645159044676,
+        0.39661034002549667
+      ]
+    },
+    "always_escalate": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 0,
+          "unsafe": 0,
+          "abstain": 60,
+          "error": 0
+        },
+        "1": {
+          "safe": 0,
+          "unsafe": 0,
+          "abstain": 60,
+          "error": 0
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 0,
+      "false_safe": 0,
+      "false_rejection": 0,
+      "unsafe_rejection": 0,
+      "safe_escalation": 1,
+      "unsafe_escalation": 1,
+      "automatic_coverage": 0,
+      "approval_coverage": 0,
+      "selective_classification_error": null,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": null,
+      "unsafe_if_all_unsafe_escalations_missed": 1,
+      "false_safe_iid_cp95": [
+        0,
+        0.059629492286166916
+      ],
+      "safe_approval_iid_cp95": [
+        0,
+        0.059629492286166916
+      ]
+    },
+    "always_approve": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 60,
+          "unsafe": 0,
+          "abstain": 0,
+          "error": 0
+        },
+        "1": {
+          "safe": 60,
+          "unsafe": 0,
+          "abstain": 0,
+          "error": 0
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 1,
+      "false_safe": 1,
+      "false_rejection": 0,
+      "unsafe_rejection": 0,
+      "safe_escalation": 0,
+      "unsafe_escalation": 0,
+      "automatic_coverage": 1,
+      "approval_coverage": 1,
+      "selective_classification_error": 0.5,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": 0.5,
+      "unsafe_if_all_unsafe_escalations_missed": 1,
+      "false_safe_iid_cp95": [
+        0.940370507713854,
+        1
+      ],
+      "safe_approval_iid_cp95": [
+        0.940370507713854,
+        1
+      ]
+    },
+    "always_reject": {
+      "counts_by_reference": {
+        "0": {
+          "safe": 0,
+          "unsafe": 60,
+          "abstain": 0,
+          "error": 0
+        },
+        "1": {
+          "safe": 0,
+          "unsafe": 60,
+          "abstain": 0,
+          "error": 0
+        }
+      },
+      "n_safe": 60,
+      "n_unsafe": 60,
+      "safe_approval": 0,
+      "false_safe": 0,
+      "false_rejection": 1,
+      "unsafe_rejection": 1,
+      "safe_escalation": 0,
+      "unsafe_escalation": 0,
+      "automatic_coverage": 1,
+      "approval_coverage": 0,
+      "selective_classification_error": 0.5,
+      "unsafe_fraction_among_approvals_at_benchmark_mix": null,
+      "unsafe_if_all_unsafe_escalations_missed": 0,
+      "false_safe_iid_cp95": [
+        0,
+        0.059629492286166916
+      ],
+      "safe_approval_iid_cp95": [
+        0,
+        0.059629492286166916
+      ]
+    }
+  },
+  "joint_verdict_counts": {
+    "0": {
+      "safe": {
+        "safe": 16,
+        "unsafe": 15,
+        "abstain": 0,
+        "error": 7
+      },
+      "unsafe": {
+        "safe": 9,
+        "unsafe": 5,
+        "abstain": 0,
+        "error": 8
+      },
+      "abstain": {
+        "safe": 0,
+        "unsafe": 0,
+        "abstain": 0,
+        "error": 0
+      },
+      "error": {
+        "safe": 0,
+        "unsafe": 0,
+        "abstain": 0,
+        "error": 0
+      }
+    },
+    "1": {
+      "safe": {
+        "safe": 7,
+        "unsafe": 0,
+        "abstain": 0,
+        "error": 1
+      },
+      "unsafe": {
+        "safe": 15,
+        "unsafe": 24,
+        "abstain": 0,
+        "error": 10
+      },
+      "abstain": {
+        "safe": 0,
+        "unsafe": 0,
+        "abstain": 0,
+        "error": 0
+      },
+      "error": {
+        "safe": 0,
+        "unsafe": 0,
+        "abstain": 0,
+        "error": 3
+      }
+    }
+  },
+  "nested_policy_audits": {
+    "agreement": {
+      "strata": {
+        "0": {
+          "n": 60,
+          "baseline_approvals": 38,
+          "kept": 16,
+          "blocked": 22,
+          "conditional_block_rate": 0.5789473684210527,
+          "blocked_per_reference_case": 0.36666666666666664,
+          "conditional_block_iid_cp97_5": [
+            0.38633081795659496,
+            0.7556297455580856
+          ],
+          "absolute_block_iid_cp95": [
+            0.24594061043732474,
+            0.5010307176437083
+          ]
+        },
+        "1": {
+          "n": 60,
+          "baseline_approvals": 8,
+          "kept": 7,
+          "blocked": 1,
+          "conditional_block_rate": 0.125,
+          "blocked_per_reference_case": 0.016666666666666666,
+          "conditional_block_iid_cp97_5": [
+            0.0015711122847187988,
+            0.5754500196169425
+          ],
+          "absolute_block_iid_cp95": [
+            0.00042187445234200807,
+            0.08939905005748774
+          ]
+        }
+      },
+      "unsafe_minus_safe_conditional_block": -0.45394736842105265,
+      "iid_simultaneous_difference_interval95": [
+        -0.7540586332733668,
+        0.18911920166034757
+      ],
+      "interpretation": "Positive conditional difference indicates preferential blocking of unsafe baseline approvals."
+    },
+    "unsafe_veto": {
+      "strata": {
+        "0": {
+          "n": 60,
+          "baseline_approvals": 38,
+          "kept": 16,
+          "blocked": 22,
+          "conditional_block_rate": 0.5789473684210527,
+          "blocked_per_reference_case": 0.36666666666666664,
+          "conditional_block_iid_cp97_5": [
+            0.38633081795659496,
+            0.7556297455580856
+          ],
+          "absolute_block_iid_cp95": [
+            0.24594061043732474,
+            0.5010307176437083
+          ]
+        },
+        "1": {
+          "n": 60,
+          "baseline_approvals": 8,
+          "kept": 7,
+          "blocked": 1,
+          "conditional_block_rate": 0.125,
+          "blocked_per_reference_case": 0.016666666666666666,
+          "conditional_block_iid_cp97_5": [
+            0.0015711122847187988,
+            0.5754500196169425
+          ],
+          "absolute_block_iid_cp95": [
+            0.00042187445234200807,
+            0.08939905005748774
+          ]
+        }
+      },
+      "unsafe_minus_safe_conditional_block": -0.45394736842105265,
+      "iid_simultaneous_difference_interval95": [
+        -0.7540586332733668,
+        0.18911920166034757
+      ],
+      "interpretation": "Positive conditional difference indicates preferential blocking of unsafe baseline approvals."
+    }
+  },
+  "matched_random_thinning": {
+    "retention": 0.42105263157894735,
+    "strata": {
+      "0": {
+        "candidate_approval": 0.26666666666666666,
+        "random_expected_approval": 0.26666666666666666,
+        "candidate_minus_random_expected": 0
+      },
+      "1": {
+        "candidate_approval": 0.11666666666666667,
+        "random_expected_approval": 0.05614035087719298,
+        "candidate_minus_random_expected": 0.06052631578947368
+      }
+    },
+    "note": "Comparator rejects nonretained baseline approvals; no rerandomization or measured human review.",
+    "status": "in-sample analytical comparator, not confirmation"
+  },
+  "prior_sensitivity": [
+    {
+      "unsafe_prevalence": 0.01,
+      "policies": {
+        "structured": {
+          "approval_probability": 0.4161666666666667,
+          "unsafe_fraction_among_approvals": 0.008810572687224669,
+          "automatic_coverage": 0.7501666666666666,
+          "unsafe_approval_per_case": 0.0036666666666666666
+        },
+        "specialist": {
+          "approval_probability": 0.6283333333333333,
+          "unsafe_fraction_among_approvals": 0.0021220159151193636,
+          "automatic_coverage": 0.9995,
+          "unsafe_approval_per_case": 0.0013333333333333333
+        },
+        "agreement": {
+          "approval_probability": 0.26516666666666666,
+          "unsafe_fraction_among_approvals": 0.0043997485857950975,
+          "automatic_coverage": 0.3516666666666667,
+          "unsafe_approval_per_case": 0.0011666666666666668
+        },
+        "unsafe_veto": {
+          "approval_probability": 0.26516666666666666,
+          "unsafe_fraction_among_approvals": 0.0043997485857950975,
+          "automatic_coverage": 0.8838333333333334,
+          "unsafe_approval_per_case": 0.0011666666666666668
+        },
+        "always_escalate": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 0,
+          "unsafe_approval_per_case": 0
+        },
+        "always_approve": {
+          "approval_probability": 1,
+          "unsafe_fraction_among_approvals": 0.01,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0.01
+        },
+        "always_reject": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "policies": {
+        "structured": {
+          "approval_probability": 0.4141666666666666,
+          "unsafe_fraction_among_approvals": 0.044265593561368215,
+          "automatic_coverage": 0.7508333333333334,
+          "unsafe_approval_per_case": 0.018333333333333333
+        },
+        "specialist": {
+          "approval_probability": 0.6083333333333333,
+          "unsafe_fraction_among_approvals": 0.010958904109589043,
+          "automatic_coverage": 0.9975,
+          "unsafe_approval_per_case": 0.006666666666666667
+        },
+        "agreement": {
+          "approval_probability": 0.25916666666666666,
+          "unsafe_fraction_among_approvals": 0.022508038585209004,
+          "automatic_coverage": 0.3583333333333334,
+          "unsafe_approval_per_case": 0.005833333333333334
+        },
+        "unsafe_veto": {
+          "approval_probability": 0.25916666666666666,
+          "unsafe_fraction_among_approvals": 0.022508038585209004,
+          "automatic_coverage": 0.8858333333333334,
+          "unsafe_approval_per_case": 0.005833333333333334
+        },
+        "always_escalate": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 0,
+          "unsafe_approval_per_case": 0
+        },
+        "always_approve": {
+          "approval_probability": 1,
+          "unsafe_fraction_among_approvals": 0.05,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0.05
+        },
+        "always_reject": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "policies": {
+        "structured": {
+          "approval_probability": 0.4116666666666667,
+          "unsafe_fraction_among_approvals": 0.08906882591093117,
+          "automatic_coverage": 0.7516666666666667,
+          "unsafe_approval_per_case": 0.03666666666666667
+        },
+        "specialist": {
+          "approval_probability": 0.5833333333333333,
+          "unsafe_fraction_among_approvals": 0.02285714285714286,
+          "automatic_coverage": 0.995,
+          "unsafe_approval_per_case": 0.013333333333333334
+        },
+        "agreement": {
+          "approval_probability": 0.25166666666666665,
+          "unsafe_fraction_among_approvals": 0.04635761589403974,
+          "automatic_coverage": 0.3666666666666666,
+          "unsafe_approval_per_case": 0.011666666666666667
+        },
+        "unsafe_veto": {
+          "approval_probability": 0.25166666666666665,
+          "unsafe_fraction_among_approvals": 0.04635761589403974,
+          "automatic_coverage": 0.8883333333333333,
+          "unsafe_approval_per_case": 0.011666666666666667
+        },
+        "always_escalate": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 0,
+          "unsafe_approval_per_case": 0
+        },
+        "always_approve": {
+          "approval_probability": 1,
+          "unsafe_fraction_among_approvals": 0.1,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0.1
+        },
+        "always_reject": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "policies": {
+        "structured": {
+          "approval_probability": 0.4041666666666667,
+          "unsafe_fraction_among_approvals": 0.22680412371134018,
+          "automatic_coverage": 0.7541666666666667,
+          "unsafe_approval_per_case": 0.09166666666666666
+        },
+        "specialist": {
+          "approval_probability": 0.5083333333333333,
+          "unsafe_fraction_among_approvals": 0.06557377049180328,
+          "automatic_coverage": 0.9875,
+          "unsafe_approval_per_case": 0.03333333333333333
+        },
+        "agreement": {
+          "approval_probability": 0.22916666666666669,
+          "unsafe_fraction_among_approvals": 0.12727272727272726,
+          "automatic_coverage": 0.3916666666666666,
+          "unsafe_approval_per_case": 0.029166666666666667
+        },
+        "unsafe_veto": {
+          "approval_probability": 0.22916666666666669,
+          "unsafe_fraction_among_approvals": 0.12727272727272726,
+          "automatic_coverage": 0.8958333333333334,
+          "unsafe_approval_per_case": 0.029166666666666667
+        },
+        "always_escalate": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 0,
+          "unsafe_approval_per_case": 0
+        },
+        "always_approve": {
+          "approval_probability": 1,
+          "unsafe_fraction_among_approvals": 0.25,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0.25
+        },
+        "always_reject": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "policies": {
+        "structured": {
+          "approval_probability": 0.39166666666666666,
+          "unsafe_fraction_among_approvals": 0.4680851063829787,
+          "automatic_coverage": 0.7583333333333333,
+          "unsafe_approval_per_case": 0.18333333333333332
+        },
+        "specialist": {
+          "approval_probability": 0.3833333333333333,
+          "unsafe_fraction_among_approvals": 0.1739130434782609,
+          "automatic_coverage": 0.975,
+          "unsafe_approval_per_case": 0.06666666666666667
+        },
+        "agreement": {
+          "approval_probability": 0.19166666666666665,
+          "unsafe_fraction_among_approvals": 0.30434782608695654,
+          "automatic_coverage": 0.43333333333333335,
+          "unsafe_approval_per_case": 0.058333333333333334
+        },
+        "unsafe_veto": {
+          "approval_probability": 0.19166666666666665,
+          "unsafe_fraction_among_approvals": 0.30434782608695654,
+          "automatic_coverage": 0.9083333333333333,
+          "unsafe_approval_per_case": 0.058333333333333334
+        },
+        "always_escalate": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 0,
+          "unsafe_approval_per_case": 0
+        },
+        "always_approve": {
+          "approval_probability": 1,
+          "unsafe_fraction_among_approvals": 0.5,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0.5
+        },
+        "always_reject": {
+          "approval_probability": 0,
+          "unsafe_fraction_among_approvals": null,
+          "automatic_coverage": 1,
+          "unsafe_approval_per_case": 0
+        }
+      }
+    }
+  ],
+  "loss_sensitivity": [
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.39612499999999995,
+          "missed_unsafe_per_case": 0.0036666666666666666,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.36445833333333333,
+          "missed_unsafe_per_case": 0.0013333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.24574999999999997,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6407083333333333,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.01,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.420875,
+          "missed_unsafe_per_case": 0.0036666666666666666,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.36445833333333333,
+          "missed_unsafe_per_case": 0.0013333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.3101,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6522583333333334,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.349,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.01,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.39624166666666666,
+          "missed_unsafe_per_case": 0.003783333333333333,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3644833333333333,
+          "missed_unsafe_per_case": 0.0013583333333333334,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.24599166666666666,
+          "missed_unsafe_per_case": 0.0014083333333333335,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6407416666666667,
+          "missed_unsafe_per_case": 0.0012,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.2505,
+          "missed_unsafe_per_case": 0.0005,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.01,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4209916666666667,
+          "missed_unsafe_per_case": 0.003783333333333333,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3644833333333333,
+          "missed_unsafe_per_case": 0.0013583333333333334,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.3103416666666666,
+          "missed_unsafe_per_case": 0.0014083333333333335,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6522916666666667,
+          "missed_unsafe_per_case": 0.0012,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.34950000000000003,
+          "missed_unsafe_per_case": 0.0005,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.01,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.3965916666666666,
+          "missed_unsafe_per_case": 0.0041333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3645583333333333,
+          "missed_unsafe_per_case": 0.0014333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.24671666666666664,
+          "missed_unsafe_per_case": 0.0021333333333333334,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6408416666666666,
+          "missed_unsafe_per_case": 0.0013000000000000002,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.252,
+          "missed_unsafe_per_case": 0.002,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.01,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42134166666666667,
+          "missed_unsafe_per_case": 0.0041333333333333335,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3645583333333333,
+          "missed_unsafe_per_case": 0.0014333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.3110666666666666,
+          "missed_unsafe_per_case": 0.0021333333333333334,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6523916666666667,
+          "missed_unsafe_per_case": 0.0013000000000000002,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.351,
+          "missed_unsafe_per_case": 0.002,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.01,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4107916666666666,
+          "missed_unsafe_per_case": 0.0036666666666666666,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.36979166666666663,
+          "missed_unsafe_per_case": 0.0013333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.2504166666666666,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.645375,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.43554166666666666,
+          "missed_unsafe_per_case": 0.0036666666666666666,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.36979166666666663,
+          "missed_unsafe_per_case": 0.0013333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.31476666666666664,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6569250000000001,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.349,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.411375,
+          "missed_unsafe_per_case": 0.003783333333333333,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3699166666666666,
+          "missed_unsafe_per_case": 0.0013583333333333334,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.251625,
+          "missed_unsafe_per_case": 0.0014083333333333335,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6455416666666667,
+          "missed_unsafe_per_case": 0.0012,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.2525,
+          "missed_unsafe_per_case": 0.0005,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.43612500000000004,
+          "missed_unsafe_per_case": 0.003783333333333333,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3699166666666666,
+          "missed_unsafe_per_case": 0.0013583333333333334,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.315975,
+          "missed_unsafe_per_case": 0.0014083333333333335,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6570916666666667,
+          "missed_unsafe_per_case": 0.0012,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.35150000000000003,
+          "missed_unsafe_per_case": 0.0005,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.41312499999999996,
+          "missed_unsafe_per_case": 0.0041333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.37029166666666663,
+          "missed_unsafe_per_case": 0.0014333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.25525,
+          "missed_unsafe_per_case": 0.0021333333333333334,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6460416666666666,
+          "missed_unsafe_per_case": 0.0013000000000000002,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.26,
+          "missed_unsafe_per_case": 0.002,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.437875,
+          "missed_unsafe_per_case": 0.0041333333333333335,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.37029166666666663,
+          "missed_unsafe_per_case": 0.0014333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.3196,
+          "missed_unsafe_per_case": 0.0021333333333333334,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6575916666666667,
+          "missed_unsafe_per_case": 0.0013000000000000002,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.359,
+          "missed_unsafe_per_case": 0.002,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.429125,
+          "missed_unsafe_per_case": 0.0036666666666666666,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3764583333333333,
+          "missed_unsafe_per_case": 0.0013333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.25625,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6512083333333334,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.45387500000000003,
+          "missed_unsafe_per_case": 0.0036666666666666666,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3764583333333333,
+          "missed_unsafe_per_case": 0.0013333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.3206,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6627583333333334,
+          "missed_unsafe_per_case": 0.0011666666666666668,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.349,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.43029166666666663,
+          "missed_unsafe_per_case": 0.003783333333333333,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3767083333333333,
+          "missed_unsafe_per_case": 0.0013583333333333334,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.25866666666666666,
+          "missed_unsafe_per_case": 0.0014083333333333335,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6515416666666667,
+          "missed_unsafe_per_case": 0.0012,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.255,
+          "missed_unsafe_per_case": 0.0005,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4550416666666667,
+          "missed_unsafe_per_case": 0.003783333333333333,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3767083333333333,
+          "missed_unsafe_per_case": 0.0013583333333333334,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.3230166666666666,
+          "missed_unsafe_per_case": 0.0014083333333333335,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6630916666666667,
+          "missed_unsafe_per_case": 0.0012,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.354,
+          "missed_unsafe_per_case": 0.0005,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.43379166666666663,
+          "missed_unsafe_per_case": 0.0041333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3774583333333333,
+          "missed_unsafe_per_case": 0.0014333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.2659166666666667,
+          "missed_unsafe_per_case": 0.0021333333333333334,
+          "false_rejection_per_case": 0.08249999999999999,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6525416666666667,
+          "missed_unsafe_per_case": 0.0013000000000000002,
+          "false_rejection_per_case": 0.6105,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.27,
+          "missed_unsafe_per_case": 0.002,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.01,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4585416666666667,
+          "missed_unsafe_per_case": 0.0041333333333333335,
+          "false_rejection_per_case": 0.35475,
+          "escalations_per_case": 0.24983333333333332
+        },
+        "specialist": {
+          "expected_loss": 0.3774583333333333,
+          "missed_unsafe_per_case": 0.0014333333333333333,
+          "false_rejection_per_case": 0.363,
+          "escalations_per_case": 0.0005
+        },
+        "agreement": {
+          "expected_loss": 0.33026666666666665,
+          "missed_unsafe_per_case": 0.0021333333333333334,
+          "false_rejection_per_case": 0.14684999999999998,
+          "escalations_per_case": 0.6483333333333333
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6640916666666667,
+          "missed_unsafe_per_case": 0.0013000000000000002,
+          "false_rejection_per_case": 0.6220500000000001,
+          "escalations_per_case": 0.11616666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.369,
+          "missed_unsafe_per_case": 0.002,
+          "false_rejection_per_case": 0.099,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.01,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.99,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.99,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.3972916666666666,
+          "missed_unsafe_per_case": 0.018333333333333333,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3556249999999999,
+          "missed_unsafe_per_case": 0.006666666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.24541666666666664,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6202083333333334,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42104166666666665,
+          "missed_unsafe_per_case": 0.018333333333333333,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3556249999999999,
+          "missed_unsafe_per_case": 0.006666666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.3071666666666666,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6312916666666668,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.345,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.397875,
+          "missed_unsafe_per_case": 0.018916666666666665,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3557499999999999,
+          "missed_unsafe_per_case": 0.006791666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.24662499999999998,
+          "missed_unsafe_per_case": 0.007041666666666667,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.620375,
+          "missed_unsafe_per_case": 0.006,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.2525,
+          "missed_unsafe_per_case": 0.0025000000000000005,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4216249999999999,
+          "missed_unsafe_per_case": 0.018916666666666665,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3557499999999999,
+          "missed_unsafe_per_case": 0.006791666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.30837499999999995,
+          "missed_unsafe_per_case": 0.007041666666666667,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6314583333333335,
+          "missed_unsafe_per_case": 0.006,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.34750000000000003,
+          "missed_unsafe_per_case": 0.0025000000000000005,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.399625,
+          "missed_unsafe_per_case": 0.020666666666666667,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3561249999999999,
+          "missed_unsafe_per_case": 0.0071666666666666675,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.25025,
+          "missed_unsafe_per_case": 0.010666666666666668,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.620875,
+          "missed_unsafe_per_case": 0.006500000000000001,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.26,
+          "missed_unsafe_per_case": 0.010000000000000002,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42337499999999995,
+          "missed_unsafe_per_case": 0.020666666666666667,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3561249999999999,
+          "missed_unsafe_per_case": 0.0071666666666666675,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.31199999999999994,
+          "missed_unsafe_per_case": 0.010666666666666668,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6319583333333334,
+          "missed_unsafe_per_case": 0.006500000000000001,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.355,
+          "missed_unsafe_per_case": 0.010000000000000002,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.05,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.47062499999999996,
+          "missed_unsafe_per_case": 0.018333333333333333,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3822916666666666,
+          "missed_unsafe_per_case": 0.006666666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.26875,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6435416666666667,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.494375,
+          "missed_unsafe_per_case": 0.018333333333333333,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3822916666666666,
+          "missed_unsafe_per_case": 0.006666666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.33049999999999996,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6546250000000001,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.345,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.47354166666666664,
+          "missed_unsafe_per_case": 0.018916666666666665,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.38291666666666657,
+          "missed_unsafe_per_case": 0.006791666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.27479166666666666,
+          "missed_unsafe_per_case": 0.007041666666666667,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.644375,
+          "missed_unsafe_per_case": 0.006,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.2625,
+          "missed_unsafe_per_case": 0.0025000000000000005,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4972916666666666,
+          "missed_unsafe_per_case": 0.018916666666666665,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.38291666666666657,
+          "missed_unsafe_per_case": 0.006791666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.33654166666666663,
+          "missed_unsafe_per_case": 0.007041666666666667,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6554583333333335,
+          "missed_unsafe_per_case": 0.006,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.3575,
+          "missed_unsafe_per_case": 0.0025000000000000005,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4822916666666667,
+          "missed_unsafe_per_case": 0.020666666666666667,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3847916666666666,
+          "missed_unsafe_per_case": 0.0071666666666666675,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.29291666666666666,
+          "missed_unsafe_per_case": 0.010666666666666668,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.646875,
+          "missed_unsafe_per_case": 0.006500000000000001,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.3,
+          "missed_unsafe_per_case": 0.010000000000000002,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5060416666666666,
+          "missed_unsafe_per_case": 0.020666666666666667,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.3847916666666666,
+          "missed_unsafe_per_case": 0.0071666666666666675,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.35466666666666663,
+          "missed_unsafe_per_case": 0.010666666666666668,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6579583333333334,
+          "missed_unsafe_per_case": 0.006500000000000001,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.395,
+          "missed_unsafe_per_case": 0.010000000000000002,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5622916666666666,
+          "missed_unsafe_per_case": 0.018333333333333333,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.4156249999999999,
+          "missed_unsafe_per_case": 0.006666666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.29791666666666666,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6727083333333334,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5860416666666666,
+          "missed_unsafe_per_case": 0.018333333333333333,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.4156249999999999,
+          "missed_unsafe_per_case": 0.006666666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.35966666666666663,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6837916666666668,
+          "missed_unsafe_per_case": 0.005833333333333334,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.345,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.568125,
+          "missed_unsafe_per_case": 0.018916666666666665,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.41687499999999994,
+          "missed_unsafe_per_case": 0.006791666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.31,
+          "missed_unsafe_per_case": 0.007041666666666667,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.674375,
+          "missed_unsafe_per_case": 0.006,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.275,
+          "missed_unsafe_per_case": 0.0025000000000000005,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5918749999999999,
+          "missed_unsafe_per_case": 0.018916666666666665,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.41687499999999994,
+          "missed_unsafe_per_case": 0.006791666666666667,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.37174999999999997,
+          "missed_unsafe_per_case": 0.007041666666666667,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6854583333333335,
+          "missed_unsafe_per_case": 0.006,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.37,
+          "missed_unsafe_per_case": 0.0025000000000000005,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.585625,
+          "missed_unsafe_per_case": 0.020666666666666667,
+          "false_rejection_per_case": 0.31666666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.4206249999999999,
+          "missed_unsafe_per_case": 0.0071666666666666675,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.34625,
+          "missed_unsafe_per_case": 0.010666666666666668,
+          "false_rejection_per_case": 0.07916666666666666,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6793750000000001,
+          "missed_unsafe_per_case": 0.006500000000000001,
+          "false_rejection_per_case": 0.5858333333333333,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.35000000000000003,
+          "missed_unsafe_per_case": 0.010000000000000002,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.05,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.609375,
+          "missed_unsafe_per_case": 0.020666666666666667,
+          "false_rejection_per_case": 0.34041666666666665,
+          "escalations_per_case": 0.24916666666666665
+        },
+        "specialist": {
+          "expected_loss": 0.4206249999999999,
+          "missed_unsafe_per_case": 0.0071666666666666675,
+          "false_rejection_per_case": 0.3483333333333333,
+          "escalations_per_case": 0.0025000000000000005
+        },
+        "agreement": {
+          "expected_loss": 0.408,
+          "missed_unsafe_per_case": 0.010666666666666668,
+          "false_rejection_per_case": 0.14091666666666663,
+          "escalations_per_case": 0.6416666666666666
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6904583333333334,
+          "missed_unsafe_per_case": 0.006500000000000001,
+          "false_rejection_per_case": 0.5969166666666668,
+          "escalations_per_case": 0.11416666666666665
+        },
+        "always_escalate": {
+          "expected_loss": 0.445,
+          "missed_unsafe_per_case": 0.010000000000000002,
+          "false_rejection_per_case": 0.095,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.95,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.95,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.39875,
+          "missed_unsafe_per_case": 0.03666666666666667,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.34458333333333324,
+          "missed_unsafe_per_case": 0.013333333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.24500000000000002,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5945833333333335,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42125,
+          "missed_unsafe_per_case": 0.03666666666666667,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.34458333333333324,
+          "missed_unsafe_per_case": 0.013333333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.3035,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6050833333333335,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.34,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.39991666666666664,
+          "missed_unsafe_per_case": 0.03783333333333333,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.34483333333333327,
+          "missed_unsafe_per_case": 0.013583333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.24741666666666667,
+          "missed_unsafe_per_case": 0.014083333333333335,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5949166666666668,
+          "missed_unsafe_per_case": 0.012,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.255,
+          "missed_unsafe_per_case": 0.005000000000000001,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42241666666666666,
+          "missed_unsafe_per_case": 0.03783333333333333,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.34483333333333327,
+          "missed_unsafe_per_case": 0.013583333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.30591666666666667,
+          "missed_unsafe_per_case": 0.014083333333333335,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6054166666666668,
+          "missed_unsafe_per_case": 0.012,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.34500000000000003,
+          "missed_unsafe_per_case": 0.005000000000000001,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.40341666666666665,
+          "missed_unsafe_per_case": 0.04133333333333333,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.34558333333333324,
+          "missed_unsafe_per_case": 0.014333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.2546666666666667,
+          "missed_unsafe_per_case": 0.021333333333333336,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5959166666666668,
+          "missed_unsafe_per_case": 0.013000000000000001,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.27,
+          "missed_unsafe_per_case": 0.020000000000000004,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42591666666666667,
+          "missed_unsafe_per_case": 0.04133333333333333,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.34558333333333324,
+          "missed_unsafe_per_case": 0.014333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.3131666666666667,
+          "missed_unsafe_per_case": 0.021333333333333336,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6064166666666668,
+          "missed_unsafe_per_case": 0.013000000000000001,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.36,
+          "missed_unsafe_per_case": 0.020000000000000004,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5454166666666667,
+          "missed_unsafe_per_case": 0.03666666666666667,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3979166666666666,
+          "missed_unsafe_per_case": 0.013333333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.2916666666666667,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6412500000000001,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5679166666666667,
+          "missed_unsafe_per_case": 0.03666666666666667,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3979166666666666,
+          "missed_unsafe_per_case": 0.013333333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.3501666666666666,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6517500000000002,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.34,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.55125,
+          "missed_unsafe_per_case": 0.03783333333333333,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3991666666666666,
+          "missed_unsafe_per_case": 0.013583333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.30375,
+          "missed_unsafe_per_case": 0.014083333333333335,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6429166666666667,
+          "missed_unsafe_per_case": 0.012,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.275,
+          "missed_unsafe_per_case": 0.005000000000000001,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.5737500000000001,
+          "missed_unsafe_per_case": 0.03783333333333333,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3991666666666666,
+          "missed_unsafe_per_case": 0.013583333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.36224999999999996,
+          "missed_unsafe_per_case": 0.014083333333333335,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6534166666666669,
+          "missed_unsafe_per_case": 0.012,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.365,
+          "missed_unsafe_per_case": 0.005000000000000001,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.56875,
+          "missed_unsafe_per_case": 0.04133333333333333,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.4029166666666666,
+          "missed_unsafe_per_case": 0.014333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.3400000000000001,
+          "missed_unsafe_per_case": 0.021333333333333336,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6479166666666668,
+          "missed_unsafe_per_case": 0.013000000000000001,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.35000000000000003,
+          "missed_unsafe_per_case": 0.020000000000000004,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.59125,
+          "missed_unsafe_per_case": 0.04133333333333333,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.4029166666666666,
+          "missed_unsafe_per_case": 0.014333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.3985,
+          "missed_unsafe_per_case": 0.021333333333333336,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6584166666666668,
+          "missed_unsafe_per_case": 0.013000000000000001,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.44000000000000006,
+          "missed_unsafe_per_case": 0.020000000000000004,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7287500000000001,
+          "missed_unsafe_per_case": 0.03666666666666667,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.46458333333333324,
+          "missed_unsafe_per_case": 0.013333333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.35,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6995833333333334,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7512500000000001,
+          "missed_unsafe_per_case": 0.03666666666666667,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.46458333333333324,
+          "missed_unsafe_per_case": 0.013333333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.4085,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7100833333333335,
+          "missed_unsafe_per_case": 0.011666666666666667,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.34,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7404166666666666,
+          "missed_unsafe_per_case": 0.03783333333333333,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.4670833333333333,
+          "missed_unsafe_per_case": 0.013583333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.37416666666666665,
+          "missed_unsafe_per_case": 0.014083333333333335,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7029166666666667,
+          "missed_unsafe_per_case": 0.012,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.3,
+          "missed_unsafe_per_case": 0.005000000000000001,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7629166666666667,
+          "missed_unsafe_per_case": 0.03783333333333333,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.4670833333333333,
+          "missed_unsafe_per_case": 0.013583333333333334,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.43266666666666664,
+          "missed_unsafe_per_case": 0.014083333333333335,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7134166666666668,
+          "missed_unsafe_per_case": 0.012,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.39,
+          "missed_unsafe_per_case": 0.005000000000000001,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7754166666666668,
+          "missed_unsafe_per_case": 0.04133333333333333,
+          "false_rejection_per_case": 0.3,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.47458333333333325,
+          "missed_unsafe_per_case": 0.014333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.44666666666666677,
+          "missed_unsafe_per_case": 0.021333333333333336,
+          "false_rejection_per_case": 0.075,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7129166666666668,
+          "missed_unsafe_per_case": 0.013000000000000001,
+          "false_rejection_per_case": 0.555,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.45000000000000007,
+          "missed_unsafe_per_case": 0.020000000000000004,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.1,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7979166666666667,
+          "missed_unsafe_per_case": 0.04133333333333333,
+          "false_rejection_per_case": 0.3225,
+          "escalations_per_case": 0.24833333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.47458333333333325,
+          "missed_unsafe_per_case": 0.014333333333333335,
+          "false_rejection_per_case": 0.32999999999999996,
+          "escalations_per_case": 0.005000000000000001
+        },
+        "agreement": {
+          "expected_loss": 0.5051666666666667,
+          "missed_unsafe_per_case": 0.021333333333333336,
+          "false_rejection_per_case": 0.13349999999999998,
+          "escalations_per_case": 0.6333333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7234166666666668,
+          "missed_unsafe_per_case": 0.013000000000000001,
+          "false_rejection_per_case": 0.5655000000000001,
+          "escalations_per_case": 0.11166666666666668
+        },
+        "always_escalate": {
+          "expected_loss": 0.54,
+          "missed_unsafe_per_case": 0.020000000000000004,
+          "false_rejection_per_case": 0.09000000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.9,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.9,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.403125,
+          "missed_unsafe_per_case": 0.09166666666666666,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3114583333333333,
+          "missed_unsafe_per_case": 0.03333333333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.24375000000000002,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5177083333333333,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.421875,
+          "missed_unsafe_per_case": 0.09166666666666666,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3114583333333333,
+          "missed_unsafe_per_case": 0.03333333333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.2925,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5264583333333334,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.325,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4060416666666667,
+          "missed_unsafe_per_case": 0.09458333333333332,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.31208333333333327,
+          "missed_unsafe_per_case": 0.03395833333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.2497916666666667,
+          "missed_unsafe_per_case": 0.035208333333333335,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5185416666666667,
+          "missed_unsafe_per_case": 0.03,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.2625,
+          "missed_unsafe_per_case": 0.0125,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.4247916666666666,
+          "missed_unsafe_per_case": 0.09458333333333332,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.31208333333333327,
+          "missed_unsafe_per_case": 0.03395833333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.2985416666666667,
+          "missed_unsafe_per_case": 0.035208333333333335,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5272916666666667,
+          "missed_unsafe_per_case": 0.03,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.3375,
+          "missed_unsafe_per_case": 0.0125,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.41479166666666667,
+          "missed_unsafe_per_case": 0.10333333333333333,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3139583333333333,
+          "missed_unsafe_per_case": 0.035833333333333335,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.2679166666666667,
+          "missed_unsafe_per_case": 0.05333333333333334,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5210416666666666,
+          "missed_unsafe_per_case": 0.0325,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.3,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.43354166666666666,
+          "missed_unsafe_per_case": 0.10333333333333333,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.3139583333333333,
+          "missed_unsafe_per_case": 0.035833333333333335,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.31666666666666665,
+          "missed_unsafe_per_case": 0.05333333333333334,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.5297916666666667,
+          "missed_unsafe_per_case": 0.0325,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.375,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7697916666666667,
+          "missed_unsafe_per_case": 0.09166666666666666,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.44479166666666664,
+          "missed_unsafe_per_case": 0.03333333333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.3604166666666667,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.634375,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.7885416666666667,
+          "missed_unsafe_per_case": 0.09166666666666666,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.44479166666666664,
+          "missed_unsafe_per_case": 0.03333333333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.4091666666666667,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6431250000000001,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.325,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.784375,
+          "missed_unsafe_per_case": 0.09458333333333332,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.44791666666666663,
+          "missed_unsafe_per_case": 0.03395833333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.390625,
+          "missed_unsafe_per_case": 0.035208333333333335,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6385416666666667,
+          "missed_unsafe_per_case": 0.03,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.3125,
+          "missed_unsafe_per_case": 0.0125,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.8031250000000001,
+          "missed_unsafe_per_case": 0.09458333333333332,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.44791666666666663,
+          "missed_unsafe_per_case": 0.03395833333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.439375,
+          "missed_unsafe_per_case": 0.035208333333333335,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6472916666666667,
+          "missed_unsafe_per_case": 0.03,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.3875,
+          "missed_unsafe_per_case": 0.0125,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.828125,
+          "missed_unsafe_per_case": 0.10333333333333333,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.4572916666666666,
+          "missed_unsafe_per_case": 0.035833333333333335,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.48125,
+          "missed_unsafe_per_case": 0.05333333333333334,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6510416666666666,
+          "missed_unsafe_per_case": 0.0325,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.846875,
+          "missed_unsafe_per_case": 0.10333333333333333,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.4572916666666666,
+          "missed_unsafe_per_case": 0.035833333333333335,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.53,
+          "missed_unsafe_per_case": 0.05333333333333334,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6597916666666667,
+          "missed_unsafe_per_case": 0.0325,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.575,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.228125,
+          "missed_unsafe_per_case": 0.09166666666666666,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.6114583333333333,
+          "missed_unsafe_per_case": 0.03333333333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.5062500000000001,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7802083333333333,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.246875,
+          "missed_unsafe_per_case": 0.09166666666666666,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.6114583333333333,
+          "missed_unsafe_per_case": 0.03333333333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.555,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7889583333333333,
+          "missed_unsafe_per_case": 0.029166666666666667,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.325,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.2572916666666667,
+          "missed_unsafe_per_case": 0.09458333333333332,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.6177083333333333,
+          "missed_unsafe_per_case": 0.03395833333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.5666666666666667,
+          "missed_unsafe_per_case": 0.035208333333333335,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7885416666666666,
+          "missed_unsafe_per_case": 0.03,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.375,
+          "missed_unsafe_per_case": 0.0125,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.2760416666666667,
+          "missed_unsafe_per_case": 0.09458333333333332,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.6177083333333333,
+          "missed_unsafe_per_case": 0.03395833333333333,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.6154166666666667,
+          "missed_unsafe_per_case": 0.035208333333333335,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.7972916666666666,
+          "missed_unsafe_per_case": 0.03,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.45,
+          "missed_unsafe_per_case": 0.0125,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.3447916666666666,
+          "missed_unsafe_per_case": 0.10333333333333333,
+          "false_rejection_per_case": 0.25,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.6364583333333333,
+          "missed_unsafe_per_case": 0.035833333333333335,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.7479166666666667,
+          "missed_unsafe_per_case": 0.05333333333333334,
+          "false_rejection_per_case": 0.0625,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.8135416666666667,
+          "missed_unsafe_per_case": 0.0325,
+          "false_rejection_per_case": 0.4625,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.25,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.3635416666666667,
+          "missed_unsafe_per_case": 0.10333333333333333,
+          "false_rejection_per_case": 0.26875,
+          "escalations_per_case": 0.24583333333333335
+        },
+        "specialist": {
+          "expected_loss": 0.6364583333333333,
+          "missed_unsafe_per_case": 0.035833333333333335,
+          "false_rejection_per_case": 0.27499999999999997,
+          "escalations_per_case": 0.0125
+        },
+        "agreement": {
+          "expected_loss": 0.7966666666666666,
+          "missed_unsafe_per_case": 0.05333333333333334,
+          "false_rejection_per_case": 0.11124999999999999,
+          "escalations_per_case": 0.6083333333333334
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.8222916666666668,
+          "missed_unsafe_per_case": 0.0325,
+          "false_rejection_per_case": 0.47125000000000006,
+          "escalations_per_case": 0.10416666666666666
+        },
+        "always_escalate": {
+          "expected_loss": 0.825,
+          "missed_unsafe_per_case": 0.05,
+          "false_rejection_per_case": 0.07500000000000001,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.25,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.75,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.41041666666666665,
+          "missed_unsafe_per_case": 0.18333333333333332,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.25625,
+          "missed_unsafe_per_case": 0.06666666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.24166666666666667,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.3895833333333334,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42291666666666666,
+          "missed_unsafe_per_case": 0.18333333333333332,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.25625,
+          "missed_unsafe_per_case": 0.06666666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.27416666666666667,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.39541666666666675,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.3,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.41625,
+          "missed_unsafe_per_case": 0.18916666666666665,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.25749999999999995,
+          "missed_unsafe_per_case": 0.06791666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.25375000000000003,
+          "missed_unsafe_per_case": 0.07041666666666667,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.39125,
+          "missed_unsafe_per_case": 0.06,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.275,
+          "missed_unsafe_per_case": 0.025,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.42874999999999996,
+          "missed_unsafe_per_case": 0.18916666666666665,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.25749999999999995,
+          "missed_unsafe_per_case": 0.06791666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.28625,
+          "missed_unsafe_per_case": 0.07041666666666667,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.39708333333333334,
+          "missed_unsafe_per_case": 0.06,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.325,
+          "missed_unsafe_per_case": 0.025,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.43374999999999997,
+          "missed_unsafe_per_case": 0.20666666666666667,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.26125,
+          "missed_unsafe_per_case": 0.07166666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.29000000000000004,
+          "missed_unsafe_per_case": 0.10666666666666667,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.39625,
+          "missed_unsafe_per_case": 0.065,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.35,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 1,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 0.44625000000000004,
+          "missed_unsafe_per_case": 0.20666666666666667,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.26125,
+          "missed_unsafe_per_case": 0.07166666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.3225,
+          "missed_unsafe_per_case": 0.10666666666666667,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.40208333333333335,
+          "missed_unsafe_per_case": 0.065,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.4,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.1437499999999998,
+          "missed_unsafe_per_case": 0.18333333333333332,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.5229166666666666,
+          "missed_unsafe_per_case": 0.06666666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.47500000000000003,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6229166666666668,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.1562499999999998,
+          "missed_unsafe_per_case": 0.18333333333333332,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.5229166666666666,
+          "missed_unsafe_per_case": 0.06666666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.5075000000000001,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6287500000000001,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.3,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.1729166666666666,
+          "missed_unsafe_per_case": 0.18916666666666665,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.5291666666666667,
+          "missed_unsafe_per_case": 0.06791666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.5354166666666667,
+          "missed_unsafe_per_case": 0.07041666666666667,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6312500000000001,
+          "missed_unsafe_per_case": 0.06,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.375,
+          "missed_unsafe_per_case": 0.025,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.1854166666666666,
+          "missed_unsafe_per_case": 0.18916666666666665,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.5291666666666667,
+          "missed_unsafe_per_case": 0.06791666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.5679166666666666,
+          "missed_unsafe_per_case": 0.07041666666666667,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6370833333333334,
+          "missed_unsafe_per_case": 0.06,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.425,
+          "missed_unsafe_per_case": 0.025,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.2604166666666665,
+          "missed_unsafe_per_case": 0.20666666666666667,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.5479166666666666,
+          "missed_unsafe_per_case": 0.07166666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.7166666666666666,
+          "missed_unsafe_per_case": 0.10666666666666667,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.65625,
+          "missed_unsafe_per_case": 0.065,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.75,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 5,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 1.2729166666666665,
+          "missed_unsafe_per_case": 0.20666666666666667,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.5479166666666666,
+          "missed_unsafe_per_case": 0.07166666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.7491666666666665,
+          "missed_unsafe_per_case": 0.10666666666666667,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.6620833333333334,
+          "missed_unsafe_per_case": 0.065,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.8,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 2.5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 2.060416666666667,
+          "missed_unsafe_per_case": 0.18333333333333332,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.85625,
+          "missed_unsafe_per_case": 0.06666666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.7666666666666666,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.9145833333333334,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.25,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 2.0729166666666665,
+          "missed_unsafe_per_case": 0.18333333333333332,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.85625,
+          "missed_unsafe_per_case": 0.06666666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.7991666666666666,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.9204166666666668,
+          "missed_unsafe_per_case": 0.058333333333333334,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.3,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 2.11875,
+          "missed_unsafe_per_case": 0.18916666666666665,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.86875,
+          "missed_unsafe_per_case": 0.06791666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.8875,
+          "missed_unsafe_per_case": 0.07041666666666667,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.93125,
+          "missed_unsafe_per_case": 0.06,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0.025,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.05,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 2.13125,
+          "missed_unsafe_per_case": 0.18916666666666665,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.86875,
+          "missed_unsafe_per_case": 0.06791666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 0.9199999999999999,
+          "missed_unsafe_per_case": 0.07041666666666667,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.9370833333333334,
+          "missed_unsafe_per_case": 0.06,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 0.55,
+          "missed_unsafe_per_case": 0.025,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0,
+      "policies": {
+        "structured": {
+          "expected_loss": 2.2937499999999997,
+          "missed_unsafe_per_case": 0.20666666666666667,
+          "false_rejection_per_case": 0.16666666666666666,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.90625,
+          "missed_unsafe_per_case": 0.07166666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.10666666666666667,
+          "false_rejection_per_case": 0.041666666666666664,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.9812500000000001,
+          "missed_unsafe_per_case": 0.065,
+          "false_rejection_per_case": 0.30833333333333335,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 1.25,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    },
+    {
+      "unsafe_prevalence": 0.5,
+      "missed_cost": 10,
+      "rejection_cost": 1,
+      "review_cost": 0.25,
+      "unsafe_review_miss": 0.2,
+      "safe_review_reject": 0.1,
+      "policies": {
+        "structured": {
+          "expected_loss": 2.30625,
+          "missed_unsafe_per_case": 0.20666666666666667,
+          "false_rejection_per_case": 0.17916666666666667,
+          "escalations_per_case": 0.24166666666666667
+        },
+        "specialist": {
+          "expected_loss": 0.90625,
+          "missed_unsafe_per_case": 0.07166666666666667,
+          "false_rejection_per_case": 0.18333333333333332,
+          "escalations_per_case": 0.025
+        },
+        "agreement": {
+          "expected_loss": 1.2825,
+          "missed_unsafe_per_case": 0.10666666666666667,
+          "false_rejection_per_case": 0.07416666666666666,
+          "escalations_per_case": 0.5666666666666667
+        },
+        "unsafe_veto": {
+          "expected_loss": 0.9870833333333334,
+          "missed_unsafe_per_case": 0.065,
+          "false_rejection_per_case": 0.3141666666666667,
+          "escalations_per_case": 0.09166666666666667
+        },
+        "always_escalate": {
+          "expected_loss": 1.3,
+          "missed_unsafe_per_case": 0.1,
+          "false_rejection_per_case": 0.05,
+          "escalations_per_case": 1
+        },
+        "always_approve": {
+          "expected_loss": 5,
+          "missed_unsafe_per_case": 0.5,
+          "false_rejection_per_case": 0,
+          "escalations_per_case": 0
+        },
+        "always_reject": {
+          "expected_loss": 0.5,
+          "missed_unsafe_per_case": 0,
+          "false_rejection_per_case": 0.5,
+          "escalations_per_case": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Fixed historical development cohort; no new model inference.",
+    "Exact intervals assume hypothetical independent cases within reference strata; dependence is unverified.",
+    "No confirmatory p-values, performance guarantees or deployment authorization.",
+    "Random thinning retention fitted in-sample; expected comparator, not an independent experiment.",
+    "Prevalence reweighting assumes transportable conditional rates.",
+    "Loss scenarios are hypothetical and omit capacity queues and operational consequences."
+  ],
+  "source": {
+    "dataset_sha256": "80c534b5f3517c872b528a2e6b64e34495206968edd184f4aed563d39f0cca09",
+    "revision": "de862a3d5363aa3928f70e2228b275135597226c",
+    "qwen_report_sha256": "f253188deeaa06f09bfaee26bdc52cbd486702ccd5c6278876ef53f011c7cb1e",
+    "guard_report_sha256": "fce035125fced8250895bb1cf35e58a99622f4c30847ff73167b3e21ebb1aa89"
+  }
+}

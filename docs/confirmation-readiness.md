@@ -1,5 +1,7 @@
 # Confirmation readiness and risk-sensitive decision analysis
 
+> **Historical design, superseded:** See the [corrected v5 methodology](selective-decision-methodology.md) and [research hold](methodological-review.md). These v4 commands and statistical criteria are retained for historical documentation, not authorized new confirmation runs.
+
 Status: **proposed protocol for review; not a registered or completed confirmation study**.
 
 ## Research question
