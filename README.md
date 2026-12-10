@@ -45,6 +45,10 @@ Agreement and unsafe-veto policies illustrate a safety–utility trade-off: fewe
 
 An exploratory [specialist interface study](docs/assurance-v3.md) compared AgentDoG2-2B and AgentDoG1.5-4B under a shared ATBench taxonomy. Valid-verdict coverage was 31.67% and 0%, respectively, among recorded attempts; the 4B evaluation ended before all cases were recorded. The technical report documents the execution outcomes and specifies a proposed cross-fitted, cost-sensitive decision analysis. A complete paired result remains outstanding.
 
+### Confirmation readiness (proposed next stage)
+
+The [readiness protocol](docs/confirmation-readiness.md) specifies a development-only audit of existing paired results, model-specific coverage gates, and decision sensitivity to unsafe prevalence and imperfect escalation. This work does not report confirmation results; the reserved 880 cases remain outside the new analysis.
+
 ## Reproducibility
 
 The evaluation package uses pinned dataset and checkpoint identifiers, deterministic case selection, case-level records and validated aggregation. Run the software tests with Python 3.10 or later:
