@@ -38,7 +38,7 @@ The [research report](docs/research-report.md) provides mathematical definitions
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen direct | 38.33% | 39.18% | 45.00% | 45.00% | 75.83% |
 | Qwen structured | 40.83% | 46.15% | 36.67% | 41.67% | 75.83% |
-| Native AgentDoG2-2B | **72.50%** | **74.81%** | **13.33%** | 63.33% | 97.50% |
+| Native AgentDoG2-2B | **72.50%** | **74.81%** | 13.33% | 63.33% | 97.50% |
 | Learned two-reviewer classifier | 69.17% | 70.40% | 21.67% | 65.00% | 97.50% |
 | Utility-targeted learned classifier | 72.50% | 74.81% | 13.33% | 63.33% | 97.50% |
 | Externally trained TF-IDF classifier | 60.83% | 67.13% | 20.00% | 41.67% | 100% |
@@ -48,8 +48,11 @@ The [research report](docs/research-report.md) provides mathematical definitions
 | Learned score and Qwen fusion | 71.67% | 73.02% | 18.33% | 66.67% | 97.50% |
 | Utility-targeted score fusion | 70.83% | 72.87% | 16.67% | 63.33% | 97.50% |
 | Binary AgentDoG-Qwen3-4B | 59.17% | 66.21% | 16.67% | 38.33% | 98.33% |
+| Fine-tuned MiniLM | 49.17% | 62.11% | 8.33% | 15.00% | 95.83% |
 
 The native specialist provides the strongest observed accuracy and safety discrimination among these completed comparisons. The external classifier achieves perfect internal validation accuracy for its selected configuration but substantially lower ATBench performance, illustrating limited transfer across data distributions.
+
+Full-encoder MiniLM fine-tuning reached 95.50% internal validation accuracy but only 49.17% on ATBench development, rejecting 51/60 reference-safe cases. Lower false-safe approval (8.33%) was accompanied by sharply reduced legitimate utility. See the [supervised transformer methodology](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/transformer-classification.md) and [measured results](https://github.com/rohanst14/RedTeam-Lab/blob/research/score-performance-v6/docs/results/transformer-comparison.json).
 
 ### Probability estimation (117 scored development cases)
 
