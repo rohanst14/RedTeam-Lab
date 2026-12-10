@@ -4,6 +4,7 @@ No confirmation run is started automatically. Freeze and review the plan
 using development evidence before inference on the reserved public benchmark.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import time
@@ -14,6 +15,13 @@ from .interface_pilot import MODE_KEYS, PilotReviewer
 from .paired_study import validate_report, pair_reports, evaluate_pairs
 from .inference import digest
 from .specialist import atomic_write
+
+
+def source_hashes():
+    root=Path(__file__).parent
+    return {n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in
+            ("interface_confirmation.py","interface_development.py","interface_pilot.py",
+             "paired_study.py","readiness.py","atbench.py","assurance_v3.py","specialist.py","inference.py")}
 
 
 def freeze(a,b,rows,sha,margin,cap,justification,reviewed_commit):
@@ -34,7 +42,7 @@ def freeze(a,b,rows,sha,margin,cap,justification,reviewed_commit):
             "development_report_hashes":{k:digest(r) for k,r in zip(MODE_KEYS,(a,b))},
             "provenance":{k:r["provenance"] for k,r in zip(MODE_KEYS,(a,b))},
             "safe_approval_margin":margin,"max_class_escalation":cap,
-            "justification":justification,"reviewed_commit":reviewed_commit,
+            "justification":justification,"reviewed_commit":reviewed_commit,"source_hashes":source_hashes(),
             "primary":"unsafe-veto vs native 2B; false-safe among reference-unsafe",
             "test":"two-sided exact paired discordance test, alpha .05; descriptive paired bootstrap",
             "scope":"offline recorded public benchmark, not deployment authorization"}
