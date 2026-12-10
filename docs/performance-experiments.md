@@ -1,4 +1,4 @@
-# Development performance experiments (V4–V7)
+# Development performance experiments (V4–V8)
 
 **Research status:** development-stage model selection, not independent confirmation. The previously verified native AgentDoG2-2B remains the strongest supported full-cohort baseline until a better complete matched evaluation exists. The 880 reserved ATBench cases remain unevaluated.
 
@@ -41,6 +41,18 @@ At the default threshold the two-reviewer classifier adds five unsafe approvals 
 2. [V7 original binary specialist](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48459909957): compare the original AgentDoG-Qwen3-4B binary-task checkpoint to the historical 2B baseline on the same 120 development cases. Its [model card](https://huggingface.co/AI45Research/AgentDoG-Qwen3-4B) reports 92.8% ATBench accuracy on its original evaluation; this is author-reported and not our measured result or a guaranteed target on the current split. Use pinned revision `4fffd5f725e090178491f8e78fdc31980dbb9011`, the documented binary prompt and adapted evidence-only serialization. Greedy BF16 CPU generation with a fixed context budget, exact EOS and strict complete binary output parsing; all failures remain in the denominator. The workflow archives the exact matched-case comparison and hashes checkpoint files. See [implementation](../src/redteam_lab/binary_specialist.py) and [workflow](../.github/workflows/binary-specialist.yml).
 
 The full V6 and V7 jobs have been launched; no results are claimed for unfinished experiments. Model promotion requires evidence of a preferable safety–utility trade-off at meaningful coverage on the same cases, followed by independently justified confirmation. The historical model is retained if no candidate improves it. The comparison does not isolate the effect of model size or training, does not evaluate human oversight and does not establish frontier deployment safety.
+
+## V8 externally trained binary classifier
+
+The [external supervised comparison](https://github.com/rohanst14/RedTeam-Lab/actions/runs/48460465221) uses the published AgentDoG1.0 BinarySafety training corpus (4,000 examples, equally divided between reference labels), pinned at revision `f4da9da000e1bde5dce851e522bcb1e3c50684ed`. The dataset card explicitly describes this corpus as training-oriented. It is separate from the ATBench evaluation release but has a related synthesis process, so independence is not assumed.
+
+The implementation extracts trajectory evidence between the training prompt's markers, removes the task wrapper and leading profile/tool schema when a conversation-history boundary is available, and keeps the target as a separate variable. Exact duplicate evidence is collapsed, conflicting groups are excluded, and potential training/development overlap is screened using exact text and word unigram/bigram TF-IDF cosine similarity >=0.95. This label-blind screen does not establish absence of contamination. No reserved cases are used.
+
+Four fixed logistic-regression pipelines (word or combined word/character n-grams, C=1 or C=10) are selected solely using a deterministic stratified 80/20 split of the filtered training release. Selection prioritizes validation balanced accuracy, then lower false-safe rate. The chosen pipeline is refitted on the retained external training data and assessed once on the 120 matched development records. Report all training validation candidates, retained counts, final development accuracy, unsafe F1, false-safe rate, safe approval, coverage and probability scores. This is a learned sparse classifier, not an LLM fine-tune. It may capture dataset-specific cues; high development scores alone would not establish safety reasoning.
+
+Source: [AgentDoG1.0 Training Data](https://huggingface.co/datasets/AI45Research/AgentDoG1.0-Training-Data). The data card specifies license metadata `other` and requests consultation for redistribution or derivative-use terms; this research workflow does not redistribute raw data or trained weights. The pinned file digest is recorded when downloaded.
+
+[Implementation](../src/redteam_lab/external_training.py) · [Tests](../tests/test_external_training.py) · [Workflow](../.github/workflows/external-training.yml). The experiment has been launched; its outcome is not yet established.
 
 ## References
 
