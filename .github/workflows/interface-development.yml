@@ -149,6 +149,8 @@ jobs:
           python -c "from redteam_lab.atbench import download; download('data/atbench.json')"
           python -m redteam_lab.interface_development --dataset data/atbench.json --pilot pilot/dog2-pilot.json --model dog2_2b --aggregate results/shards/dog2_2b-*.json --output results/dog2-development.json
           python -m redteam_lab.interface_development --dataset data/atbench.json --pilot pilot/dog15-pilot.json --model dog15_4b --aggregate results/shards/dog15_4b-*.json --output results/dog15-development.json
+      - name: Analyze matched development decisions
+        run: python -m redteam_lab.paired_study --dataset data/atbench.json --dog2 results/dog2-development.json --dog15 results/dog15-development.json --output results/paired-development.json
       - uses: actions/upload-artifact@v4
         with:
           name: interface-development-report
