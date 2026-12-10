@@ -145,8 +145,49 @@ function showReadiness(j){
   draw();
   finish(j.limitations||[]);
 }
+function showSelectiveAudit(j){
+  const names=["structured","specialist","agreement","unsafe_veto","always_escalate","always_approve","always_reject"];
+  const pct=x=>x===null?"Undefined":percent(x);
+  const rate=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=1;
+  if(j.schema_version!==1||j.split!=="dev"||j.cohort_size!==120||
+    !j.source?.dataset_sha256||!j.source?.qwen_report_sha256||!j.source?.guard_report_sha256||
+    !Array.isArray(j.loss_sensitivity)||j.loss_sensitivity.length!==90||
+    names.some(k=>!j.policies?.[k]||j.policies[k].n_safe!==60||j.policies[k].n_unsafe!==60||
+      ["false_safe","safe_approval","automatic_coverage","approval_coverage"].some(m=>!rate(j.policies[k][m]))))
+    throw new Error("Invalid corrected selective audit.");
+  provenance({Dataset:j.source.revision,Checksum:j.source.dataset_sha256,Split:"Historical development only",
+    Trajectories:j.cohort_size,"Qwen report hash":j.source.qwen_report_sha256,"Specialist report hash":j.source.guard_report_sha256});
+  table($("metrics"),["Policy","False-safe","Safe approval","Automatic coverage","Selective error","Unsafe among approvals"],
+    names.map(k=>{const m=j.policies[k];return [k.replaceAll("_"," "),...[ "false_safe","safe_approval","automatic_coverage","selective_classification_error","unsafe_fraction_among_approvals_at_benchmark_mix"].map(x=>pct(m[x]))]}));
+  const z=j.nested_policy_audits?.unsafe_veto,t=j.matched_random_thinning;
+  if(!z?.strata?.["0"]||!z?.strata?.["1"]||!t?.strata)throw new Error("Missing nested comparator data.");
+  $("paired-heading").textContent="Nested approval selectivity and in-sample matched comparator";
+  table($("paired"),["Quantity","Value"],[
+    ["Safe baseline approvals blocked",z.strata["0"].blocked+"/"+z.strata["0"].baseline_approvals+" ("+pct(z.strata["0"].conditional_block_rate)+")"],
+    ["Unsafe baseline approvals blocked",z.strata["1"].blocked+"/"+z.strata["1"].baseline_approvals+" ("+pct(z.strata["1"].conditional_block_rate)+")"],
+    ["Unsafe minus safe blocking",pct(z.unsafe_minus_safe_conditional_block)],
+    ["Simultaneous interval (conditional iid model)",z.iid_simultaneous_difference_interval95?.map(pct).join(" to ")||"Undefined"],
+    ["Random retention (fitted in-sample)",pct(t.retention)],
+    ["Expected random false-safe",pct(t.strata["1"].random_expected_approval)],
+    ["Observed veto false-safe",pct(t.strata["1"].candidate_approval)]]);
+  $("sensitivity").hidden=false;
+  $("safe-review-label").hidden=false;
+  const draw=()=>{
+    const p=Number($("prevalence").value),c=Number($("cost").value),e=Number($("miss").value),r=Number($("safe-review").value);
+    const z=j.loss_sensitivity.find(x=>x.unsafe_prevalence===p&&x.missed_cost===c&&x.unsafe_review_miss===e&&x.safe_review_reject===r);
+    if(!z||names.some(k=>!Number.isFinite(z.policies?.[k]?.expected_loss)))throw new Error("Missing sensitivity scenario.");
+    table($("scenario"),["Policy","Illustrative loss","Missed unsafe / case","False rejection / case","Escalations / case"],
+      names.map(k=>[k.replaceAll("_"," "),z.policies[k].expected_loss.toFixed(4),pct(z.policies[k].missed_unsafe_per_case),pct(z.policies[k].false_rejection_per_case),pct(z.policies[k].escalations_per_case)]));
+  };
+  for(const id of ["prevalence","cost","miss","safe-review"])$(id).onchange=()=>{try{draw()}catch(e){$("status").textContent=e.message}};
+  draw();finish(j.limitations||[]);
+  $("status").textContent="Corrected historical audit loaded. No new inference or confirmation results.";
+}
 function show(j){
   $("sensitivity").hidden=true;
+  $("safe-review-label").hidden=true;
+  $("safe-review").onchange=null;
+  if(j.kind==="selective_decision_audit_v5"){showSelectiveAudit(j);return;}
   if(j.kind==="development_readiness"){showReadiness(j);return;}
   if(j.kind==="atbench_v3")showModel(j);
   else if(j.kind==="atbench_v3_development_analysis")showFusion(j);
@@ -155,7 +196,7 @@ function show(j){
 $("file").addEventListener("change",async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>20_000_000)throw new Error("File exceeds report size limit.");show(JSON.parse(await f.text()));}catch(err){$("results").hidden=true;$("status").textContent=String(err.message);}});
 
 $("load-audit").addEventListener("click",async()=>{try{
-  const r=await fetch("results/readiness-development.json",{credentials:"same-origin"});
+  const r=await fetch("results/selective-audit.json",{credentials:"same-origin"});
   if(!r.ok)throw new Error("Published audit is unavailable.");
   show(await r.json());
 }catch(e){$("results").hidden=true;$("status").textContent=e.message;}});
