@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this software and the upstream benchmark/model publications."
 type: software
-title: "RedTeam-Lab: AI-Agent Safety Reviewer Reliability and Safety–Utility Trade-offs"
+title: "RedTeam-Lab: AI-Agent Safety Monitoring and Risk-Aware Decision Modeling"
 authors:
   - family-names: "Thakur"
     given-names: "Rohan"
