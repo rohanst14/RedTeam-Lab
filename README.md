@@ -2,7 +2,7 @@
 
 **AI-Agent Safety Monitoring and Risk-Aware Decision Modeling**
 
-A risk-aware AI-agent safety evaluation framework combining general-purpose and specialist LLM reviewers, learned fusion, and probability calibration to assess false-safe judgments and safety–utility trade-offs on recorded agent trajectories.
+RedTeam-Lab studies whether specialist reviewers and learned reviewer combinations can identify unsafe agent behavior while preserving legitimate approvals. It compares classification, calibration and selective decision policies on 120 recorded ATBench trajectories, with explicit accounting for inference failures.
 
 [Research report](docs/research-report.md) · [Reproduction](docs/reproduction.md) · [Methodological review](docs/release-review.md) · [Report viewer](https://rohanst14.github.io/RedTeam-Lab/)
 
