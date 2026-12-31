@@ -1,0 +1,56 @@
+name: Historical development audit
+on:
+  push:
+    branches: [research/confirmation-readiness]
+    paths: [.github/workflows/readiness-audit.yml, src/redteam_lab/readiness.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - name: Retrieve immutable historical aggregate artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data results
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883197924/zip > results/qwen.zip
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883385035/zip > results/guard.zip
+          echo 'f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada  results/qwen.zip' | sha256sum -c -
+          echo 'cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f  results/guard.zip' | sha256sum -c -
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          for z, name in [('qwen','atbench-development.json'), ('guard','specialist-development.json')]:
+              with ZipFile('results/'+z+'.zip') as archive:
+                  if archive.namelist() != [name]:
+                      raise ValueError('Unexpected archive members')
+                  Path('results',name).write_bytes(archive.read(name))
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          PY
+      - name: Validate paired records and analyze decisions
+        run: |
+          python -m redteam_lab.readiness --dataset data/atbench.json --qwen results/atbench-development.json --guard results/specialist-development.json --output results/readiness-development.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path('results/readiness-development.json').read_text())
+          print(json.dumps(j, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-development-readiness
+          path: results/readiness-development.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,69 @@
+name: Corrected selective decision audit
+on:
+  push:
+    branches: [research/methodology-v5]
+    paths: [.github/workflows/selective-audit.yml, src/redteam_lab/selective_audit.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]' scipy
+      - run: pytest -q
+      - name: Cross-check exact intervals against SciPy
+        run: |
+          python - <<'PY'
+          from scipy.stats import binomtest
+          from redteam_lab.selective_audit import exact_interval
+          for n in (1, 2, 8, 38, 60, 437, 443, 880):
+              for k in sorted({0,1,n//2,n-1,n}):
+                  for alpha in (.05,.025,.0125):
+                      ref=binomtest(k,n).proportion_ci(confidence_level=1-alpha,method='exact')
+                      got=exact_interval(k,n,alpha)
+                      assert max(abs(got[0]-ref.low),abs(got[1]-ref.high))<1e-9,(n,k,alpha,got,ref)
+          print('Exact interval numerical cross-check passed')
+          PY
+      - name: Retrieve pinned historical aggregates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data results
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883197924/zip > results/qwen.zip
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883385035/zip > results/guard.zip
+          echo 'f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada  results/qwen.zip' | sha256sum -c -
+          echo 'cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f  results/guard.zip' | sha256sum -c -
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          for z,name in [('qwen','atbench-development.json'),('guard','specialist-development.json')]:
+              with ZipFile('results/'+z+'.zip') as archive:
+                  assert archive.namelist()==[name]
+                  Path('results',name).write_bytes(archive.read(name))
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          PY
+      - name: Recompute selective decision audit
+        run: |
+          python -m redteam_lab.selective_audit --dataset data/atbench.json --qwen results/atbench-development.json --guard results/specialist-development.json --output results/selective-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path('results/selective-audit.json').read_text())
+          print('AUDIT_JSON_BEGIN')
+          print(json.dumps(j,separators=(',',':')))
+          print('AUDIT_JSON_END')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-selective-audit
+          path: results/selective-audit.json
+          retention-days: 90

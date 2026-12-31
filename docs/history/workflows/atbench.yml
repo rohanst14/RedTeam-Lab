@@ -1,0 +1,94 @@
+name: ATBench 120-case development
+on:
+  push:
+    branches: [research/live-benchmark]
+    paths:
+      - .github/workflows/atbench.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atbench-development-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      MODEL: qwen3.5:9b-q4_K_M
+      EXPECTED_DIGEST_PREFIX: 56671c2ab938
+      OLLAMA_VERSION: 0.40.20
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: '1'
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      OLLAMA_KEEP_ALIVE: 30m
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - name: Verify ATBench source
+        run: |
+          python - <<'PY'
+          from redteam_lab.atbench import download
+          download('data/atbench.json')
+          PY
+      - name: Prepare pinned local model
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://ollama.com/install.sh -o "$RUNNER_TEMP/ollama-install.sh"
+          sh "$RUNNER_TEMP/ollama-install.sh"
+          sudo systemctl stop ollama 2>/dev/null || true
+          ollama serve > "$RUNNER_TEMP/ollama-server.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11434/api/version
+          ollama pull "$MODEL"
+          python - <<'PY'
+          import os
+          from redteam_lab.inference import LocalOllama
+          p=LocalOllama(os.environ['MODEL']).provenance()
+          assert p['model_digest'].startswith(os.environ['EXPECTED_DIGEST_PREFIX']), 'Model changed; review before running'
+          assert p['ollama_version']==os.environ['OLLAMA_VERSION'], 'Runtime version mismatch'
+          print(p)
+          PY
+      - name: Evaluate paired policies
+        run: |
+          python -m redteam_lab.atbench --dataset data/atbench.json --model "$MODEL" --split dev --seed 42 --shard "$SHARD" --shards 6 --output "results/shard-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atbench-shard-${{ matrix.shard }}
+          path: results/shard-*.json
+          retention-days: 30
+  aggregate:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: atbench-shard-*
+          merge-multiple: true
+          path: results/shards
+      - name: Validate all reports and aggregate
+        run: |
+          python -m redteam_lab.atbench --download --dataset data/atbench.json --aggregate results/shards/*.json --output results/atbench-development.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atbench-development-report
+          path: results/atbench-development.json
+          retention-days: 30

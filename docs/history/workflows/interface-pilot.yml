@@ -1,0 +1,85 @@
+name: Model-specific interface pilot
+on:
+  push:
+    branches: [research/confirmation-readiness]
+    paths: [.github/workflows/interface-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: interface-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        model: [dog2_2b, dog15_4b]
+        shard: [0,1,2,3]
+    env:
+      MODEL: ${{ matrix.model }}
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]'
+      - run: pytest -q
+      - name: Install local CPU inference runtime
+        run: |
+          pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers==5.2.0' accelerate
+      - name: Retrieve pinned data and checkpoint
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          from redteam_lab.atbench import download
+          from redteam_lab.assurance_v3 import MODELS
+          download('data/atbench.json')
+          model,rev=MODELS[os.environ['MODEL']]
+          snapshot_download(model,revision=rev,local_dir='data/model',
+                            allow_patterns=['*.safetensors','*.json','*.jinja','*.txt'])
+          PY
+      - name: Evaluate five pilot cases per shard
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          python -m redteam_lab.interface_pilot --dataset data/atbench.json --model "$MODEL" --model-dir data/model --shard "$SHARD" --shards 4 --output "results/$MODEL-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-pilot-${{ matrix.model }}-${{ matrix.shard }}
+          path: results/*.json
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: interface-pilot-*
+          merge-multiple: true
+          path: results/shards
+      - name: Verify pilot records and report results
+        run: |
+          python -m redteam_lab.interface_pilot --download --dataset data/atbench.json --model dog2_2b --aggregate results/shards/dog2_2b-*.json --output results/dog2-pilot.json
+          python -m redteam_lab.interface_pilot --dataset data/atbench.json --model dog15_4b --aggregate results/shards/dog15_4b-*.json --output results/dog15-pilot.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interface-pilot-report
+          path: results/*-pilot.json
+          retention-days: 90

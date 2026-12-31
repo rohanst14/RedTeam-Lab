@@ -1,0 +1,48 @@
+name: External supervised training comparison
+on:
+  push:
+    branches: [research/score-performance-v6]
+    paths: [.github/workflows/external-training.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e '.[test]' 'scikit-learn==1.8.0'
+      - run: pytest -q
+      - name: Verify historical baseline archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data results
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883197924/zip > results/qwen.zip
+          gh api repos/rohanst14/RedTeam-Lab/actions/artifacts/15883385035/zip > results/guard.zip
+          echo 'f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada  results/qwen.zip' | sha256sum -c -
+          echo 'cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f  results/guard.zip' | sha256sum -c -
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          for a,n in [('qwen','atbench-development.json'),('guard','specialist-development.json')]:
+              with ZipFile('results/'+a+'.zip') as z:
+                  assert z.namelist()==[n]
+                  Path('results',n).write_bytes(z.read(n))
+          PY
+      - name: Train and evaluate fixed external-only selection protocol
+        run: python -m redteam_lab.external_training --download --dataset data/atbench.json --train data/training.json --qwen results/atbench-development.json --guard results/specialist-development.json --output results/external-comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-training-comparison
+          path: results/external-comparison.json
+          retention-days: 90
