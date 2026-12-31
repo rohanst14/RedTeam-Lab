@@ -11,7 +11,7 @@ free-form model generations are not redistributed in the release.
 | [AgentDoG-Qwen3-4B](https://huggingface.co/AI45Research/AgentDoG-Qwen3-4B) | Binary specialist comparison; original provenance is retained |
 | Qwen3.5-9B via Ollama | Direct and structured reviewer configurations; model digest and runtime are retained in the recovered general-review aggregate |
 | [AgentDoG1.0 Training Data](https://huggingface.co/datasets/AI45Research/AgentDoG1.0-Training-Data) | Separate training release with related research lineage; its card uses `other` license metadata. Consult upstream terms before new training, redistribution or derivative use. No training text or fitted weights are included |
-| [MiniLM-L6-H384-uncased](https://huggingface.co/nreimers/MiniLM-L6-H384-uncased) | Pretrained encoder used in the archived three-epoch experiment; checkpoint and source-file hashes are retained in that report |
+| [MiniLM-L6-H384-uncased](https://huggingface.co/nreimers/MiniLM-L6-H384-uncased) | Pretrained encoder used in the archived encoder fine-tuning experiment; checkpoint and source-file hashes are retained in that report |
 
 ATBench and AgentDoG are upstream work, not datasets or foundation models created
 by this project. The [artifact manifest](evidence/artifact-manifest.json) records
