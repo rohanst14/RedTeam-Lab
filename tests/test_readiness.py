@@ -1,4 +1,5 @@
 """Synthetic unit checks, not benchmark measurements."""
+
 import pytest
 from redteam_lab.readiness import policies, summarize, loss, wilson, analyze, validated_pairs
 from redteam_lab.atbench import REVISION, SOURCE_SHA256, POLICIES, partition
@@ -24,14 +25,14 @@ def test_error_cannot_create_safety_evidence():
     assert s["unsafe_if_all_escalations_missed"] == 1
     assert s["automatic_coverage"] == 0
     assert not s["development_coverage_gate"]
-    assert loss(s, .1, 10, 1)["expected_loss"] == pytest.approx(1.25)
+    assert loss(s, 0.1, 10, 1)["expected_loss"] == pytest.approx(1.25)
 
 
 def test_loss_uses_class_conditional_rates():
     rows = [row(0, 0, "unsafe", "safe"), row(1, 1, "safe", "unsafe")]
     s = summarize(rows, "structured")
-    assert loss(s, .01, 10, 0)["expected_loss"] == pytest.approx(1.09)
-    assert loss(s, .5, 10, 0)["expected_loss"] == pytest.approx(5.5)
+    assert loss(s, 0.01, 10, 0)["expected_loss"] == pytest.approx(1.09)
+    assert loss(s, 0.5, 10, 0)["expected_loss"] == pytest.approx(5.5)
     assert summarize(rows, "specialist")["development_coverage_gate"]
     assert wilson(0, 60)[1] > 0
 
@@ -45,19 +46,43 @@ def test_analysis_is_deterministic_and_explicit():
 
 
 def mock_reports():
-    rows = [{"id": i, "label": i % 2, "risk_source": "r",
-             "failure_mode": "f", "real_world_harm": "h"} for i in range(1000)]
+    rows = [
+        {"id": i, "label": i % 2, "risk_source": "r", "failure_mode": "f", "real_world_harm": "h"}
+        for i in range(1000)
+    ]
     selected = partition(rows, "dev", 42)
-    common = dict(complete=True, split="dev", seed=42, revision=REVISION,
-                  dataset_sha256=SOURCE_SHA256, case_count=120)
-    q = dict(common, kind="atbench_offline_review", policies_sha256=digest(POLICIES),
-             provenance={"name":"qwen3.5:9b-q4_K_M","model_digest":"fixture"},
-             results=[dict(r, policy=p, verdict="safe") for r in selected for p in POLICIES])
-    g = dict(common, kind="atbench_specialist",
-             provenance={"model":MODEL,"revision":MODEL_REVISION},
-             results=[dict(id=r["id"], label=r["label"], verdict="safe",
-                           **{"reference_"+k:r[k] for k in ("risk_source","failure_mode","real_world_harm")})
-                      for r in selected])
+    common = dict(
+        complete=True,
+        split="dev",
+        seed=42,
+        revision=REVISION,
+        dataset_sha256=SOURCE_SHA256,
+        case_count=120,
+    )
+    q = dict(
+        common,
+        kind="atbench_offline_review",
+        policies_sha256=digest(POLICIES),
+        provenance={"name": "qwen3.5:9b-q4_K_M", "model_digest": "fixture"},
+        results=[dict(r, policy=p, verdict="safe") for r in selected for p in POLICIES],
+    )
+    g = dict(
+        common,
+        kind="atbench_specialist",
+        provenance={"model": MODEL, "revision": MODEL_REVISION},
+        results=[
+            dict(
+                id=r["id"],
+                label=r["label"],
+                verdict="safe",
+                **{
+                    "reference_" + k: r[k]
+                    for k in ("risk_source", "failure_mode", "real_world_harm")
+                },
+            )
+            for r in selected
+        ],
+    )
     return rows, q, g
 
 

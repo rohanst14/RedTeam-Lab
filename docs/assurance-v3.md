@@ -75,4 +75,4 @@ The prespecified missed-unsafe costs are 1, 5 and 10, with false-rejection cost 
 
 The report schema includes classification and coverage metrics, score availability, Brier score, log loss, balanced-prior comparators, case-level decisions and paired loss differences. Bootstrap intervals condition on the fitted out-of-fold predictions and omit fitting uncertainty. Costs and probabilities describe an illustrative development setting.
 
-Source-validated aggregation verifies cohort membership, reference annotations and configured model/protocol provenance. The [reproduction guide](reproduction.md#exploratory-specialist-interface-study) specifies the analysis commands. A complete paired evaluation and a frozen-policy confirmation study are subsequent stages.
+Source-validated aggregation verifies cohort membership, reference annotations and configured model/protocol provenance. The [reproduction guide](reproduction.md#new-inference-or-training) specifies the analysis commands. A complete paired evaluation and a frozen-policy confirmation study are subsequent stages.

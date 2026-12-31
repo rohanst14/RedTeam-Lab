@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 data/
 results/
+
+tmp/
+.ruff_cache/

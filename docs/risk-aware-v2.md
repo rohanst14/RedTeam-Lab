@@ -8,7 +8,7 @@ The [AgentDoG2-Qwen3.5-2B checkpoint](https://huggingface.co/AI45Research/AgentD
 
 The benchmark authors report 80.3% ATBench accuracy and 81.7% unsafe F1 in their model card. Those figures provide external context; this project uses its own development partition and inference implementation.
 
-The [completed evaluation](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) provides the specialist results summarized in the [README](../README.md#development-results).
+The [completed evaluation](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957) provides the specialist results summarized in the [README](../README.md#measured-classification-results).
 
 ## Joint decision policies
 
@@ -33,7 +33,7 @@ These estimates describe the development mixture. A future confirmation evaluati
 
 - [Qwen aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110/artifacts/15883197924)
 - [Specialist aggregate](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47400021957/artifacts/15883385035)
-- [Specialist workflow](../.github/workflows/specialist.yml)
-- [Reproduction guide](reproduction.md#historical-baselines-and-decision-analysis)
+- [Specialist workflow](history/workflows/specialist.yml)
+- [Reproduction guide](reproduction.md#new-inference-or-training)
 
 The [specialist interface study](assurance-v3.md) extends this design to diagnosis and cost-sensitive policies using two specialist checkpoints.

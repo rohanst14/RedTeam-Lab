@@ -1,0 +1,145 @@
+{
+  "repository": "rohanst14/RedTeam-Lab",
+  "retrieved": "2026-12-31",
+  "artifacts": [
+    {
+      "artifact_id": 15883197924,
+      "artifact_name": "atbench-development-report",
+      "zip_sha256": "f866ce66541131423201de9c9f057b943364c0c4b35b7c9383b86a533c1d5ada",
+      "files_sha256": {
+        "historical/15883197924/atbench-development.json": "57d67054a0de66a63cd76a29cc045eeea74869cc3ee23f89ebc67bdaab8ef99f"
+      },
+      "run": {
+        "id": 47280335110,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/live-benchmark",
+        "head_sha": "c99b6697515720a6b7c361233f2ca3ee9d32189e"
+      }
+    },
+    {
+      "artifact_id": 15883385035,
+      "artifact_name": "specialist-development-report",
+      "zip_sha256": "cbf2926d8e481ab74331ddbb5da48c8e7d549a483680158b561b8c1e3f02d17f",
+      "files_sha256": {
+        "historical/15883385035/specialist-development.json": "0cdea6638a4ed0b30283e2b1dc388aa5560ce24c3a8a478d3228c9a3911afdc5"
+      },
+      "run": {
+        "id": 47400021957,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/risk-aware-v2",
+        "head_sha": "5b4a8a5d614c1167559e39eed5cb1d236f3de46c"
+      }
+    },
+    {
+      "artifact_id": 16363077329,
+      "artifact_name": "score-performance-development",
+      "zip_sha256": "4d21aba7296d5110b32b969f388e83079883eb52f16539cbaafe060ed5d124d5",
+      "files_sha256": {
+        "historical/16363077329/scores.json": "2ad33a738ddd8d189c490c4a20152df519973a0194cf3ab1fd978ebb844e241e",
+        "historical/16363077329/performance.json": "d5ba960b4ab451d614d074d7e1fe64d5680be4c47914603564ce78c3522d37dc",
+        "historical/16363077329/score-fusion.json": "f72aa9b6a5389871f739e6037fb6ce202e7f6d27431089dca43154f9e3961087"
+      },
+      "run": {
+        "id": 48459999565,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/score-performance-v6",
+        "head_sha": "075f78aadd897709d52d5bac09957fee4b1ba7c9"
+      }
+    },
+    {
+      "artifact_id": 16370523609,
+      "artifact_name": "binary-specialist-comparison",
+      "zip_sha256": "c43cbe208755771d4a55b7a29a3811fc04e9f138332f0f37d47a556d660bc38a",
+      "files_sha256": {
+        "historical/16370523609/binary-comparison.json": "403190605ed23d179dc4422784e8a5a506fcf1149532ed59f15456fc9968a1f9"
+      },
+      "run": {
+        "id": 48459909957,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/score-performance-v6",
+        "head_sha": "632ecfd2dd22a74286f0190622725bea2430b922"
+      }
+    },
+    {
+      "artifact_id": 16378984442,
+      "artifact_name": "transformer-finetune-comparison",
+      "zip_sha256": "18731d7be1b9e5ef6eff95565238d7bbb4acedb347795d71cd44df8520e60207",
+      "files_sha256": {
+        "historical/16378984442/transformer-comparison.json": "e39b79f5fc7f0ef7596b24334a35ad8c73e2db74b72777b960798067ea699a7c"
+      },
+      "run": {
+        "id": 48482846075,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/score-performance-v6",
+        "head_sha": "4994d4f57b3a0984a352edc64f3789b4ec18e81e"
+      }
+    },
+    {
+      "artifact_id": 16360810674,
+      "artifact_name": "learned-fusion-development",
+      "zip_sha256": "6ad35ddd2ce9cddfb033d82d338f7e72ae67e2c0773d1ec2df94aa05de0f43b3",
+      "files_sha256": {
+        "historical/16360810674/learned-fusion.json": "6843a67b8a8e5cf9f8309e49c6ddec0e2a6dab0c0622bceb153d5fdace62ebae"
+      },
+      "run": {
+        "id": 48459108256,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/score-performance-v6",
+        "head_sha": "702460fcfa357b64e47fb68b87e8cf75f1d596ad"
+      }
+    },
+    {
+      "artifact_id": 16360463051,
+      "artifact_name": "external-training-comparison",
+      "zip_sha256": "b60dda78065fcf6993f00a7b4cb8eb56d4274da11a4767e0fd91288431cc02cd",
+      "files_sha256": {
+        "historical/16360463051/external-comparison.json": "b50403c1d43e1f182ce8b32213c9bb498042ccaadecd60bc5079f22e16191466"
+      },
+      "run": {
+        "id": 48460465221,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/score-performance-v6",
+        "head_sha": "7a12061b9c1f0c8edc70790e0fbab2de6861d0f6"
+      }
+    },
+    {
+      "artifact_id": 16360513010,
+      "artifact_name": "score-performance-pilot",
+      "zip_sha256": "9ce1c0c9248076dad35542aed1bcf7f83a39318ae1559eb5d454a4aa7589d6db",
+      "files_sha256": {
+        "historical/16360513010/scores.json": "7ccbb17eb2d7a6979e331f0310169e3fbc1ed7d591bad398e3ad84b670d09132",
+        "historical/16360513010/performance.json": "497186d96fd4d90a2702dcfd4321f9a66e23a87ef55927bedb2cacafd53016e5"
+      },
+      "run": {
+        "id": 48458178961,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/score-performance-v6",
+        "head_sha": "b313dcf49fac66539bb45c0738c2745328c0cf18"
+      }
+    },
+    {
+      "artifact_id": 16360393544,
+      "artifact_name": "interface-pilot-report",
+      "zip_sha256": "888bee6f35d4751665807a777b324571e175881c06a191021336ecc3ebb6b051",
+      "files_sha256": {
+        "historical/16360393544/dog15-pilot.json": "eb7830937e85133b3d525dcf1a49708bde70b6d0e271f1423d35f65902f7d933",
+        "historical/16360393544/dog2-pilot.json": "7aae8957b3a2ed36fbe336b83c80f1ef2731e2f3dbb4554a377c75fe338f4935"
+      },
+      "run": {
+        "id": 48454400802,
+        "repository_id": 1472287958,
+        "head_repository_id": 1472287958,
+        "head_branch": "research/confirmation-readiness",
+        "head_sha": "0acd253495bbde2a60610ca827ef46d2a1b11bed"
+      }
+    }
+  ]
+}

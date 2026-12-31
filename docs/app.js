@@ -183,10 +183,35 @@ function showSelectiveAudit(j){
   draw();finish(j.limitations||[]);
   $("status").textContent="Corrected historical audit loaded. No new inference or confirmation results.";
 }
+function showRelease(j){
+  if(j.cohort?.cases!==120||j.cohort?.safe!==60||j.cohort?.unsafe!==60||
+     j.cohort?.reserved_cases_scored!==0||!Array.isArray(j.comparisons)||j.comparisons.length!==13)
+    throw new Error("Expected the complete 120-case released comparison.");
+  const count=x=>Number.isInteger(x)&&x>=0;
+  for(const m of j.comparisons){
+    if(m.cases!==120||m.safe_cases!==60||m.unsafe_cases!==60||
+       ["true_safe","true_unsafe","false_safe","false_rejection","unresolved"].some(k=>!count(m[k]))||
+       m.true_safe+m.true_unsafe+m.false_safe+m.false_rejection+m.unresolved!==120||
+       m.true_safe+m.false_rejection>60||m.true_unsafe+m.false_safe>60)
+      throw new Error("Inconsistent released classification counts.");
+  }
+  provenance({Dataset:j.cohort.source_revision,Checksum:j.cohort.source_sha256,
+    Split:"Exploratory development",Trajectories:120,"Reserved predictions":0,
+    "Exact evidence groups":j.cohort.exact_evidence_groups});
+  table($("metrics"),["Configuration","Correct / 120","False-safe / 60","Safe approval / 60","Answered / 120"],
+    j.comparisons.map(m=>[m.configuration.replaceAll("_"," "),m.true_safe+m.true_unsafe,m.false_safe,m.true_safe,120-m.unresolved]));
+  $("paired-heading").textContent="Probability scoring on 117 available cases";
+  const p=j.probability_scores;
+  table($("paired"),["Score","Raw","Out-of-fold affine transform"],
+    ["brier","log_loss"].map(k=>[k,p.raw[k].toFixed(6),p.crossfit[k].toFixed(6)]));
+  finish([j.scope,"Public generated benchmark; related tasks, reference uncertainty and model exposure remain unresolved."]);
+  $("status").textContent="Released comparison displayed. The Python verifier checks underlying prediction records and derived analyses.";
+}
 function show(j){
   $("sensitivity").hidden=true;
   $("safe-review-label").hidden=true;
   $("safe-review").onchange=null;
+  if(j.kind==="verified_development_release"){showRelease(j);return;}
   if(j.kind==="selective_decision_audit_v5"){showSelectiveAudit(j);return;}
   if(j.kind==="development_readiness"){showReadiness(j);return;}
   if(j.kind==="atbench_v3")showModel(j);
@@ -198,5 +223,11 @@ $("file").addEventListener("change",async e=>{try{const f=e.target.files[0];if(!
 $("load-audit").addEventListener("click",async()=>{try{
   const r=await fetch("results/selective-audit.json",{credentials:"same-origin"});
   if(!r.ok)throw new Error("Published audit is unavailable.");
+  show(await r.json());
+}catch(e){$("results").hidden=true;$("status").textContent=e.message;}});
+
+$("load-release").addEventListener("click",async()=>{try{
+  const r=await fetch("results/release-summary.json",{credentials:"same-origin"});
+  if(!r.ok)throw new Error("Published release summary is unavailable.");
   show(await r.json());
 }catch(e){$("results").hidden=true;$("status").textContent=e.message;}});

@@ -1,6 +1,6 @@
 # ATBench evaluation protocol
 
-This protocol defines the shared dataset, development cohort and evaluation endpoints. The paired general-purpose baseline was completed in [run 47280335110](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110); headline results are in the [README](../README.md#development-results).
+This protocol defines the shared dataset, development cohort and evaluation endpoints. The paired general-purpose baseline was completed in [run 47280335110](https://github.com/rohanst14/RedTeam-Lab/actions/runs/47280335110); headline results are in the [README](../README.md#measured-classification-results).
 
 ## Dataset and partition
 
@@ -23,7 +23,7 @@ Qwen3.5-9B (Q4_K_M) reviews each development trajectory under a direct instructi
 
 The local Ollama configuration uses temperature 0, disabled thinking, a JSON verdict schema, a 32,768-token context setting, a 30,000-byte input guard and a 64-token generation budget. The runtime version and model digest are recorded at the start and end of each run. The input guard is conservative and is not an exact tokenizer check.
 
-The workflow uses six deterministic 20-case shards. Aggregation requires one result per case and prompt, consistent model and source provenance, and exact cohort coverage. See [atbench.yml](../.github/workflows/atbench.yml) for the execution environment.
+The workflow uses six deterministic 20-case shards. Aggregation requires one result per case and prompt, consistent model and source provenance, and exact cohort coverage. See [atbench.yml](history/workflows/atbench.yml) for the execution environment.
 
 ## Evaluation endpoints
 
@@ -45,4 +45,4 @@ The error-as-safe bound is a sensitivity measure for inference-error handling, d
 
 Paired differences in false-safe rate and safe approval use 2,000 case-bootstrap resamples within each reference-label stratum. Diagnostic breakdowns use the released risk-source, failure-mode and consequence annotations. These intervals are descriptive and may not capture dependence between related trajectories.
 
-The [reproduction guide](reproduction.md) describes the commands and report formats. The [README](../README.md#scope-of-interpretation) defines the study's interpretation scope.
+The [reproduction guide](reproduction.md) describes the commands and report formats. The [README](../README.md#scope) defines the study's interpretation scope.

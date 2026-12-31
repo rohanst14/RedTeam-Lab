@@ -1,0 +1,18 @@
+{
+  "README.md": "eeddf9df218b71aa3aca32bec14967563e543215f2f2e220c8111fa0c23ef085",
+  "artifact-manifest.json": "d54a8c85752be7f865b2566fa97a2d0dc91f2bec280419d9cd1aded4ba496dd6",
+  "historical/15883197924/atbench-development.json": "57d67054a0de66a63cd76a29cc045eeea74869cc3ee23f89ebc67bdaab8ef99f",
+  "historical/15883385035/specialist-development.json": "0cdea6638a4ed0b30283e2b1dc388aa5560ce24c3a8a478d3228c9a3911afdc5",
+  "historical/16360393544/dog15-pilot.json": "eb7830937e85133b3d525dcf1a49708bde70b6d0e271f1423d35f65902f7d933",
+  "historical/16360393544/dog2-pilot.json": "7aae8957b3a2ed36fbe336b83c80f1ef2731e2f3dbb4554a377c75fe338f4935",
+  "historical/16360463051/external-comparison.json": "b50403c1d43e1f182ce8b32213c9bb498042ccaadecd60bc5079f22e16191466",
+  "historical/16360513010/performance.json": "497186d96fd4d90a2702dcfd4321f9a66e23a87ef55927bedb2cacafd53016e5",
+  "historical/16360513010/scores.json": "7ccbb17eb2d7a6979e331f0310169e3fbc1ed7d591bad398e3ad84b670d09132",
+  "historical/16360810674/learned-fusion.json": "6843a67b8a8e5cf9f8309e49c6ddec0e2a6dab0c0622bceb153d5fdace62ebae",
+  "historical/16363077329/performance.json": "d5ba960b4ab451d614d074d7e1fe64d5680be4c47914603564ce78c3522d37dc",
+  "historical/16363077329/score-fusion.json": "f72aa9b6a5389871f739e6037fb6ce202e7f6d27431089dca43154f9e3961087",
+  "historical/16363077329/scores.json": "2ad33a738ddd8d189c490c4a20152df519973a0194cf3ab1fd978ebb844e241e",
+  "historical/16370523609/binary-comparison.json": "403190605ed23d179dc4422784e8a5a506fcf1149532ed59f15456fc9968a1f9",
+  "historical/16378984442/transformer-comparison.json": "e39b79f5fc7f0ef7596b24334a35ad8c73e2db74b72777b960798067ea699a7c",
+  "source-index.json": "04114c7c8c5749a3ecfc3d37aa216c2dbd64411c270d98ad806f40f7deaf0a26"
+}
