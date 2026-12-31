@@ -1,6 +1,6 @@
 # RedTeam-Lab
 
-**AI-Agent Safety Review: Reliability, Calibration and Safety–Utility Trade-offs**
+**AI-Agent Safety Monitoring and Risk-Aware Decision Modeling**
 
 A risk-aware AI-agent safety evaluation framework combining general-purpose and specialist LLM reviewers, learned fusion, and probability calibration to assess false-safe judgments and safety–utility trade-offs on recorded agent trajectories.
 
