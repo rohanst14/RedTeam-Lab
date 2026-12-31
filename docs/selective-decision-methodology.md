@@ -52,7 +52,7 @@ This assumes each escalated case receives a final binary decision; it allows bot
 
 ## Reproduction
 
-The [corrected audit workflow](../.github/workflows/selective-audit.yml) retrieves the pinned archives and validates the source dataset and matched records before running:
+The [corrected audit workflow](history/workflows/selective-audit.yml) retrieves the pinned archives and validates the source dataset and matched records before running:
 
     python -m redteam_lab.selective_audit --dataset data/atbench.json --qwen results/atbench-development.json --guard results/specialist-development.json --output results/selective-audit.json
 

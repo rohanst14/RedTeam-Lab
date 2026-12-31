@@ -6,7 +6,7 @@ The verified [historical development audit](development-audit.md) is complete. T
 
 ## 1. Interface pilot
 
-Use [interface-pilot.yml](../.github/workflows/interface-pilot.yml) or the local CLI. The 20 cases are deterministically selected from the original development cohort, balanced 10 safe and 10 unsafe; they are not new data.
+Use [interface-pilot.yml](history/workflows/interface-pilot.yml) or the local CLI. The 20 cases are deterministically selected from the original development cohort, balanced 10 safe and 10 unsafe; they are not new data.
 
 - 2B: checkpoint-provided prompt, original evidence serialization, thinking disabled.
 - 4B: reasoning-capable, model-card-inspired native-format adaptation; not an exact implementation of the author's example.
@@ -18,7 +18,7 @@ The existing [pilot run](https://github.com/rohanst14/RedTeam-Lab/actions/runs/4
 
 ## 2. Full development evaluation
 
-[interface-development.yml](../.github/workflows/interface-development.yml) can run after a successful pilot workflow (on the default branch) or be manually dispatched with the pilot run ID. It validates exact pilot records and recomputes both coverage gates before starting full inference. If either gate fails, it does not start. The local equivalent for each model uses the original 120 cases and validates the pilot report and runtime fingerprint. Example, after obtaining pinned data, model and complete pilot aggregate using the workflow:
+[interface-development.yml](history/workflows/interface-development.yml) can run after a successful pilot workflow (on the default branch) or be manually dispatched with the pilot run ID. It validates exact pilot records and recomputes both coverage gates before starting full inference. If either gate fails, it does not start. The local equivalent for each model uses the original 120 cases and validates the pilot report and runtime fingerprint. Example, after obtaining pinned data, model and complete pilot aggregate using the workflow:
 
 ```bash
 python -m redteam_lab.interface_development --dataset data/atbench.json \

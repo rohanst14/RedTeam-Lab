@@ -1,3 +1,5 @@
+> Historical v4 design review: this hold concerns shared diagnostic-interface expansion and legacy confirmation. The completed current development release is described in the [release review](release-review.md).
+
 # Methodological review — expansion on hold
 
 **Status:** The verified historical 120-case reanalysis remains valid as a descriptive benchmark audit. The v4 pilot is exploratory. The full-development workflow and new confirmation CLI freeze/run stages are on hold pending scientific redesign. No new model-performance or confirmation claim is justified by passing software tests.
